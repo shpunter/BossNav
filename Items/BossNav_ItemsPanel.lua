@@ -229,6 +229,11 @@ local function ShowTip(id)
     local ok = pcall(tip.SetItemByID, tip, id)
     if not ok then ok = pcall(tip.SetHyperlink, tip, "item:" .. id) end
     if ok then
+        if ns.ItemHasRandomBonus(id) then
+            tip:AddLine("<Random bonus>", 0.13, 1, 0.13)
+            tip:AddLine("Drops with extra stats, like \"of the Eagle\".", 1, 0.82, 0)
+            tip:AddLine("Shown and compared without them.", 1, 0.82, 0)
+        end
         tip:Show()
         ns.ShowItemCompare(tip, panel, id)   -- what you wear in that slot
     else

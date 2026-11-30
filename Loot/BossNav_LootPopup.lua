@@ -35,7 +35,6 @@ end
 --------------------------------------------------------------------------
 local win = CreateFrame("Frame", "BossNavLootPopup", UIParent)
 win:SetSize(WIDTH, 60)
-win:SetPoint("TOP", UIParent, "TOP", 0, -140)
 win:SetFrameStrata("HIGH")
 win:SetClampedToScreen(true)
 win:Hide()
@@ -48,12 +47,25 @@ win:SetScript("OnDragStart", function(self) self:StartMoving() end)
 win:SetScript("OnDragStop", function(self)
     self:StopMovingOrSizing()
     local point, _, relPoint, x, y = self:GetPoint(1)
-    DB().lootPopupPos = { point, relPoint, x, y }
+    DB().lootPopupPosLeft = { point, relPoint, x, y }
 end)
 
+-- Default spot: bottom-left, sitting just above the chat window's tabs and
+-- growing upward from there (under the party frames).
+local function PlaceByChat()
+    win:ClearAllPoints()
+    local chat = _G.ChatFrame1
+    if chat then
+        win:SetPoint("BOTTOMLEFT", chat, "TOPLEFT", -4, 30)
+    else
+        win:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 30, 250)
+    end
+end
+PlaceByChat()
+
 local function RestorePosition()
-    local p = DB().lootPopupPos
-    if type(p) ~= "table" or not p[1] then return end
+    local p = DB().lootPopupPosLeft
+    if type(p) ~= "table" or not p[1] then PlaceByChat() return end
     win:ClearAllPoints()
     win:SetPoint(p[1], UIParent, p[2], p[3], p[4])
 end

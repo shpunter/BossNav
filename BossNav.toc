@@ -68,6 +68,7 @@ Quests\BossNav_QuestInfo.lua
 Quests\BossNav_QuestsPanel.lua
 Quests\BossNav_QuestMapPins.lua
 Items\BossNav_ItemData.lua
+Items\BossNav_ItemRandom.lua
 Items\BossNav_ItemClasses.lua
 Items\BossNav_ItemSlots.lua
 Items\BossNav_ItemFilter.lua
