@@ -8,6 +8,7 @@ local DB                     = ns.DB
 local IsRouteZone            = ns.IsRouteZone
 local Norm                   = ns.Norm
 local ResolveMapIDByName     = ns.ResolveMapIDByName
+local SafeCall               = ns.SafeCall
 
 local SAMPLE_EVERY = 0.5   -- seconds between position samples
 local MAX_GAP_TIME = 3     -- seconds: older last spot = you did not walk over
@@ -80,5 +81,5 @@ local function Tick()
 end
 
 if C_Timer and C_Timer.NewTicker then
-    C_Timer.NewTicker(SAMPLE_EVERY, function() pcall(Tick) end)
+    C_Timer.NewTicker(SAMPLE_EVERY, function() SafeCall(Tick) end)
 end

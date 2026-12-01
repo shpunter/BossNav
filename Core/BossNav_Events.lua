@@ -92,43 +92,43 @@ events:RegisterEvent("CHAT_MSG_SYSTEM")
 events:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5)
     if event == "ADDON_LOADED" then
         if arg1 == "BossNav" then
-            DB()
-            ApplySavedExtraBosses()
-            DropOtherFactionBosses()
-            ApplySavedBossPins()
-            ApplySavedPortraits()
-            RestoreTravelTarget()
+            SafeCall(DB)
+            SafeCall(ApplySavedExtraBosses)
+            SafeCall(DropOtherFactionBosses)
+            SafeCall(ApplySavedBossPins)
+            SafeCall(ApplySavedPortraits)
+            SafeCall(RestoreTravelTarget)
             Print("loaded. /bnav opens the map, /bnav help lists commands.")
         end
     elseif event == "PLAYER_ENTERING_WORLD" or event == "ZONE_CHANGED_NEW_AREA" then
         if event == "PLAYER_ENTERING_WORLD" then
             -- the group list can be empty for a moment right after login
-            if C_Timer and C_Timer.After then C_Timer.After(3, CheckLeftGroup) else CheckLeftGroup() end
-            SetupWorldMapPins()   -- the map frame may not have existed at load time
-            if DB().threat then EnsureNameplates() end   -- the threat window sees mobs through them
-            ColorUnitFrames()
+            if C_Timer and C_Timer.After then C_Timer.After(3, function() SafeCall(CheckLeftGroup) end) else SafeCall(CheckLeftGroup) end
+            SafeCall(SetupWorldMapPins)   -- the map frame may not have existed at load time
+            if DB().threat then SafeCall(EnsureNameplates) end   -- the threat window sees mobs through them
+            SafeCall(ColorUnitFrames)
         end
-        DropOtherFactionBosses()   -- the faction may be unknown at ADDON_LOADED
-        UpdateZone()
-        OnMoneyChanged()   -- sets the purse baseline after a load or zone change
-        OnXPChanged()      -- and the XP bar baseline
+        SafeCall(DropOtherFactionBosses)   -- the faction may be unknown at ADDON_LOADED
+        SafeCall(UpdateZone)
+        SafeCall(OnMoneyChanged)   -- sets the purse baseline after a load or zone change
+        SafeCall(OnXPChanged)      -- and the XP bar baseline
     elseif event == "GROUP_ROSTER_UPDATE" then
-        CheckLeftGroup()
-        ColorUnitFrames()
+        SafeCall(CheckLeftGroup)
+        SafeCall(ColorUnitFrames)
     elseif event == "UNIT_TARGET" then
-        if arg1 == "target" then ColorUnitFrames() end
+        if arg1 == "target" then SafeCall(ColorUnitFrames) end
     elseif event == "ZONE_CHANGED" or event == "ZONE_CHANGED_INDOORS" then
         if state.cfg and state.cfg.floorBySubzone and not state.floorOverride and not state.autoFloor then
             RefreshIfShown()
         end
     elseif event == "PLAYER_XP_UPDATE" then
-        if arg1 == "player" then OnXPChanged() end
+        if arg1 == "player" then SafeCall(OnXPChanged) end
     elseif event == "PLAYER_MONEY" then
-        OnMoneyChanged()
+        SafeCall(OnMoneyChanged)
     elseif event == "PLAYER_LEVEL_UP" then
         RefreshIfShown()
     elseif event == "QUEST_ACCEPTED" or event == "QUEST_TURNED_IN" or event == "QUEST_REMOVED" then
-        if event == "QUEST_TURNED_IN" then OnQuestTurnedIn(arg1) end
+        if event == "QUEST_TURNED_IN" then SafeCall(OnQuestTurnedIn, arg1) end
         -- the quest log settles a moment after these events
         if C_Timer and C_Timer.After then C_Timer.After(0.5, RefreshIfShown) else RefreshIfShown() end
     elseif event == "UNIT_QUEST_LOG_CHANGED" then
@@ -138,14 +138,14 @@ events:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5)
     elseif event == "ENCOUNTER_END" then
         -- encounterID, encounterName, difficultyID, groupSize, success
         if not IsSecret(arg2) and not IsSecret(arg5) and type(arg2) == "string" and (arg5 == 1 or arg5 == true) then
-            OnBossKilled(arg2)
+            SafeCall(OnBossKilled, arg2)
         end
     elseif event == "BOSS_KILL" then
-        if not IsSecret(arg2) and type(arg2) == "string" then OnBossKilled(arg2) end
+        if not IsSecret(arg2) and type(arg2) == "string" then SafeCall(OnBossKilled, arg2) end
     elseif event == "PLAYER_TARGET_CHANGED" or (event == "UNIT_HEALTH" and arg1 == "target") then
         SafeCall(CheckTargetDead)
         if event == "PLAYER_TARGET_CHANGED" then
-            ColorUnitFrames()
+            SafeCall(ColorUnitFrames)
             SafeCall(CheckInstanceCopy, "target")
             SafeCall(CheckRare, "target")
             SafeCall(NoteBossPart, "target")

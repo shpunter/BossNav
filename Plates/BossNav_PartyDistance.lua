@@ -26,6 +26,7 @@ local DB                     = ns.DB
 local Forbidden              = ns.ClassForbidden
 local EntranceOf             = ns.EntranceOf
 local IsSecret               = ns.IsSecret
+local SafeCall               = ns.SafeCall
 local Plain                  = ns.ClassPlain
 local TRAVEL                 = ns.TRAVEL
 local WorldPos               = ns.WorldPos
@@ -274,13 +275,13 @@ ticker:SetScript("OnUpdate", function(_, dt)
     if elapsed < INTERVAL then return end
     elapsed = 0
     if not (IsInGroup and IsInGroup()) and not next(texts) then return end
-    pcall(MarkAll)
+    SafeCall(MarkAll)
 end)
 
 -- /bnav distance
 local function TogglePartyDistance()
     DB().partyDistance = not Enabled()
-    pcall(MarkAll)
+    SafeCall(MarkAll)
     return DB().partyDistance
 end
 

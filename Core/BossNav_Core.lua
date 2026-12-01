@@ -56,75 +56,92 @@
 --
 -- Files (loaded in the order listed in BossNav.toc; each file shares with
 -- the others only through the addon namespace table `ns`):
---   Core/BossNav_Core.lua             constants, helpers, shared state
---   Core/BossNav_Data.lua             dungeon list, boss pins, trails, portrait IDs
---   Quests/BossNav_QuestChains.lua    GENERATED: the earlier quests of each quest chain (Tools/build_quest_chains.py)
---   Quests/BossNav_QuestData.lua      quests per dungeon: giver, place, faction, level
---   Window/BossNav_Progress.lua       saved per-dungeon progress
---   Loot/BossNav_Gold.lua             gold earned in the current dungeon
---   Loot/BossNav_XP.lua               experience earned in the current dungeon
---   Core/BossNav_MapAPI.lua           guarded access to the client's map API
---   Bosses/BossNav_Entrances.lua      dungeon entrances in the open world, travel list by level
---   Travel/BossNav_Routes.lua         zone-to-zone routing: which exit or flight master leads toward a dungeon
---   Window/BossNav_Window.lua         map window frames, sidebar rows, pins
---   Window/BossNav_Scrollbar.lua      the thin track-and-thumb scrollbar of the dungeon and item lists
---   Bosses/BossNav_Parts.lua          dungeons the game lists in parts (Scarlet wings, Dire Maul, Spire, Stratholme): a row per part
---   Window/BossNav_TabLook.lua       the look of a tab: rounded top corners, gold outline on the open one
---   Window/BossNav_Tabs.lua          section tabs (Dungeons / Quests / Loot / Profs), the Dungeons column headers (Dungeons / Bosses / Items) and switching
---   Bosses/BossNav_MapArt.lua         map art renderers
---   Core/BossNav_Waypoints.lua        boss selection, floors, waypoints
---   Window/BossNav_Render.lua         drawing the whole map window
---   Window/BossNav_HUD.lua            top-of-screen direction HUD
---   Window/BossNav_Minimap.lua        minimap boss icons
---   Bosses/BossNav_Live.lua           periodic live update
---   Travel/BossNav_Travel.lua         travel mode: arrow, distance and minimap pin to a dungeon entrance
---   Travel/BossNav_RouteToggle.lua    the "By foot" / "Flying" boxes under the map and /bnav route
---   Travel/BossNav_DungeonFilter.lua  the "Available only" box under the dungeon list and /bnav available
---   Travel/BossNav_TravelPanel.lua    the dungeon list column, and outside a dungeon the zone map with the entrance pin
---   Bosses/BossNav_BossPreview.lua    outside a dungeon, Bosses column focused: the picked dungeon's map and boss pins
---   Travel/BossNav_WorldMap.lua       dungeon entrance marks on the game's world map
---   Bosses/BossNav_Kills.lua          kill tracking and extra bosses
---   Bosses/BossNav_Marker.lua         skull raid mark on a boss as soon as it is seen
---   Bosses/BossNav_Portraits.lua      boss portraits learned in game for bosses without a known one
---   Core/BossNav_Roster.lua           group roster: names, classes, class colours, group chat channel
---   Core/BossNav_Role.lua             is the player tanking: group role, spec, stance or Righteous Fury
---   Threat/BossNav_ThreatPlates.lua   threat label next to each enemy nameplate health bar
---   Plates/BossNav_ClassColor.lua     paints a health bar in the class colour of the player it shows
---   Plates/BossNav_ClassPlates.lua    that colour on nameplates and party / raid blocks
---   Plates/BossNav_ClassFrames.lua    that colour on target, target of target and party frames
---   Plates/BossNav_RangeFade.lua      fades party and raid frames of members farther than ~30 yards
---   Plates/BossNav_DrinkIcon.lua      cup icon next to a group member who is drinking
---   Plates/BossNav_PartyDistance.lua  how far each group member is, on party and raid frames
---   Threat/BossNav_AggroAlert.lua     tank alert: a mob that was attacking you turns to someone else
---   Threat/BossNav_Threat.lua         threat window: every mob in combat, who it attacks, your threat on it
---   Loot/BossNav_Loot.lua             loot roll tracker (Need / Greed / Pass, rolls, winner)
---   Loot/BossNav_LootPanel.lua        the Loot tab: item list and roll panel in the window
---   Loot/BossNav_LootPopup.lua        popup that shows Need / Greed / Pass live while an item is rolled
---   Loot/BossNav_EarnedPost.lua       P button on the HUD, keybind and /bnav earned: post gold, XP and run time to party chat
---   Profs/BossNav_Profs.lua           profession tracker (mines, herbs, skins, fish, crafts per member)
---   Profs/BossNav_ProfsChat.lua       teammates' gathers and crafts read from loot / craft chat lines
---   Profs/BossNav_ProfsPanel.lua      the Profs tab: member list and profession table in the window
---   Quests/BossNav_QuestLog.lua       finds a quest in your log by ID or by name; learns the game's real ID
---   Quests/BossNav_QuestStatus.lua    whether you already did a quest or have it in your log
---   Quests/BossNav_QuestXP.lua        GENERATED: experience per quest (Tools/build_quest_xp.py)
---   Quests/BossNav_QuestReward.lua    the experience a quest gives at your level
---   Quests/BossNav_QuestText.lua      built-in quest text and rewards for the quests in BossNav_QuestData.lua
---   Quests/BossNav_QuestLogInfo.lua   quest text and rewards read from your quest log when you have the quest
---   Quests/BossNav_QuestInfo.lua      the selected quest drawn like the game's quest window
---   Quests/BossNav_QuestsPanel.lua    the Quests tab: a dungeon's quests and where to take them
---   Quests/BossNav_QuestMapPins.lua   quest givers of the selected dungeon on the game's world map
---   Items/BossNav_ItemData.lua        loot per dungeon boss, copied from Forever Atlas and foreverchanges.pro (static)
---   Items/BossNav_ItemRandom.lua      which dungeon drops come with a random bonus ("of the Eagle")
---   Items/BossNav_ItemClasses.lua     which class can use an item; the saved class ticks
---   Items/BossNav_ItemSlots.lua       slot, weapon type and hand of an item; the saved ticks
---   Items/BossNav_ItemFilter.lua      which items the Items column lists (the dungeon and boss you picked)
---   Items/BossNav_ItemInfo.lua        item name, icon, quality and level from the game client
---   Items/BossNav_ItemCompare.lua     the item card's comparison with the item you wear in that slot
---   Items/BossNav_FilterPanel.lua     the item filter boxes under the map (class, slot, weapon, hand) and their commands
---   Items/BossNav_ItemsPanel.lua      the Items column: item list with icons and an item card over the map
---   Core/BossNav_Zone.lua             zone changes
---   Core/BossNav_Commands.lua         keybind actions, slash commands, help
---   Core/BossNav_Events.lua           event wiring
+--   Core/BossNav_Core.lua              constants, helpers, shared state
+--   Core/BossNav_Data.lua              dungeon list, boss pins, trails, portrait IDs
+--   Core/BossNav_BossImages.lua        bundled portraits for the bosses new in WoW Forever (Images/Portraits)
+--   Quests/BossNav_QuestChains.lua     GENERATED: the earlier quests of each quest chain (Tools/build_quest_chains.py)
+--   Quests/BossNav_QuestData.lua       quests per dungeon: giver, place, faction, level
+--   Window/BossNav_Progress.lua        saved per-dungeon progress
+--   Loot/BossNav_Gold.lua              gold earned in the current dungeon
+--   Loot/BossNav_XP.lua                experience earned in the current dungeon
+--   Core/BossNav_MapAPI.lua            guarded access to the client's map API
+--   Bosses/BossNav_Parts.lua           dungeons the game lists in parts (Scarlet wings, Dire Maul, Spire, Stratholme): a row per part
+--   Bosses/BossNav_Entrances.lua       dungeon entrances in the open world, travel list by level
+--   Travel/BossNav_Routes.lua          zone-to-zone routing: which exit or flight master leads toward a dungeon
+--   Travel/BossNav_Crossings.lua       learns zone exits as you walk over a border; the router uses those spots
+--   Window/BossNav_Window.lua          map window frames, sidebar rows, pins
+--   Window/BossNav_WindowDrag.lua      drag the map window by any empty spot; the spot is saved
+--   Window/BossNav_Scrollbar.lua       the thin track-and-thumb scrollbar of the dungeon and item lists
+--   Window/BossNav_TabLook.lua         the look of a tab: rounded top corners, gold outline on the open one
+--   Window/BossNav_Tabs.lua            section tabs (Dungeons / Quests / Loot / Profs), the Dungeons column headers (Dungeons / Bosses / Items) and switching
+--   Bosses/BossNav_MapArt.lua          map art renderers
+--   Core/BossNav_Waypoints.lua         boss selection, floors, waypoints
+--   Window/BossNav_Render.lua          drawing the whole map window
+--   Window/BossNav_HUD.lua             top-of-screen direction HUD
+--   Window/BossNav_Minimap.lua         minimap boss icons
+--   Bosses/BossNav_Live.lua            periodic live update
+--   Travel/BossNav_Travel.lua          travel mode: arrow, distance and minimap pin to a dungeon entrance
+--   Travel/BossNav_RouteToggle.lua     the "By foot" / "Flying" boxes under the map and /bnav route
+--   Travel/BossNav_DungeonFilter.lua   the "Available only" box under the dungeon list and /bnav available
+--   Travel/BossNav_TravelPanel.lua     the dungeon list column, and outside a dungeon the zone map with the entrance pin
+--   Bosses/BossNav_BossPreview.lua     outside a dungeon, Bosses column focused: the picked dungeon's map and boss pins
+--   Travel/BossNav_WorldMap.lua        dungeon entrance marks on the game's world map
+--   Bosses/BossNav_Kills.lua           kill tracking and extra bosses
+--   Bosses/BossNav_InstanceReset.lua   dungeon reset detection: clears the old copy's kill marks
+--   Bosses/BossNav_ResetButton.lua     "Reset Kills" button on the map window and its keybind
+--   Bosses/BossNav_Marker.lua          skull raid mark on a boss as soon as it is seen
+--   Bosses/BossNav_RarePing.lua        rare ping macro: one key targets the last rare seen and pings it
+--   Bosses/BossNav_RareAlert.lua       says in chat when a rare mob comes into view inside a dungeon
+--   Bosses/BossNav_Portraits.lua       boss portraits learned in game for bosses without a known one
+--   Core/BossNav_Roster.lua            group roster: names, classes, class colours, group chat channel
+--   Core/BossNav_Role.lua              is the player tanking: group role, spec, stance or Righteous Fury
+--   Threat/BossNav_ThreatPlates.lua    threat label next to each enemy nameplate health bar
+--   Plates/BossNav_ClassColor.lua      paints a health bar in the class colour of the player it shows
+--   Plates/BossNav_ClassPlates.lua     that colour on nameplates and party / raid blocks
+--   Plates/BossNav_ClassFrames.lua     that colour on target, target of target and party frames
+--   Plates/BossNav_RangeFade.lua       fades party and raid frames of members farther than ~30 yards
+--   Plates/BossNav_DrinkIcon.lua       cup icon next to a group member who is drinking
+--   Plates/BossNav_PartyDistance.lua   how far each group member is, on party and raid frames
+--   Threat/BossNav_AggroAlert.lua      tank alert: a mob that was attacking you turns to someone else
+--   Threat/BossNav_ThreatRead.lua      reading the mobs for the threat window: who is on each list, your threat, sort order
+--   Threat/BossNav_Threat.lua          threat window: every mob in combat, who it attacks, your threat on it
+--   Threat/BossNav_ThreatCommands.lua  threat window on/off keybind and /bnav threat with its options
+--   Loot/BossNav_Loot.lua              loot roll tracker (Need / Greed / Pass, rolls, winner)
+--   Loot/BossNav_LootPanel.lua         the Loot tab: item list and roll panel in the window
+--   Loot/BossNav_LootPopup.lua         popup that shows Need / Greed / Pass live while an item is rolled
+--   Loot/BossNav_EarnedPost.lua        P button on the HUD, keybind and /bnav earned: post gold, XP and run time to party chat
+--   Profs/BossNav_Profs.lua            profession tracker (mines, herbs, skins, fish, crafts per member)
+--   Profs/BossNav_ProfsChat.lua        teammates' gathers and crafts read from loot / craft chat lines
+--   Profs/BossNav_ProfsPanel.lua       the Profs tab: member list and profession table in the window
+--   Quests/BossNav_QuestLog.lua        finds a quest in your log by ID or by name; learns the game's real ID
+--   Quests/BossNav_QuestStatus.lua     whether you already did a quest or have it in your log
+--   Quests/BossNav_QuestXP.lua         GENERATED: experience per quest (Tools/build_quest_xp.py)
+--   Quests/BossNav_QuestReward.lua     the experience a quest gives at your level
+--   Quests/BossNav_QuestText.lua       built-in quest text and rewards for the quests in BossNav_QuestData.lua
+--   Quests/BossNav_QuestLogInfo.lua    quest text and rewards read from your quest log when you have the quest
+--   Quests/BossNav_QuestInfo.lua       the selected quest drawn like the game's quest window
+--   Quests/BossNav_QuestList.lua       which quests the Quests tab lists, and where each is taken and handed in
+--   Quests/BossNav_QuestPick.lua       picking a quest, the Switch Quest Navigation key and /bnav quest
+--   Quests/BossNav_QuestsPanel.lua     the Quests tab: a dungeon's quests and where to take them
+--   Quests/BossNav_QuestMapPins.lua    quest givers of the selected dungeon on the game's world map
+--   Items/BossNav_ItemData.lua         loot per dungeon boss, copied from Forever Atlas and foreverchanges.pro (static)
+--   Items/BossNav_ItemRandom.lua       which dungeon drops come with a random bonus ("of the Eagle")
+--   Items/BossNav_ItemClasses.lua      which class can use an item; the saved class ticks
+--   Items/BossNav_ItemSlots.lua        slot, weapon type and hand of an item; the saved ticks
+--   Items/BossNav_ItemFilter.lua       which items the Items column lists (the dungeon and boss you picked)
+--   Items/BossNav_ItemInfo.lua         item name, icon, quality and level from the game client
+--   Items/BossNav_ItemCompare.lua      the item card's comparison with the item you wear in that slot
+--   Items/BossNav_FilterPanel.lua      the item filter boxes under the map (class, slot, weapon, hand) and their commands
+--   Items/BossNav_ItemsPanel.lua       the Items column: item list with icons and an item card over the map
+--   LFG/BossNav_LFGFilter.lua          group finder role filter (tank / healer / dps) and /bnav lfg
+--   LFG/BossNav_LFGWindow.lua          hides the listings that fail the role filter in the Looking For Group window
+--   LFG/BossNav_LFGChecks.lua          Tank / Heal / DD boxes above the Looking For Group window
+--   Core/BossNav_Zone.lua              zone changes
+--   Core/BossNav_MapEdits.lua          editing map data in game: entrances, boss pins, waypoint dots, added bosses, kill marks
+--   Core/BossNav_Diagnostics.lua       /bnav pos: what the client reports about your position and map
+--   Core/BossNav_Commands.lua          keybind actions, slash commands, help
+--   Core/BossNav_Events.lua            event wiring
+--   Core/BossNav_BlockReport.lua       says which BossNav file and line the client blocked a call from
 --------------------------------------------------------------------------
 
 -- Constants, helpers and shared state.

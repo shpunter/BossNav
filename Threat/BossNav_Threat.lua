@@ -21,17 +21,16 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local CheckAggroLoss         = ns.CheckAggroLoss
+local CollectMobs            = ns.CollectThreatMobs
 local ColorName              = ns.ColorName
 local DB                     = ns.DB
 local IsSecret               = ns.IsSecret
-local CycleTankMode          = ns.CycleTankMode
+local SafeCall               = ns.SafeCall
 local HideThreatPlates       = ns.HideThreatPlates
 local LOOSE_COLOR            = ns.THREAT_LOOSE_COLOR
 local PlayerIsTank           = ns.PlayerIsTank
 local Print                  = ns.Print
 local STATUS_COLOR           = ns.THREAT_STATUS_COLOR
-local ToggleAggroAlert       = ns.ToggleAggroAlert
-local ToggleThreatPlates     = ns.ToggleThreatPlates
 local UnitNameClass          = ns.UnitNameClass
 local UpdateThreatPlates     = ns.UpdateThreatPlates
 
@@ -132,126 +131,6 @@ end
 --------------------------------------------------------------------------
 -- Reading the mobs
 --------------------------------------------------------------------------
--- Group units whose threat is checked: you, plus party or raid members
-local function GroupUnits()
-    local list = {}
-    local okR, raid = pcall(IsInRaid)
-    if okR and raid == true then
-        for i = 1, 40 do list[#list + 1] = "raid" .. i end
-    else
-        list[1] = "player"
-        for i = 1, 4 do list[#list + 1] = "party" .. i end
-    end
-    return list
-end
-
--- Who is on the mob's threat list, who it is attacking, and your own threat
-local function ReadThreat(mob, members)
-    local t = { onList = false, unknown = false }
-    for _, m in ipairs(members) do
-        local okE, exists = pcall(UnitExists, m)
-        if okE and Known(exists) then
-            local ok, tanking, status, scaled = pcall(UnitDetailedThreatSituation, m, mob)
-            if not ok or IsSecret(tanking) or IsSecret(status) then
-                t.unknown = true
-            elseif status ~= nil then
-                t.onList = true
-                if tanking then t.holder = m end
-                local okMe, isMe = pcall(UnitIsUnit, m, "player")
-                if okMe and Known(isMe) then
-                    t.myStatus = status
-                    t.myPct = Known(scaled)
-                elseif okMe and Known(isMe) == false then
-                    -- the group member closest to pulling it (for tank mode)
-                    local pct = Known(scaled)
-                    if pct and not tanking and pct > (t.nextPct or -1) then
-                        t.nextPct, t.nextUnit = pct, m
-                    end
-                end
-            end
-        end
-    end
-    -- the short threat call: sometimes readable when the detailed one is hidden
-    if t.myStatus == nil then
-        local ok, status = pcall(UnitThreatSituation, "player", mob)
-        if ok and type(Known(status)) == "number" then
-            t.myStatus = status
-            t.onList = true
-        end
-    end
-    -- last resort: whoever the mob has targeted (its target is who it hits)
-    if not t.holder then
-        for _, m in ipairs(members) do
-            local okE, exists = pcall(UnitExists, m)
-            if okE and Known(exists) then
-                local ok, same = pcall(UnitIsUnit, mob .. "target", m)
-                if ok and Known(same) == true then
-                    t.holder = m
-                    t.onList = true
-                    local okMe, isMe = pcall(UnitIsUnit, m, "player")
-                    if okMe and Known(isMe) and t.myStatus == nil then t.myStatus = 3 end
-                    break
-                end
-            end
-        end
-    end
-    return t
-end
-
-local function InCombatMob(unit)
-    local ok, can = pcall(UnitCanAttack, "player", unit)
-    if ok and Known(can) == false then return false end
-    local okD, dead = pcall(UnitIsDead, unit)
-    if okD and Known(dead) == true then return false end
-    local okC, combat = pcall(UnitAffectingCombat, unit)
-    if okC and not IsSecret(combat) then return combat == true, true end
-    return nil  -- the client hides it
-end
-
--- attacking you first, then whoever you are closest to pulling
-local function NormalOrder(a, b)
-    local sa, sb = a.myStatus or -1, b.myStatus or -1
-    if (sa >= 2) ~= (sb >= 2) then return sa >= 2 end
-    return (a.myPct or -1) > (b.myPct or -1)
-end
-
--- Tank: 0 loose and you are low, 1 loose but you are about to take it,
--- 2 yours but someone is close, 3 yours and safe, 4 nothing known
-local function TankRank(t)
-    if t.myStatus then return t.myStatus end
-    if t.holder or t.onList then return 0 end
-    return 4
-end
-
-local function TankOrder(a, b)
-    local ra, rb = TankRank(a), TankRank(b)
-    if ra ~= rb then return ra < rb end
-    if ra <= 1 then return (a.myPct or 0) < (b.myPct or 0) end   -- least threat first
-    return (a.nextPct or -1) > (b.nextPct or -1)                -- closest pull first
-end
-
-local function CollectMobs(tank)
-    local members = GroupUnits()
-    local mobs = {}
-    for i = 1, 40 do
-        local unit = "nameplate" .. i
-        local ok, exists = pcall(UnitExists, unit)
-        if ok and (IsSecret(exists) or exists) then
-            local combat = InCombatMob(unit)
-            if combat ~= false then
-                local t = ReadThreat(unit, members)
-                -- unknown combat state: keep it only when someone is (or may be) on its list
-                if combat == true or t.onList or t.unknown then
-                    t.unit = unit
-                    mobs[#mobs + 1] = t
-                end
-            end
-        end
-    end
-    table.sort(mobs, tank and TankOrder or NormalOrder)
-    return mobs
-end
-
 --------------------------------------------------------------------------
 -- Drawing
 --------------------------------------------------------------------------
@@ -411,7 +290,7 @@ local driver = CreateFrame("Frame")
 -- saved settings exist only once the addon has finished loading
 driver:RegisterEvent("ADDON_LOADED")
 driver:SetScript("OnEvent", function(_, _, name)
-    if name == ADDON then pcall(RestorePosition) end
+    if name == ADDON then SafeCall(RestorePosition) end
 end)
 driver:SetScript("OnUpdate", function(_, dt)
     elapsed = elapsed + dt
@@ -420,7 +299,7 @@ driver:SetScript("OnUpdate", function(_, dt)
     if GetTime() < testUntil then return end
     if not DB().threat then
         if win:IsShown() then win:Hide() end
-        pcall(HideThreatPlates)
+        SafeCall(HideThreatPlates)
         return
     end
     local okT, tank = pcall(PlayerIsTank)
@@ -436,92 +315,24 @@ driver:SetScript("OnUpdate", function(_, dt)
             Print("|cffff4444threat window error:|r " .. tostring(err) .. "  (please report this line)")
         end
     end
-    pcall(UpdateThreatPlates, ok and mobs or nil, tank)
-    pcall(CheckAggroLoss, ok and mobs or nil, tank)
+    SafeCall(UpdateThreatPlates, ok and mobs or nil, tank)
+    SafeCall(CheckAggroLoss, ok and mobs or nil, tank)
 end)
 
--- Enemy nameplates must be on for the addon to see nearby mobs.
--- The game refuses this setting during combat, so it is only tried outside.
-local function EnsureNameplates()
-    if InCombatLockdown and InCombatLockdown() then return end
-    local ok, shown = pcall(GetCVar, "nameplateShowEnemies")
-    if ok and (shown == "0" or shown == 0) then
-        if pcall(SetCVar, "nameplateShowEnemies", "1") then
-            Print("Enemy nameplates turned on (the threat window sees mobs through them).")
-        end
-    end
+-- Preview with made-up mobs for `seconds` (/bnav threat test)
+local function ShowThreatTest(seconds)
+    testUntil = GetTime() + seconds
+    DrawTest()
 end
 
-function BossNav_ToggleThreat()
-    DB().threat = not DB().threat
-    Print("Threat window " .. (DB().threat and "on" or "off") .. ".")
-    if DB().threat then EnsureNameplates() else win:Hide() end
+-- Back to the starting spot (/bnav threat reset)
+local function ResetThreatPosition()
+    DB().threatPos = nil
+    win:ClearAllPoints()
+    win:SetPoint("LEFT", UIParent, "CENTER", 220, 80)
 end
-
--- /bnav threat [test]
-local function ThreatCommand(rest)
-    rest = (rest or ""):lower()
-    if rest == "test" then
-        testUntil = GetTime() + 30
-        DrawTest()
-        Print("Threat window preview for 30 seconds (drag it to move it).")
-    elseif rest == "alert" then
-        Print("Lost-aggro alert for tanks " .. (ToggleAggroAlert() and "on" or "off") .. ".")
-    elseif rest == "plates" then
-        Print("Threat labels on enemy nameplates " .. (ToggleThreatPlates() and "on" or "off") .. ".")
-    elseif rest == "tank" then
-        local mode = CycleTankMode()
-        local tank, why = PlayerIsTank()
-        Print(string.format("Threat tank mode: %s (right now: %s, %s).", mode,
-            tank and "tank" or "not tank", why))
-    elseif rest == "debug" then
-        -- raw values the client gives for each mob, to see what is readable
-        local function show(v) if IsSecret(v) then return "SECRET" end return tostring(v) end
-        local okT, tank, why = pcall(PlayerIsTank)
-        Print(string.format("tank mode: %s (%s)", okT and tostring(tank) or "error", tostring(why)))
-        local members, seen = GroupUnits(), 0
-        for i = 1, 40 do
-            local unit = "nameplate" .. i
-            local ok, exists = pcall(UnitExists, unit)
-            if ok and (IsSecret(exists) or exists) then
-                seen = seen + 1
-                local _, combat = pcall(UnitAffectingCombat, unit)
-                local _, hp = pcall(UnitHealth, unit)
-                Print(string.format("%s: combat=%s  health=%s", unit, show(combat), show(hp)))
-                local _, short = pcall(UnitThreatSituation, "player", unit)
-                local _, onMe = pcall(UnitIsUnit, unit .. "target", "player")
-                Print(string.format("   short threat=%s  targets me=%s", show(short), show(onMe)))
-                for _, m in ipairs(members) do
-                    local okE, mex = pcall(UnitExists, m)
-                    if okE and (IsSecret(mex) or mex) then
-                        local okT, tanking, status, scaled = pcall(UnitDetailedThreatSituation, m, unit)
-                        Print(string.format("   %s: ok=%s tanking=%s status=%s pct=%s", m,
-                            tostring(okT), show(tanking), show(status), show(scaled)))
-                    end
-                end
-            end
-        end
-        if seen == 0 then Print("threat debug: no enemy nameplates in view.") end
-    elseif rest == "reset" then
-        DB().threatPos = nil
-        win:ClearAllPoints()
-        win:SetPoint("LEFT", UIParent, "CENTER", 220, 80)
-        Print("Threat window moved back to its starting spot.")
-    else
-        BossNav_ToggleThreat()
-    end
-end
-
--- /bnav threat [test|reset|plates|tank|alert|debug]
-ns.AddCommand({ "threat", "aggro" }, ThreatCommand, {
-    "  /bnav threat          toggle the threat window: every mob in combat, who it attacks, your threat % (also a keybind)",
-    "  /bnav threat test     show the threat window with made-up mobs for 30 seconds; drag it with the mouse to move it",
-    "  /bnav threat reset    put the threat window back at its starting spot",
-    "  /bnav threat plates   turn the threat label next to each enemy health bar on or off",
-    "  /bnav threat tank     tank mode: auto (found from role, stance or Righteous Fury) -> always on -> off",
-    "  /bnav threat alert    tank mode: warning and sound when a mob turns from you to someone else (on/off)",
-    "  /bnav threat debug    print the raw threat values the game gives for each mob in view",
-})
 
 -- shared with the other BossNav files
-ns.EnsureNameplates = EnsureNameplates
+ns.HideThreatWindow = function() win:Hide() end
+ns.ResetThreatPosition = ResetThreatPosition
+ns.ShowThreatTest = ShowThreatTest
