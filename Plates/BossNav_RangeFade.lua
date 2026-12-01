@@ -14,6 +14,7 @@ local ADDON, ns = ...
 local DB                     = ns.DB
 local Forbidden              = ns.ClassForbidden
 local IsSecret               = ns.IsSecret
+local SafeCall               = ns.SafeCall
 local Plain                  = ns.ClassPlain
 
 local FADED    = 0.4    -- alpha of a member out of range
@@ -140,7 +141,7 @@ end
 -- the raid-style frames set their own 40-yard alpha; put ours back right after
 if type(CompactUnitFrame_UpdateInRange) == "function" then
     hooksecurefunc("CompactUnitFrame_UpdateInRange", function(uf)
-        if Enabled() then pcall(FadeCompact, uf) end
+        if Enabled() then SafeCall(FadeCompact, uf) end
     end)
 end
 
@@ -151,13 +152,13 @@ ticker:SetScript("OnUpdate", function(_, dt)
     if elapsed < INTERVAL then return end
     elapsed = 0
     if not (IsInGroup and IsInGroup()) and not next(touched) then return end
-    pcall(FadeAll)
+    SafeCall(FadeAll)
 end)
 
 -- /bnav rangefade
 local function ToggleRangeFade()
     DB().rangeFade = not Enabled()
-    pcall(FadeAll)
+    SafeCall(FadeAll)
     return DB().rangeFade
 end
 

@@ -16,6 +16,7 @@ local RenderBlank            = ns.RenderBlank
 local RenderBundled          = ns.RenderBundled
 local RenderLegacy           = ns.RenderLegacy
 local RenderNative           = ns.RenderNative
+local SafeCall               = ns.SafeCall
 local SelectedBoss           = ns.SelectedBoss
 local SetBossIcon            = ns.SetBossIcon
 local UpdateTabLook          = ns.UpdateTabLook
@@ -39,7 +40,7 @@ local wayPins                = ns.wayPins
 -- (BossNav_BossPreview.lua). `killed` is a [bossName] = true table.
 --------------------------------------------------------------------------
 local function RefreshIfShown()
-    if mapFrame:IsShown() then BossNav_RefreshMap() end
+    if mapFrame:IsShown() then SafeCall(BossNav_RefreshMap) end
 end
 
 -- Map art of one floor. liveMap is the uiMapID you stand on (inside only).
