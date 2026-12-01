@@ -133,9 +133,15 @@ local function FilteredItems()
     return list, cfg, boss
 end
 
+-- The loot lists changed (a newly logged drop): rebuild on the next ask.
+local function ForgetFilteredItems()
+    cache.key, cache.list = nil, nil
+end
+
 -- shared with the other BossNav files
 ns.ClearItemBoss = ClearItemBoss
 ns.FilteredItems = FilteredItems
+ns.ForgetFilteredItems = ForgetFilteredItems
 ns.HasTrash = HasTrash
 ns.ItemBoss = ItemBoss
 ns.ItemDungeon = ItemDungeon

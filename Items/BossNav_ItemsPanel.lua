@@ -414,3 +414,4 @@ end, {
 -- shared with the other BossNav files
 ns.CycleItem = CycleItem
 ns.RenderItemTab = RenderItemTab
+ns.SelectItem = SelectItem

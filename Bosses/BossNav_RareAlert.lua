@@ -16,6 +16,8 @@ local state                  = ns.state
 
 local RARE = { rare = "Rare", rareelite = "Rare elite" }
 local announced = {}   -- GUID -> true
+local hiddenUntil = {} -- unit token -> GetTime() until which a hidden-GUID rare is not announced again
+local HIDDEN_HOLD = 15
 
 -- value of a unit call, or nil when it fails or is hidden
 local function Read(fn, unit)
@@ -34,6 +36,12 @@ local function CheckRare(unit)
     if guid then
         if announced[guid] then return end
         announced[guid] = true
+    else
+        -- GUID hidden: the same mob would be announced again each time its
+        -- nameplate or target event fires, so hold each unit for a while
+        local now = GetTime()
+        if hiddenUntil[unit] and now < hiddenUntil[unit] then return end
+        hiddenUntil[unit] = now + HIDDEN_HOLD
     end
     local name = Read(UnitName, unit)
     -- a skull the whole group sees, no key press needed
