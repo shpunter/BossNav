@@ -80,6 +80,14 @@ Items\BossNav_ItemInfo.lua
 Items\BossNav_ItemCompare.lua
 Items\BossNav_FilterPanel.lua
 Items\BossNav_ItemsPanel.lua
+Inspect\BossNav_ItemSources.lua
+Loot\BossNav_DropLog.lua
+Loot\BossNav_DropWatch.lua
+Loot\BossNav_DropCommands.lua
+Inspect\BossNav_CraftData.lua
+Inspect\BossNav_QuestRewardData.lua
+Inspect\BossNav_ItemTooltip.lua
+Inspect\BossNav_ItemOpen.lua
 LFG\BossNav_LFGFilter.lua
 LFG\BossNav_LFGWindow.lua
 LFG\BossNav_LFGChecks.lua

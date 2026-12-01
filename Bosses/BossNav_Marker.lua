@@ -28,6 +28,17 @@ local function CanMark()
     return true
 end
 
+-- Whether the client will let an addon put a raid mark on `unit` right now.
+-- In combat, or on a unit whose GUID the client hides (secret), SetRaidTarget
+-- is blocked and pops the "BossNav has been blocked" box; pcall cannot stop
+-- that box, so the call must not be made at all. Returns false and a reason.
+local function MarkAllowed(unit)
+    if InCombatLockdown and InCombatLockdown() then return false, "in combat the client blocks marking" end
+    local ok, guid = pcall(UnitGUID, unit)
+    if not ok or guid == nil or IsSecret(guid) then return false, "the client hides this unit, marking is blocked" end
+    return true
+end
+
 -- Creature ID from a GUID like "Creature-0-1234-56-789-NPCID-SPAWNID".
 local function NpcID(guid)
     if type(guid) ~= "string" then return nil end
@@ -113,6 +124,8 @@ local function TryMarkUnit(unit, knownName, force)
         return boss[1] .. " already has mark " .. tostring(idx)
     end
     if not CanMark() then return "in a raid only the leader or an assistant may mark" end
+    local allowed, why = MarkAllowed(unit)
+    if not allowed then return why end
     local okSet, err = pcall(SetRaidTarget, unit, SKULL)
     if not okSet then return "SetRaidTarget failed: " .. tostring(err) end
     lastMarked[boss[1]] = now
@@ -214,7 +227,7 @@ ns.AddCommand("skull", SkullCommand, {
 -- Skull on any unit (used for rares): only when auto skull is on, you may
 -- mark, and the unit carries no mark yet. Returns true when marked.
 local function SkullUnit(unit)
-    if not DB().skull or not CanMark() then return false end
+    if not DB().skull or not CanMark() or not MarkAllowed(unit) then return false end
     local okIdx, idx = pcall(GetRaidTargetIndex, unit)
     if not okIdx or IsSecret(idx) or idx then return false end
     return (pcall(SetRaidTarget, unit, SKULL))

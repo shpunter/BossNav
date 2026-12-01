@@ -3,7 +3,8 @@
 -- with /bnav go). Only that dungeon's quests you can pick up right now:
 -- your faction, your class, your level reached (even with /bnav quest all),
 -- not done and not in your log yet. Givers on the same spot share one pin.
--- A quest in your log shows a "?" pin where it is handed in instead.
+-- A quest in your log shows a "?" pin where it is handed in instead:
+-- yellow when its objectives are done, grey while they are not.
 -- A giver outside the part of the map you are looking at (zoomed into a
 -- zone, or into part of a map) stays visible: its pin sits on the edge of
 -- the view, faded, with an arrow pointing toward the real spot.
@@ -27,7 +28,8 @@ local WorldPos               = ns.WorldPos
 local state                  = ns.state
 
 local QUEST_TEX = "Interface\\GossipFrame\\AvailableQuestIcon"
-local TURNIN_TEX = "Interface\\GossipFrame\\ActiveQuestIcon"
+local TURNIN_TEX = "Interface\\GossipFrame\\ActiveQuestIcon"          -- yellow "?": ready to hand in
+local UNFINISHED_TEX = "Interface\\GossipFrame\\IncompleteQuestIcon"  -- grey "?": objectives not done yet
 local FACTION_RGB = { A = { 0.25, 0.5, 1 }, H = { 1, 0.25, 0.25 }, B = { 1, 0.82, 0 } }
 
 local pins = {}
@@ -43,7 +45,9 @@ local function PinTooltip(p)
     pcall(function()
         local spot = p.spot
         GameTooltip:SetOwner(p, "ANCHOR_RIGHT")
-        GameTooltip:AddLine((spot.handIn and "Hand in to " or "") .. spot.giver, 1, 0.82, 0)
+        local head = ""
+        if spot.handIn then head = spot.ready and "Hand in to " or "Not finished yet - hand in to " end
+        GameTooltip:AddLine(head .. spot.giver, 1, 0.82, 0)
         GameTooltip:AddLine(string.format("%s  %.1f, %.1f%s", spot.zone, spot.x, spot.y, spot.approx and " (about)" or ""), 0.6, 0.6, 0.6)
         local myLevel = PlayerLevel()
         for _, e in ipairs(spot.quests) do
@@ -114,11 +118,15 @@ local function GiverSpots()
     local list = VisibleQuests()
     local spots, byKey = {}, {}
     local function Add(spot, q, i, handIn)
-        local key = string.format("%s|%s|%.0f|%.0f", handIn and "in" or "take", spot.zone, spot.x, spot.y)
+        -- a hand-in spot is "ready" only when its quest's objectives are all done;
+        -- finished and unfinished quests at the same giver get separate pins
+        local ready = handIn and ns.QuestLogComplete and ns.QuestLogComplete(q) or false
+        local kind = handIn and (ready and "ready" or "in") or "take"
+        local key = string.format("%s|%s|%.0f|%.0f", kind, spot.zone, spot.x, spot.y)
         local s = byKey[key]
         if not s then
             s = { zone = spot.zone, x = spot.x, y = spot.y, approx = q.approx, giver = spot.giver or "?",
-                  handIn = handIn, quests = {} }
+                  handIn = handIn, ready = ready, quests = {} }
             byKey[key] = s
             spots[#spots + 1] = s
         end
@@ -225,7 +233,7 @@ local function RefreshQuestMapPins()
                     if e.navKey == questKey then selected = true end
                 end
             end
-            p.icon:SetTexture(s.handIn and TURNIN_TEX or QUEST_TEX)
+            p.icon:SetTexture(s.handIn and (s.ready and TURNIN_TEX or UNFINISHED_TEX) or QUEST_TEX)
             local px = math.max(ml, math.min(mr, fx))
             local py = math.max(mt, math.min(mb, fy))
             local onEdge = (px ~= fx or py ~= fy)

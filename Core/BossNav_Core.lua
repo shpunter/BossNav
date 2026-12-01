@@ -109,6 +109,9 @@
 --   Loot/BossNav_Loot.lua              loot roll tracker (Need / Greed / Pass, rolls, winner)
 --   Loot/BossNav_LootPanel.lua         the Loot tab: item list and roll panel in the window
 --   Loot/BossNav_LootPopup.lua         popup that shows Need / Greed / Pass live while an item is rolled
+--   Loot/BossNav_DropLog.lua           saved drop log; drops missing from the loot lists are added to them
+--   Loot/BossNav_DropWatch.lua         reads your loot window and loot chat inside dungeons for the drop log
+--   Loot/BossNav_DropCommands.lua      /bnav drops: what the drop log collected, with counts and chance
 --   Loot/BossNav_EarnedPost.lua        P button on the HUD, keybind and /bnav earned: post gold, XP and run time to party chat
 --   Profs/BossNav_Profs.lua            profession tracker (mines, herbs, skins, fish, crafts per member)
 --   Profs/BossNav_ProfsChat.lua        teammates' gathers and crafts read from loot / craft chat lines

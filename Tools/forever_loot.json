@@ -1,6 +1,6 @@
 {
  "source": "https://foreverchanges.pro/dungeons",
- "fetched": "2026-11-23",
+ "fetched": "2026-12-01",
  "dungeons": {
   "alcaz-prison": [
    {
@@ -11,29 +11,29 @@
       "id": 276732,
       "name": "Alcaz Willcrusher",
       "quality": 3,
-      "chance": 39,
-      "kills": 49
+      "chance": 38,
+      "kills": 104
      },
      {
       "id": 276733,
       "name": "Grips of Control",
       "quality": 3,
       "chance": 29,
-      "kills": 49
+      "kills": 104
      },
      {
       "id": 276734,
       "name": "Wrex's Pinky Ring",
       "quality": 3,
-      "chance": 22,
-      "kills": 49
+      "chance": 25,
+      "kills": 104
      },
      {
       "id": 263992,
       "name": "Overseer's Keyring",
       "quality": 1,
-      "chance": 18,
-      "kills": 49
+      "chance": 19,
+      "kills": 104
      }
     ]
    },
@@ -46,21 +46,21 @@
       "name": "Cutthroat Chestguard",
       "quality": 3,
       "chance": 48,
-      "kills": 50
+      "kills": 99
      },
      {
       "id": 276740,
       "name": "Sentimental Locket",
       "quality": 3,
-      "chance": 30,
-      "kills": 50
+      "chance": 27,
+      "kills": 99
      },
      {
       "id": 276738,
       "name": "Katerina's Shanker",
       "quality": 3,
-      "chance": 22,
-      "kills": 50
+      "chance": 23,
+      "kills": 99
      }
     ]
    },
@@ -72,29 +72,29 @@
       "id": 276745,
       "name": "Beastbond Robe",
       "quality": 3,
-      "chance": 37,
-      "kills": 54
-     },
-     {
-      "id": 276746,
-      "name": "Defias Enforcer's Legguards",
-      "quality": 3,
-      "chance": 31,
-      "kills": 54
+      "chance": 35,
+      "kills": 113
      },
      {
       "id": 276744,
       "name": "Zarla's Snack Pouch",
       "quality": 3,
-      "chance": 24,
-      "kills": 54
+      "chance": 29,
+      "kills": 113
+     },
+     {
+      "id": 276746,
+      "name": "Defias Enforcer's Legguards",
+      "quality": 3,
+      "chance": 28,
+      "kills": 113
      },
      {
       "id": 276890,
       "name": "Zarla's Journal",
       "quality": 1,
-      "chance": 22,
-      "kills": 54
+      "chance": 25,
+      "kills": 113
      }
     ]
    },
@@ -106,29 +106,29 @@
       "id": 273883,
       "name": "Ca'zass's Head",
       "quality": 1,
-      "chance": 62,
-      "kills": 55
+      "chance": 57,
+      "kills": 110
      },
      {
       "id": 276737,
       "name": "Cloak of the Tidemistress",
       "quality": 3,
-      "chance": 47,
-      "kills": 55
+      "chance": 35,
+      "kills": 110
      },
      {
       "id": 276736,
       "name": "Seascale Bracers",
       "quality": 3,
-      "chance": 25,
-      "kills": 55
+      "chance": 32,
+      "kills": 110
      },
      {
       "id": 276735,
       "name": "Tidesong Wand",
       "quality": 3,
-      "chance": 18,
-      "kills": 55
+      "chance": 22,
+      "kills": 110
      }
     ]
    },
@@ -140,29 +140,29 @@
       "id": 274029,
       "name": "Ornate Shackle Key",
       "quality": 1,
-      "chance": 47,
-      "kills": 59
+      "chance": 49,
+      "kills": 118
      },
      {
       "id": 276742,
       "name": "Girdle of Extracted Answers",
       "quality": 3,
-      "chance": 41,
-      "kills": 59
+      "chance": 42,
+      "kills": 118
      },
      {
       "id": 276741,
       "name": "Defias Enforcer's Shoulderpads",
       "quality": 3,
-      "chance": 29,
-      "kills": 59
+      "chance": 26,
+      "kills": 118
      },
      {
       "id": 276743,
       "name": "Fingerbreaker Stamp",
       "quality": 3,
-      "chance": 22,
-      "kills": 59
+      "chance": 24,
+      "kills": 118
      }
     ]
    },
@@ -199,8 +199,22 @@
       "kills": 0
      },
      {
+      "id": 287023,
+      "name": "Iron-Wrought Cuffs",
+      "quality": 3,
+      "chance": 0,
+      "kills": 0
+     },
+     {
       "id": 287025,
       "name": "Enchantresses' Spire",
+      "quality": 3,
+      "chance": 0,
+      "kills": 0
+     },
+     {
+      "id": 287026,
+      "name": "Escape Plan",
       "quality": 3,
       "chance": 0,
       "kills": 0
@@ -749,29 +763,29 @@
       "id": 249697,
       "name": "Claws of the Great Bear",
       "quality": 1,
-      "chance": 60,
-      "kills": 15
+      "chance": 44,
+      "kills": 63
      },
      {
       "id": 280062,
       "name": "Cloak of the Fleshborer",
       "quality": 3,
-      "chance": 40,
-      "kills": 15
+      "chance": 35,
+      "kills": 63
      },
      {
       "id": 280063,
       "name": "Bloodfur Bulwark",
       "quality": 3,
-      "chance": 33,
-      "kills": 15
+      "chance": 27,
+      "kills": 63
      },
      {
       "id": 280064,
       "name": "Withering Grips",
       "quality": 3,
-      "chance": 13,
-      "kills": 15
+      "chance": 21,
+      "kills": 63
      }
     ]
    },
@@ -780,112 +794,32 @@
     "kind": "boss",
     "items": [
      {
-      "id": 280059,
-      "name": "Tuskblade Halberd",
-      "quality": 3,
-      "chance": 63,
-      "kills": 16
-     },
-     {
       "id": 249696,
       "name": "Tusks of the Unbroken",
       "quality": 1,
-      "chance": 56,
-      "kills": 16
+      "chance": 41,
+      "kills": 66
+     },
+     {
+      "id": 280059,
+      "name": "Tuskblade Halberd",
+      "quality": 3,
+      "chance": 39,
+      "kills": 66
+     },
+     {
+      "id": 280060,
+      "name": "Lucky Shovelnose Tuft",
+      "quality": 3,
+      "chance": 29,
+      "kills": 66
      },
      {
       "id": 280061,
       "name": "Spike Crested Bracers",
       "quality": 3,
-      "chance": 31,
-      "kills": 16
-     }
-    ]
-   },
-   {
-    "boss": "Blackmaw Behemoth",
-    "kind": "boss",
-    "items": [
-     {
-      "id": 280065,
-      "name": "Behemoth Bones",
-      "quality": 3,
-      "chance": 41,
-      "kills": 17
-     },
-     {
-      "id": 280066,
-      "name": "Trousers of the Ebon Giant",
-      "quality": 3,
-      "chance": 24,
-      "kills": 17
-     },
-     {
-      "id": 280067,
-      "name": "Blackmaw Chain Belt",
-      "quality": 3,
-      "chance": 24,
-      "kills": 17
-     }
-    ]
-   },
-   {
-    "boss": "Tunnelweb Matriarch",
-    "kind": "rare",
-    "items": [
-     {
-      "id": 280085,
-      "name": "Tunnelweb Pincer",
-      "quality": 3,
-      "chance": 100,
-      "kills": 3
-     }
-    ]
-   },
-   {
-    "boss": "Impaan the Imprisoner",
-    "kind": "boss",
-    "items": [
-     {
-      "id": 280056,
-      "name": "Flameslash Crescent",
-      "quality": 3,
-      "chance": 47,
-      "kills": 19
-     },
-     {
-      "id": 280058,
-      "name": "Impish Chain Hood",
-      "quality": 3,
-      "chance": 47,
-      "kills": 19
-     }
-    ]
-   },
-   {
-    "boss": "Elder Shaman Bloodmane",
-    "kind": "boss",
-    "items": [
-     {
-      "id": 276893,
-      "name": "Blackmaw Ritual Totem",
-      "quality": 1,
-      "chance": 63,
-      "kills": 16
-     },
-     {
-      "id": 280068,
-      "name": "Bloody Claws of Attack",
-      "quality": 3,
-      "chance": 38,
-      "kills": 16
-     },
-     {
-      "id": 280070,
-      "name": "Veilpiercer Girdle",
-      "quality": 3,
-      "chance": 31,
-      "kills": 16
+      "chance": 29,
+      "kills": 66
      }
     ]
    },
@@ -897,22 +831,157 @@
       "id": 280075,
       "name": "Bleak Eye Shoulderplates",
       "quality": 3,
-      "chance": 60,
-      "kills": 15
+      "chance": 46,
+      "kills": 72
+     },
+     {
+      "id": 272027,
+      "name": "Mark of Xavius",
+      "quality": 3,
+      "chance": 31,
+      "kills": 72
      },
      {
       "id": 280074,
       "name": "Scalding Flamehoof",
       "quality": 3,
-      "chance": 27,
-      "kills": 15
+      "chance": 28,
+      "kills": 72
      },
      {
       "id": 280076,
       "name": "Horns of Varrox",
       "quality": 3,
-      "chance": 13,
-      "kills": 15
+      "chance": 22,
+      "kills": 72
+     },
+     {
+      "id": 249692,
+      "name": "Head of Varrox Bleakhoof",
+      "quality": 1,
+      "chance": 8.3,
+      "kills": 72
+     }
+    ]
+   },
+   {
+    "boss": "Tunnelweb Matriarch",
+    "kind": "rare",
+    "items": [
+     {
+      "id": 280085,
+      "name": "Tunnelweb Pincer",
+      "quality": 3,
+      "chance": 75,
+      "kills": 8
+     }
+    ]
+   },
+   {
+    "boss": "Sabella No-Eyes",
+    "kind": "rare",
+    "items": [
+     {
+      "id": 280084,
+      "name": "Furbolg Rib Protector",
+      "quality": 3,
+      "chance": 75,
+      "kills": 4
+     }
+    ]
+   },
+   {
+    "boss": "Impaan the Imprisoner",
+    "kind": "boss",
+    "items": [
+     {
+      "id": 280056,
+      "name": "Flameslash Crescent",
+      "quality": 3,
+      "chance": 40,
+      "kills": 67
+     },
+     {
+      "id": 280058,
+      "name": "Impish Chain Hood",
+      "quality": 3,
+      "chance": 37,
+      "kills": 67
+     },
+     {
+      "id": 280057,
+      "name": "Robes of Dark Summons",
+      "quality": 3,
+      "chance": 19,
+      "kills": 67
+     }
+    ]
+   },
+   {
+    "boss": "Elder Shaman Bloodmane",
+    "kind": "boss",
+    "items": [
+     {
+      "id": 276893,
+      "name": "Blackmaw Ritual Totem",
+      "quality": 1,
+      "chance": 47,
+      "kills": 62
+     },
+     {
+      "id": 280068,
+      "name": "Bloody Claws of Attack",
+      "quality": 3,
+      "chance": 32,
+      "kills": 62
+     },
+     {
+      "id": 280070,
+      "name": "Veilpiercer Girdle",
+      "quality": 3,
+      "chance": 29,
+      "kills": 62
+     },
+     {
+      "id": 280069,
+      "name": "Shamanic Wristguards",
+      "quality": 3,
+      "chance": 15,
+      "kills": 62
+     },
+     {
+      "id": 286415,
+      "name": "Reliquary of Tyr",
+      "quality": 4,
+      "chance": 8.1,
+      "kills": 62
+     }
+    ]
+   },
+   {
+    "boss": "Blackmaw Behemoth",
+    "kind": "boss",
+    "items": [
+     {
+      "id": 280065,
+      "name": "Behemoth Bones",
+      "quality": 3,
+      "chance": 40,
+      "kills": 68
+     },
+     {
+      "id": 280066,
+      "name": "Trousers of the Ebon Giant",
+      "quality": 3,
+      "chance": 29,
+      "kills": 68
+     },
+     {
+      "id": 280067,
+      "name": "Blackmaw Chain Belt",
+      "quality": 3,
+      "chance": 26,
+      "kills": 68
      }
     ]
    },
@@ -924,35 +993,42 @@
       "id": 280073,
       "name": "Burnished Pridescales",
       "quality": 3,
-      "chance": 60,
-      "kills": 15
-     },
-     {
-      "id": 280072,
-      "name": "Cowl of Dark Ambition",
-      "quality": 3,
-      "chance": 27,
-      "kills": 15
+      "chance": 51,
+      "kills": 57
      },
      {
       "id": 280071,
       "name": "Flamebreak Talisman",
       "quality": 3,
-      "chance": 13,
-      "kills": 15
+      "chance": 26,
+      "kills": 57
+     },
+     {
+      "id": 280072,
+      "name": "Cowl of Dark Ambition",
+      "quality": 3,
+      "chance": 21,
+      "kills": 57
      }
     ]
    },
    {
-    "boss": "Trash mobs",
-    "kind": "trash",
+    "boss": "Moontouched Wanderer",
+    "kind": "rare",
     "items": [
      {
-      "id": 287034,
-      "name": "Grove Subjugator's Blade",
+      "id": 280080,
+      "name": "Claymore of Two Moons",
       "quality": 3,
-      "chance": 0,
-      "kills": 0
+      "chance": 45,
+      "kills": 11
+     },
+     {
+      "id": 280079,
+      "name": "Lunarlight Robe",
+      "quality": 3,
+      "chance": 36,
+      "kills": 11
      }
     ]
    }
@@ -2626,8 +2702,8 @@
       "id": 251961,
       "name": "Arcane Mote",
       "quality": 1,
-      "chance": 60,
-      "kills": 184
+      "chance": 61,
+      "kills": 231
      }
     ]
    },
@@ -4638,21 +4714,21 @@
       "name": "Supple Bellyskin Leggings",
       "quality": 3,
       "chance": 37,
-      "kills": 155
+      "kills": 182
      },
      {
       "id": 273023,
       "name": "Saltscale Girdle",
       "quality": 3,
-      "chance": 26,
-      "kills": 155
+      "chance": 28,
+      "kills": 182
      },
      {
       "id": 273024,
       "name": "Glinteye Slippers",
       "quality": 3,
-      "chance": 37,
-      "kills": 155
+      "chance": 35,
+      "kills": 182
      }
     ]
    },
@@ -4664,29 +4740,29 @@
       "id": 273025,
       "name": "Raptorclaw Greaves",
       "quality": 3,
-      "chance": 33,
-      "kills": 128
+      "chance": 31,
+      "kills": 150
      },
      {
       "id": 273026,
       "name": "Garb of Florid Feathers",
       "quality": 3,
       "chance": 31,
-      "kills": 128
+      "kills": 150
      },
      {
       "id": 273027,
       "name": "Raptor's Gaze",
       "quality": 3,
-      "chance": 25,
-      "kills": 128
+      "chance": 24,
+      "kills": 150
      },
      {
       "id": 273106,
       "name": "Blueprint: Greenhouse",
       "quality": 2,
-      "chance": 6.3,
-      "kills": 128
+      "chance": 6.7,
+      "kills": 150
      }
     ]
    },
@@ -4711,43 +4787,43 @@
       "id": 273028,
       "name": "Reliquary Mantle",
       "quality": 3,
-      "chance": 29,
-      "kills": 171
+      "chance": 30,
+      "kills": 202
      },
      {
       "id": 273030,
       "name": "Ring of Power Regulation",
       "quality": 3,
       "chance": 26,
-      "kills": 171
+      "kills": 202
      },
      {
       "id": 270865,
       "name": "Titan Relic",
       "quality": 1,
-      "chance": 41,
-      "kills": 171
+      "chance": 45,
+      "kills": 202
      },
      {
       "id": 273029,
       "name": "Golemsight Long Gun",
       "quality": 3,
-      "chance": 32,
-      "kills": 171
+      "chance": 31,
+      "kills": 202
      },
      {
       "id": 273097,
       "name": "Blueprint: Rock Garden",
       "quality": 2,
-      "chance": 4.7,
-      "kills": 171
+      "chance": 5.9,
+      "kills": 202
      },
      {
       "id": 270866,
       "name": "Titan Relic",
       "quality": 1,
-      "chance": 39,
-      "kills": 171
+      "chance": 36,
+      "kills": 202
      }
     ]
    },
@@ -5181,22 +5257,22 @@
       "id": 270227,
       "name": "Ephemeral Choker",
       "quality": 3,
-      "chance": 31,
-      "kills": 142
+      "chance": 32,
+      "kills": 176
      },
      {
       "id": 271096,
       "name": "Aetherwisp Bracers",
       "quality": 3,
-      "chance": 30,
-      "kills": 142
+      "chance": 28,
+      "kills": 176
      },
      {
       "id": 271097,
       "name": "Spiritwraith Drape",
       "quality": 3,
-      "chance": 39,
-      "kills": 142
+      "chance": 40,
+      "kills": 176
      }
     ]
    },
@@ -5209,21 +5285,21 @@
       "name": "Kindlegem Girdle",
       "quality": 3,
       "chance": 28,
-      "kills": 110
+      "kills": 135
      },
      {
       "id": 270231,
       "name": "Flamefist Grips",
       "quality": 3,
-      "chance": 41,
-      "kills": 110
+      "chance": 39,
+      "kills": 135
      },
      {
       "id": 271095,
       "name": "Fang of Magmatus",
       "quality": 3,
-      "chance": 31,
-      "kills": 110
+      "chance": 33,
+      "kills": 135
      }
     ]
    },
@@ -5235,22 +5311,22 @@
       "id": 270228,
       "name": "Golemheart Stave",
       "quality": 3,
-      "chance": 30,
-      "kills": 122
+      "chance": 29,
+      "kills": 146
      },
      {
       "id": 270229,
       "name": "Treads of the Protector Golem",
       "quality": 3,
-      "chance": 35,
-      "kills": 122
+      "chance": 36,
+      "kills": 146
      },
      {
       "id": 271098,
       "name": "Golemguard Chest",
       "quality": 3,
-      "chance": 34,
-      "kills": 122
+      "chance": 35,
+      "kills": 146
      }
     ]
    },
@@ -5262,29 +5338,29 @@
       "id": 270256,
       "name": "Durgen's Crescent Axe",
       "quality": 3,
-      "chance": 24,
-      "kills": 130
+      "chance": 25,
+      "kills": 165
      },
      {
       "id": 270260,
       "name": "Direhammer Leggings",
       "quality": 3,
-      "chance": 28,
-      "kills": 130
+      "chance": 29,
+      "kills": 165
      },
      {
       "id": 270261,
       "name": "Robes of the Disgraced Thane",
       "quality": 3,
-      "chance": 26,
-      "kills": 130
+      "chance": 25,
+      "kills": 165
      },
      {
       "id": 274286,
       "name": "Durgen Dirgehammer's Head",
       "quality": 1,
-      "chance": 64,
-      "kills": 130
+      "chance": 62,
+      "kills": 165
      }
     ]
    }
@@ -5295,32 +5371,32 @@
     "kind": "boss",
     "items": [
      {
-      "id": 274995,
-      "name": "Slavecrusher Scepter",
-      "quality": 3,
-      "chance": 37,
-      "kills": 65
-     },
-     {
       "id": 274997,
       "name": "Chain of Binding",
       "quality": 3,
-      "chance": 32,
-      "kills": 65
+      "chance": 37,
+      "kills": 131
+     },
+     {
+      "id": 274995,
+      "name": "Slavecrusher Scepter",
+      "quality": 3,
+      "chance": 33,
+      "kills": 131
      },
      {
       "id": 274996,
       "name": "Resistance Breaker Spaulder",
       "quality": 3,
-      "chance": 31,
-      "kills": 65
+      "chance": 30,
+      "kills": 131
      },
      {
       "id": 273101,
       "name": "Blueprint: Expert Campfire",
       "quality": 2,
       "chance": 3.1,
-      "kills": 65
+      "kills": 131
      }
     ]
    },
@@ -5332,29 +5408,56 @@
       "id": 267104,
       "name": "Tome of Twilight",
       "quality": 1,
-      "chance": 83,
-      "kills": 69
+      "chance": 75,
+      "kills": 134
+     },
+     {
+      "id": 275006,
+      "name": "Krol'dok Warplate Helmet",
+      "quality": 3,
+      "chance": 30,
+      "kills": 134
      },
      {
       "id": 275004,
       "name": "Chain of the Corruptor",
       "quality": 3,
       "chance": 28,
-      "kills": 69
+      "kills": 134
      },
      {
       "id": 275005,
       "name": "Krol'dok Warplate Chest",
       "quality": 3,
       "chance": 26,
-      "kills": 69
+      "kills": 134
+     }
+    ]
+   },
+   {
+    "boss": "Bossman Toof",
+    "kind": "boss",
+    "items": [
+     {
+      "id": 286429,
+      "name": "Big-Belly Belt",
+      "quality": 3,
+      "chance": 33,
+      "kills": 106
      },
      {
-      "id": 275006,
-      "name": "Krol'dok Warplate Helmet",
+      "id": 286430,
+      "name": "Toofbreaker",
       "quality": 3,
-      "chance": 26,
-      "kills": 69
+      "chance": 33,
+      "kills": 106
+     },
+     {
+      "id": 286428,
+      "name": "Band of Bossman",
+      "quality": 3,
+      "chance": 32,
+      "kills": 106
      }
     ]
    },
@@ -5366,15 +5469,15 @@
       "id": 279857,
       "name": "Kroog's Backscratcher",
       "quality": 3,
-      "chance": 60,
-      "kills": 5
+      "chance": 56,
+      "kills": 9
      },
      {
       "id": 279863,
       "name": "Black Horn Necklace",
       "quality": 3,
-      "chance": 40,
-      "kills": 5
+      "chance": 44,
+      "kills": 9
      }
     ]
    },
@@ -5387,96 +5490,96 @@
       "name": "Shadowlight Athame",
       "quality": 3,
       "chance": 36,
-      "kills": 59
+      "kills": 121
      },
      {
       "id": 274999,
       "name": "Shadecaster's Leggings",
       "quality": 3,
-      "chance": 32,
-      "kills": 59
+      "chance": 33,
+      "kills": 121
      },
      {
       "id": 275000,
       "name": "Zarmok's Plated Signet",
       "quality": 3,
-      "chance": 32,
-      "kills": 59
+      "chance": 31,
+      "kills": 121
      }
     ]
    },
    {
-    "boss": "Handler Ashka",
+    "boss": "War Handler Ashka",
     "kind": "boss",
     "items": [
      {
       "id": 275002,
       "name": "War Handler's Gaze",
       "quality": 3,
-      "chance": 47,
-      "kills": 51
+      "chance": 40,
+      "kills": 103
      },
      {
       "id": 275001,
       "name": "Bloodied Gutslicer",
       "quality": 3,
-      "chance": 33,
-      "kills": 51
+      "chance": 32,
+      "kills": 103
      },
      {
       "id": 275003,
       "name": "Worgbinder's Treads",
       "quality": 3,
-      "chance": 20,
-      "kills": 51
+      "chance": 28,
+      "kills": 103
      }
     ]
    },
    {
-    "boss": "Overseer Mugg",
+    "boss": "Overlord Mugg",
     "kind": "boss",
     "items": [
      {
       "id": 267086,
       "name": "Eye of Mugg",
       "quality": 1,
-      "chance": 77,
-      "kills": 73
+      "chance": 68,
+      "kills": 145
+     },
+     {
+      "id": 275008,
+      "name": "Mugg's Crosser",
+      "quality": 3,
+      "chance": 23,
+      "kills": 145
+     },
+     {
+      "id": 275010,
+      "name": "Strongly Scented Hood",
+      "quality": 3,
+      "chance": 23,
+      "kills": 145
      },
      {
       "id": 271721,
       "name": "Krol'dok Ogre Key",
       "quality": 1,
       "chance": 22,
-      "kills": 73
-     },
-     {
-      "id": 275009,
-      "name": "Emblem of Slamming",
-      "quality": 3,
-      "chance": 22,
-      "kills": 73
-     },
-     {
-      "id": 275010,
-      "name": "Strongly Scented Hood",
-      "quality": 3,
-      "chance": 22,
-      "kills": 73
+      "kills": 145
      },
      {
       "id": 275007,
       "name": "Mugg's Jabber",
       "quality": 3,
       "chance": 21,
-      "kills": 73
+      "kills": 145
      },
      {
-      "id": 275008,
-      "name": "Mugg's Crosser",
+      "id": 275009,
+      "name": "Emblem of Slamming",
       "quality": 3,
-      "chance": 19,
-      "kills": 73
+      "chance": 21,
+      "kills": 145
      }
     ]
    },
@@ -5536,6 +5639,13 @@
      {
       "id": 287014,
       "name": "Krol'dok Warplate Pauldrons",
+      "quality": 3,
+      "chance": 0,
+      "kills": 0
+     },
+     {
+      "id": 287015,
+      "name": "Supreme Smasher",
       "quality": 3,
       "chance": 0,
       "kills": 0
@@ -7580,36 +7690,36 @@
       "id": 271204,
       "name": "Meathook Slicer",
       "quality": 3,
-      "chance": 29,
-      "kills": 203
+      "chance": 30,
+      "kills": 248
      },
      {
       "id": 271205,
       "name": "Abomination Bones",
       "quality": 3,
-      "chance": 32,
-      "kills": 203
+      "chance": 30,
+      "kills": 248
      },
      {
       "id": 271206,
       "name": "Leftover Abomination Skin",
       "quality": 3,
       "chance": 27,
-      "kills": 203
+      "kills": 248
      },
      {
       "id": 280438,
       "name": "Abominable Head",
       "quality": 1,
-      "chance": 55,
-      "kills": 203
+      "chance": 54,
+      "kills": 248
      },
      {
       "id": 268518,
       "name": "Head of the Baron",
       "quality": 1,
-      "chance": 24,
-      "kills": 203
+      "chance": 23,
+      "kills": 248
      }
     ]
    },
@@ -7621,29 +7731,29 @@
       "id": 271201,
       "name": "Atrophic Girdle",
       "quality": 3,
-      "chance": 25,
-      "kills": 178
+      "chance": 26,
+      "kills": 216
      },
      {
       "id": 271202,
       "name": "Witherbite Bracers",
       "quality": 3,
-      "chance": 29,
-      "kills": 178
+      "chance": 28,
+      "kills": 216
      },
      {
       "id": 271203,
       "name": "Segmented Spider Leg",
       "quality": 3,
       "chance": 35,
-      "kills": 178
+      "kills": 216
      },
      {
       "id": 275443,
       "name": "Highly Toxic Strain",
       "quality": 1,
-      "chance": 35,
-      "kills": 178
+      "chance": 36,
+      "kills": 216
      }
     ]
    },
@@ -7655,22 +7765,22 @@
       "id": 271207,
       "name": "Rotmender's Leggings",
       "quality": 3,
-      "chance": 36,
-      "kills": 154
+      "chance": 33,
+      "kills": 189
      },
      {
       "id": 271208,
       "name": "Grip of Fear",
       "quality": 3,
-      "chance": 37,
-      "kills": 154
+      "chance": 40,
+      "kills": 189
      },
      {
       "id": 271216,
       "name": "Scepter of the Abandoned",
       "quality": 3,
       "chance": 27,
-      "kills": 154
+      "kills": 189
      }
     ]
    },
@@ -7683,21 +7793,21 @@
       "name": "Bonerust Leggings",
       "quality": 3,
       "chance": 33,
-      "kills": 163
+      "kills": 202
      },
      {
       "id": 271210,
       "name": "Tuskwrap Belt",
       "quality": 3,
-      "chance": 33,
-      "kills": 163
+      "chance": 34,
+      "kills": 202
      },
      {
       "id": 271217,
       "name": "Corpse Chopper",
       "quality": 3,
       "chance": 34,
-      "kills": 163
+      "kills": 202
      }
     ]
    },
@@ -7709,29 +7819,29 @@
       "id": 271213,
       "name": "Mirror of Rath'mael",
       "quality": 3,
-      "chance": 37,
-      "kills": 185
+      "chance": 38,
+      "kills": 247
      },
      {
       "id": 271214,
       "name": "Rotmender's Treads",
       "quality": 3,
-      "chance": 30,
-      "kills": 185
+      "chance": 31,
+      "kills": 247
      },
      {
       "id": 271215,
       "name": "Coldspire Staff",
       "quality": 3,
-      "chance": 32,
-      "kills": 185
+      "chance": 30,
+      "kills": 247
      },
      {
       "id": 273085,
       "name": "Blueprint: Fermenter",
       "quality": 2,
-      "chance": 6.5,
-      "kills": 185
+      "chance": 6.9,
+      "kills": 247
      },
      {
       "id": 273103,
@@ -7750,22 +7860,22 @@
       "id": 271211,
       "name": "Vilewalkers",
       "quality": 3,
-      "chance": 38,
-      "kills": 162
+      "chance": 37,
+      "kills": 193
      },
      {
       "id": 271212,
       "name": "Bloodied Chestwraps",
       "quality": 3,
-      "chance": 30,
-      "kills": 162
+      "chance": 32,
+      "kills": 193
      },
      {
       "id": 271218,
       "name": "Vileblood Scimitar",
       "quality": 3,
       "chance": 31,
-      "kills": 162
+      "kills": 193
      }
     ]
    },
@@ -11688,25 +11798,25 @@
     "kind": "boss",
     "items": [
      {
-      "id": 280011,
-      "name": "Deeproar Cord",
+      "id": 280010,
+      "name": "Gargantuan Wristguards",
       "quality": 3,
-      "chance": 50,
-      "kills": 8
+      "chance": 53,
+      "kills": 38
      },
      {
       "id": 280009,
       "name": "Titanosaur Scale Pendant",
       "quality": 3,
-      "chance": 38,
-      "kills": 8
+      "chance": 50,
+      "kills": 38
      },
      {
-      "id": 280010,
-      "name": "Gargantuan Wristguards",
+      "id": 280011,
+      "name": "Deeproar Cord",
       "quality": 3,
-      "chance": 38,
-      "kills": 8
+      "chance": 42,
+      "kills": 38
      }
     ]
    },
@@ -11715,11 +11825,120 @@
     "kind": "boss",
     "items": [
      {
+      "id": 280017,
+      "name": "Octoclaw Chain Boots",
+      "quality": 3,
+      "chance": 39,
+      "kills": 33
+     },
+     {
       "id": 280015,
       "name": "Venomvessel Ring",
       "quality": 3,
-      "chance": 100,
-      "kills": 5
+      "chance": 33,
+      "kills": 33
+     },
+     {
+      "id": 280016,
+      "name": "Spiderchitin Wrap",
+      "quality": 3,
+      "chance": 27,
+      "kills": 33
+     }
+    ]
+   },
+   {
+    "boss": "Cinder",
+    "kind": "boss",
+    "items": []
+   },
+   {
+    "boss": "King Op",
+    "kind": "boss",
+    "items": []
+   },
+   {
+    "boss": "Bolt",
+    "kind": "boss",
+    "items": []
+   },
+   {
+    "boss": "Nanaya",
+    "kind": "boss",
+    "items": [
+     {
+      "id": 273128,
+      "name": "Maker's Spark",
+      "quality": 2,
+      "chance": 88,
+      "kills": 40
+     },
+     {
+      "id": 272028,
+      "name": "Freya's Sigil",
+      "quality": 3,
+      "chance": 55,
+      "kills": 40
+     },
+     {
+      "id": 280023,
+      "name": "Nanaya's Control Spire",
+      "quality": 3,
+      "chance": 30,
+      "kills": 40
+     },
+     {
+      "id": 280024,
+      "name": "Legplates of Reinforced Crystal",
+      "quality": 3,
+      "chance": 28,
+      "kills": 40
+     },
+     {
+      "id": 280025,
+      "name": "Leggings of Curation",
+      "quality": 3,
+      "chance": 28,
+      "kills": 40
+     },
+     {
+      "id": 273116,
+      "name": "Blueprint: Arcane Forge",
+      "quality": 2,
+      "chance": 5,
+      "kills": 40
+     }
+    ]
+   },
+   {
+    "boss": "Ravasaur Hunters",
+    "kind": "boss",
+    "items": []
+   },
+   {
+    "boss": "Thunderhoof",
+    "kind": "boss",
+    "items": [
+     {
+      "id": 280019,
+      "name": "Dinofrill Casque",
+      "quality": 3,
+      "chance": 36,
+      "kills": 39
+     },
+     {
+      "id": 280020,
+      "name": "Deep Jungle Rifle",
+      "quality": 3,
+      "chance": 33,
+      "kills": 39
+     },
+     {
+      "id": 280018,
+      "name": "Hammer of Thundering Hooves",
+      "quality": 3,
+      "chance": 31,
+      "kills": 39
      }
     ]
    },
@@ -11728,18 +11947,25 @@
     "kind": "boss",
     "items": [
      {
-      "id": 280021,
-      "name": "Tooth of the Matriarch",
-      "quality": 3,
-      "chance": 56,
-      "kills": 9
-     },
-     {
       "id": 280022,
       "name": "Scaleguard Scimitar",
       "quality": 3,
-      "chance": 33,
-      "kills": 9
+      "chance": 40,
+      "kills": 40
+     },
+     {
+      "id": 280021,
+      "name": "Tooth of the Matriarch",
+      "quality": 3,
+      "chance": 35,
+      "kills": 40
+     },
+     {
+      "id": 280045,
+      "name": "Regal Direhorn Drape",
+      "quality": 3,
+      "chance": 25,
+      "kills": 40
      }
     ]
    },
@@ -11752,104 +11978,6 @@
     "boss": "Vitrix",
     "kind": "boss",
     "items": []
-   },
-   {
-    "boss": "Nanaya",
-    "kind": "boss",
-    "items": [
-     {
-      "id": 273128,
-      "name": "Maker's Spark",
-      "quality": 2,
-      "chance": 100,
-      "kills": 7
-     },
-     {
-      "id": 280023,
-      "name": "Nanaya's Control Spire",
-      "quality": 3,
-      "chance": 43,
-      "kills": 7
-     }
-    ]
-   },
-   {
-    "boss": "Ravasaur Hunters",
-    "kind": "boss",
-    "items": [
-     {
-      "id": 4696,
-      "name": "Lapidis Tankard of Tidesippe",
-      "quality": 3,
-      "chance": 22,
-      "kills": 9
-     }
-    ]
-   },
-   {
-    "boss": "Thunderhoof",
-    "kind": "boss",
-    "items": [
-     {
-      "id": 280019,
-      "name": "Dinofrill Casque",
-      "quality": 3,
-      "chance": 38,
-      "kills": 8
-     },
-     {
-      "id": 280020,
-      "name": "Deep Jungle Rifle",
-      "quality": 3,
-      "chance": 38,
-      "kills": 8
-     },
-     {
-      "id": 280018,
-      "name": "Hammer of Thundering Hooves",
-      "quality": 3,
-      "chance": 25,
-      "kills": 8
-     }
-    ]
-   },
-   {
-    "boss": "Cinder",
-    "kind": "boss",
-    "items": [
-     {
-      "id": 280029,
-      "name": "Cinderedge Crescent",
-      "quality": 3,
-      "chance": 67,
-      "kills": 6
-     }
-    ]
-   },
-   {
-    "boss": "King Op",
-    "kind": "boss",
-    "items": []
-   },
-   {
-    "boss": "Bolt",
-    "kind": "boss",
-    "items": [
-     {
-      "id": 280031,
-      "name": "Sparklance Wand",
-      "quality": 3,
-      "chance": 50,
-      "kills": 8
-     },
-     {
-      "id": 280032,
-      "name": "Bolt's Charged Eyeball",
-      "quality": 3,
-      "chance": 50,
-      "kills": 8
-     }
-    ]
    }
   ],
   "stratholme-main-gate": [
@@ -14154,7 +14282,7 @@
      {
       "id": 10781,
       "name": "Hakkari Breastplate",
-      "quality": 3,
+      "quality": 2,
       "chance": 0,
       "kills": 0
      },
@@ -14742,29 +14870,29 @@
       "id": 274598,
       "name": "Bloodslash Axe",
       "quality": 3,
-      "chance": 35,
-      "kills": 150
+      "chance": 36,
+      "kills": 211
      },
      {
       "id": 274599,
       "name": "Oathbound Bracers",
       "quality": 3,
-      "chance": 34,
-      "kills": 150
+      "chance": 33,
+      "kills": 211
      },
      {
       "id": 274600,
       "name": "Berserker Shackles",
       "quality": 3,
       "chance": 31,
-      "kills": 150
+      "kills": 211
      },
      {
       "id": 271718,
       "name": "Linken's Boots of Iron",
       "quality": 3,
-      "chance": 1.3,
-      "kills": 150
+      "chance": 1.4,
+      "kills": 211
      }
     ]
    },
@@ -14776,29 +14904,29 @@
       "id": 276894,
       "name": "Ancient Gurubashi Idol",
       "quality": 1,
-      "chance": 86,
-      "kills": 106
+      "chance": 80,
+      "kills": 153
      },
      {
       "id": 274614,
       "name": "Knucklebone Ring",
       "quality": 3,
-      "chance": 29,
-      "kills": 106
-     },
-     {
-      "id": 274607,
-      "name": "Viscera Spaulders",
-      "quality": 3,
-      "chance": 25,
-      "kills": 106
+      "chance": 27,
+      "kills": 153
      },
      {
       "id": 274606,
       "name": "Bloodspine Staff",
       "quality": 3,
-      "chance": 24,
-      "kills": 106
+      "chance": 26,
+      "kills": 153
+     },
+     {
+      "id": 274607,
+      "name": "Viscera Spaulders",
+      "quality": 3,
+      "chance": 26,
+      "kills": 153
      }
     ]
    },
@@ -14807,32 +14935,32 @@
     "kind": "boss",
     "items": [
      {
-      "id": 274609,
-      "name": "Serpentbane Crown",
-      "quality": 3,
-      "chance": 35,
-      "kills": 102
-     },
-     {
       "id": 274610,
       "name": "Ritual-Binder's Gloves",
       "quality": 3,
-      "chance": 33,
-      "kills": 102
+      "chance": 39,
+      "kills": 140
+     },
+     {
+      "id": 274609,
+      "name": "Serpentbane Crown",
+      "quality": 3,
+      "chance": 34,
+      "kills": 140
      },
      {
       "id": 274608,
       "name": "Maw of Min'loth",
       "quality": 3,
-      "chance": 31,
-      "kills": 102
+      "chance": 27,
+      "kills": 140
      },
      {
       "id": 271718,
       "name": "Linken's Boots of Iron",
       "quality": 3,
-      "chance": 2.9,
-      "kills": 102
+      "chance": 2.1,
+      "kills": 140
      }
     ]
    },
@@ -14844,15 +14972,15 @@
       "id": 286658,
       "name": "Umbral Scaled Belt",
       "quality": 3,
-      "chance": 55,
-      "kills": 11
+      "chance": 50,
+      "kills": 14
      },
      {
       "id": 286662,
       "name": "Deep-Dweller's Grips",
       "quality": 3,
-      "chance": 45,
-      "kills": 11
+      "chance": 50,
+      "kills": 14
      }
     ]
    },
@@ -14865,21 +14993,21 @@
       "name": "Harpoon of Command",
       "quality": 3,
       "chance": 39,
-      "kills": 99
+      "kills": 143
      },
      {
       "id": 274602,
       "name": "Brinebelly Leggings",
       "quality": 3,
-      "chance": 36,
-      "kills": 99
+      "chance": 32,
+      "kills": 143
      },
      {
       "id": 274613,
       "name": "Priestess Cloak",
       "quality": 3,
-      "chance": 24,
-      "kills": 99
+      "chance": 29,
+      "kills": 143
      }
     ]
    },
@@ -14891,29 +15019,29 @@
       "id": 274604,
       "name": "Frosty Blunderbuss",
       "quality": 3,
-      "chance": 40,
-      "kills": 131
-     },
-     {
-      "id": 274603,
-      "name": "Dreadfrost Saber",
-      "quality": 3,
-      "chance": 31,
-      "kills": 131
+      "chance": 35,
+      "kills": 183
      },
      {
       "id": 274605,
       "name": "Briny Sash",
       "quality": 3,
-      "chance": 29,
-      "kills": 131
+      "chance": 35,
+      "kills": 183
+     },
+     {
+      "id": 274603,
+      "name": "Dreadfrost Saber",
+      "quality": 3,
+      "chance": 30,
+      "kills": 183
      },
      {
       "id": 271718,
       "name": "Linken's Boots of Iron",
       "quality": 3,
-      "chance": 1.5,
-      "kills": 131
+      "chance": 1.1,
+      "kills": 183
      }
     ]
    },
@@ -14922,25 +15050,25 @@
     "kind": "boss",
     "items": [
      {
-      "id": 274612,
-      "name": "Waterlogged Burial Shroud",
-      "quality": 3,
-      "chance": 36,
-      "kills": 78
-     },
-     {
       "id": 274611,
       "name": "Robe of the Drowned",
       "quality": 3,
-      "chance": 32,
-      "kills": 78
+      "chance": 35,
+      "kills": 109
+     },
+     {
+      "id": 274612,
+      "name": "Waterlogged Burial Shroud",
+      "quality": 3,
+      "chance": 33,
+      "kills": 109
      },
      {
       "id": 274615,
       "name": "Heart of the Primeval",
       "quality": 3,
       "chance": 32,
-      "kills": 78
+      "kills": 109
      }
     ]
    },
@@ -14953,14 +15081,14 @@
       "name": "Flamestarter's Signet",
       "quality": 3,
       "chance": 53,
-      "kills": 15
+      "kills": 17
      },
      {
       "id": 286650,
       "name": "Pyromancer's Baton",
       "quality": 3,
       "chance": 47,
-      "kills": 15
+      "kills": 17
      }
     ]
    },
@@ -14969,18 +15097,18 @@
     "kind": "rare",
     "items": [
      {
-      "id": 286649,
-      "name": "Tidebound Dagger",
-      "quality": 3,
-      "chance": 63,
-      "kills": 8
-     },
-     {
       "id": 286646,
       "name": "Gill's Gills",
       "quality": 3,
-      "chance": 38,
-      "kills": 8
+      "chance": 50,
+      "kills": 10
+     },
+     {
+      "id": 286649,
+      "name": "Tidebound Dagger",
+      "quality": 3,
+      "chance": 50,
+      "kills": 10
      }
     ]
    },
@@ -15033,6 +15161,13 @@
      {
       "id": 287004,
       "name": "Touch of the Depths",
+      "quality": 3,
+      "chance": 0,
+      "kills": 0
+     },
+     {
+      "id": 287005,
+      "name": "Sword of Dismemberment",
       "quality": 3,
       "chance": 0,
       "kills": 0

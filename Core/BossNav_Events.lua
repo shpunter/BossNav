@@ -3,6 +3,7 @@ local ADDON, ns = ...
 -- from the files loaded before this one
 local ApplySavedBossPins     = ns.ApplySavedBossPins
 local ApplySavedExtraBosses  = ns.ApplySavedExtraBosses
+local ApplyDropLog           = ns.ApplyDropLog
 local ApplySavedPortraits    = ns.ApplySavedPortraits
 local LearnEncounterPortraits = ns.LearnEncounterPortraits
 local LearnPortrait          = ns.LearnPortrait
@@ -22,7 +23,9 @@ local IsSecret               = ns.IsSecret
 local OnBossKilled           = ns.OnBossKilled
 local OnEncounterStart       = ns.OnEncounterStart
 local OnGroupRosterChanged   = ns.OnGroupRosterChanged
+local OnDropChat             = ns.OnDropChat
 local OnLootMessage          = ns.OnLootMessage
+local OnLootOpened           = ns.OnLootOpened
 local OnLootPopup            = ns.OnLootPopup
 local OnMoneyChanged         = ns.OnMoneyChanged
 local OnXPChanged            = ns.OnXPChanged
@@ -81,6 +84,8 @@ events:RegisterEvent("ENCOUNTER_START")
 events:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT")
 -- Loot roll tracker: the game's own "X has selected Need for: [item]" chat lines.
 events:RegisterEvent("CHAT_MSG_LOOT")
+-- Drop log: what each corpse you loot holds (BossNav_DropWatch.lua)
+events:RegisterEvent("LOOT_OPENED")
 -- Profession tracker: every gather and every recipe is a spell cast of a group unit.
 events:RegisterEvent("UNIT_SPELLCAST_SUCCEEDED")
 -- ...and for teammates, whose cast spells the client hides: "Bob creates [X]."
@@ -97,6 +102,7 @@ events:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5)
             SafeCall(DropOtherFactionBosses)
             SafeCall(ApplySavedBossPins)
             SafeCall(ApplySavedPortraits)
+            SafeCall(ApplyDropLog)
             SafeCall(RestoreTravelTarget)
             Print("loaded. /bnav opens the map, /bnav help lists commands.")
         end
@@ -170,6 +176,9 @@ events:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5)
         local ok, drop = SafeCall(OnLootMessage, arg1)
         if ok and drop then SafeCall(OnLootPopup, drop) end
         SafeCall(OnProfLootMessage, arg1)
+        SafeCall(OnDropChat, arg1)
+    elseif event == "LOOT_OPENED" then
+        SafeCall(OnLootOpened)
     elseif event == "CHAT_MSG_TRADESKILLS" then
         SafeCall(OnTradeSkillMessage, arg1)
     elseif event == "CHAT_MSG_SYSTEM" then
