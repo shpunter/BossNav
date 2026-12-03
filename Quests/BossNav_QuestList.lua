@@ -132,7 +132,10 @@ local function StartText(q)
     elseif q.start == "object" then
         who = who .. " (object)"
     end
-    if q.inside then return who, "inside the dungeon" end
+    if q.inside then
+        local place = ns.QuestGiverInside(q)
+        return who, "inside the dungeon" .. (place and (", " .. place) or "")
+    end
     if q.zone and q.x then
         return who, string.format("%s  %.1f, %.1f%s", q.zone, q.x, q.y, q.approx and " (about)" or "")
     end
@@ -151,17 +154,20 @@ end
 -- with no turn-in NPC in the data.
 local function HandInOf(q)
     if q.turnin then
-        return { who = q.turnin, zone = q.tzone, x = q.tx, y = q.ty, inside = q.tinside }
+        return { who = q.turnin, zone = q.tzone, x = q.tx, y = q.ty, inside = q.tinside, at = q.tat }
     end
     if q.start == "item" or q.start == "object" then return nil end
-    return { who = q.giver, zone = q.zone, x = q.x, y = q.y, inside = q.inside, same = true }
+    return { who = q.giver, zone = q.zone, x = q.x, y = q.y, inside = q.inside, at = q.at, same = true }
 end
 
 local function TurninText(q)
     local h = HandInOf(q)
     if not (h and h.who) then return "not known" end
     if h.same and not q.inside then return h.who .. "  |cff3d2b12(the giver, same place)|r" end
-    if h.inside then return h.who .. ", inside the dungeon" end
+    if h.inside then
+        local place = ns.QuestInsidePlace(h.at)
+        return h.who .. "  |cff033a03inside the dungeon" .. (place and (", " .. place) or "") .. "|r"
+    end
     if h.zone and h.x then return string.format("%s  |cff033a03%s  %.1f, %.1f|r", h.who, h.zone, h.x, h.y) end
     return h.who .. (h.zone and (", " .. h.zone) or "")
 end

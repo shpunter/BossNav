@@ -165,9 +165,14 @@ local DUNGEONS = {
         {"The Lost Dwarves",57.3,80.0,1},{"Revelosh",52.2,63.0,1},{"Ironaya",36.1,64.1,1},{"Obsidian Sentinel",28.3,52.2,1},
         {"Ancient Stone Keeper",46.5,38.3,1},{"Galgann Firehammer",25.8,28.3,1},{"Grimlok",21.3,22.6,1},{"Archaedas",40.8,14.3,1},
     } },
+    -- cmangos spawn points converted with retail UiMapAssignment 219
+    -- bounds (checked: trash lands on the map's paths, entrance on the
+    -- portal). Gahz'rilla is summoned in Velratha's pool; Nekrum and
+    -- Sezz'ziz come up the stairs of the north-west pyramid where
+    -- Sergeant Bly's group is caged (the purple area).
     { zones = {"Zul'Farrak"}, folder = "ZulFarrak", floors = {1}, special = true, bosses = {
-        {"Antu'sul",62.9,23.9,1},{"Theka the Martyr",51.6,22.8,1},{"Witch Doctor Zum'rah",28.8,14.8,1},{"Nekrum Gutchewer",29.8,18.3,1},
-        {"Shadowpriest Sezz'ziz",24.0,15.2,1},{"Hydromancer Velratha",41.4,29.1,1},{"Gahz'rilla",62.7,63.3,1},{"Chief Ukorz Sandscalp",88.0,63.3,1},
+        {"Antu'sul",67.5,22.3,1},{"Theka the Martyr",54.2,25.8,1},{"Witch Doctor Zum'rah",43.1,13.2,1},{"Nekrum Gutchewer",28.5,14.5,1},
+        {"Shadowpriest Sezz'ziz",31.5,19.5,1},{"Hydromancer Velratha",28.3,35.0,1},{"Gahz'rilla",32.0,39.0,1},{"Chief Ukorz Sandscalp",42.9,30.7,1},
     } },
     { zones = {"Maraudon"}, folder = "Maraudon", floors = {1,2}, floorNames = {"Orange / Purple Side","Earth Song Falls"}, bosses = {
         {"Noxxion",35.0,8.6,1},{"Razorlash",16.0,29.6,1},{"Lord Vyletongue",36.8,61.4,1},{"Celebras the Cursed",23.9,12.1,2},

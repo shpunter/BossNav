@@ -150,8 +150,8 @@ local QUESTS = {
         { id=704, name="Agmond's Fate", faction="A", level=30, qlevel=38, giver="Prospector Ironband", zone="Loch Modan", x=65.9, y=65.6 },
         { id=1360, name="Reclaimed Treasures", faction="A", level=33, qlevel=43, giver="Krom Stoutarm", zone="Ironforge", x=74.2, y=9.4 },
         { id=722, name="Amulet of Secrets", faction="A", level=35, qlevel=40, giver="Hammertoe Grez", zone="Loch Modan", x=37.3, y=85.8 },
-        { id=2240, name="The Hidden Chamber", faction="A", level=35, qlevel=40, giver="Baelog", inside=true, turnin="Prospector Stormpike", tzone="Ironforge", tx=74.6, ty=11.7 },
-        { id=2398, name="The Lost Dwarves", faction="A", level=35, qlevel=40, giver="Prospector Stormpike", zone="Ironforge", x=74.6, y=11.7, turnin="Baelog", tinside=true },
+        { id=2240, name="The Hidden Chamber", faction="A", level=35, qlevel=40, giver="Baelog", inside=true, at="The Lost Dwarves", turnin="Prospector Stormpike", tzone="Ironforge", tx=74.6, ty=11.7 },
+        { id=2398, name="The Lost Dwarves", faction="A", level=35, qlevel=40, giver="Prospector Stormpike", zone="Ironforge", x=74.6, y=11.7, turnin="Baelog", tinside=true, tat="The Lost Dwarves" },
         { id=1139, name="The Lost Tablets of Will", faction="A", level=35, qlevel=45, giver="Advisor Belgrum", zone="Ironforge", x=77.3, y=9.7 },
         { id=17, name="Uldaman Reagent Run", faction="A", level=36, qlevel=42, giver="Ghak Healtouch", zone="Loch Modan", x=37.1, y=49.4 },
         { id=2198, name="The Shattered Necklace", faction="A", level=37, qlevel=41, giver="Shattered Necklace", start="item", from="Shadowforge Surveyor, Shadowforge Ruffian, Shadowforge Digger", zone="Loch Modan", x=37.4, y=89.2, turnin="Talvash del Kissel", tzone="Ironforge", tx=36.4, ty=3.6 },
@@ -180,8 +180,8 @@ local QUESTS = {
         { id=7029, name="Vyletongue Corruption", faction="H", level=41, qlevel=47, giver="Vark Battlescar", zone="Desolace", x=23.2, y=70.3 },
         { id=7064, name="Corruption of Earth and Seed", faction="H", level=45, qlevel=51, giver="Selendra", zone="Desolace", x=26.9, y=77.7 },
         { id=7067, name="The Pariah's Instructions", faction="B", level=39, qlevel=48, giver="Centaur Pariah", zone="Desolace", x=50.4, y=86.7 },
-        { id=7044, name="Legends of Maraudon", faction="B", level=41, qlevel=49, giver="Cavindra", zone="Desolace", x=32.1, y=64.0, turnin="Celebras the Redeemed", tinside=true },
-        { id=7046, name="The Scepter of Celebras", faction="B", level=41, qlevel=49, giver="Celebras the Redeemed", inside=true },
+        { id=7044, name="Legends of Maraudon", faction="B", level=41, qlevel=49, giver="Cavindra", zone="Desolace", x=32.1, y=64.0, turnin="Celebras the Redeemed", tinside=true, tat="Celebras the Cursed" },
+        { id=7046, name="The Scepter of Celebras", faction="B", level=41, qlevel=49, giver="Celebras the Redeemed", inside=true, at="Celebras the Cursed", note="Celebras the Redeemed shows up where you kill Celebras the Cursed" },
         { id=7028, name="Twisted Evils", faction="B", level=41, qlevel=47, giver="Willow", zone="Desolace", x=62.2, y=39.6 },
     },
     ["The Temple of Atal'Hakkar"] = {
@@ -211,22 +211,22 @@ local QUESTS = {
         { id=4263, name="Incendius!", faction="A", level=48, qlevel=56, giver="Jalinda Sprig", zone="Burning Steppes", x=85.4, y=70.1 },
         { id=4262, name="Overmaster Pyron", faction="A", level=48, qlevel=52, giver="Jalinda Sprig", zone="Burning Steppes", x=85.4, y=70.1 },
         { id=4126, name="Hurley Blackbreath", faction="A", level=50, qlevel=55, giver="Ragnar Thunderbrew", zone="Dun Morogh", x=46.8, y=52.4 },
-        { id=4341, name="Kharan Mighthammer", faction="A", level=50, qlevel=59, giver="King Magni Bronzebeard", zone="Ironforge", x=39.1, y=56.2, turnin="Kharan Mighthammer", tinside=true },
-        { id=4342, name="Kharan's Tale", faction="A", level=50, qlevel=59, giver="Kharan Mighthammer", inside=true },
-        { id=4361, name="The Bearer of Bad News", faction="A", level=50, qlevel=59, giver="Kharan Mighthammer", inside=true, turnin="King Magni Bronzebeard", tzone="Ironforge", tx=39.1, ty=56.2 },
-        { id=4362, name="The Fate of the Kingdom", faction="A", level=50, qlevel=59, giver="King Magni Bronzebeard", zone="Ironforge", x=39.1, y=56.2, turnin="Princess Moira Bronzebeard", tinside=true },
+        { id=4341, name="Kharan Mighthammer", faction="A", level=50, qlevel=59, giver="King Magni Bronzebeard", zone="Ironforge", x=39.1, y=56.2, turnin="Kharan Mighthammer", tinside=true, tat="High Interrogator Gerstahn" },
+        { id=4342, name="Kharan's Tale", faction="A", level=50, qlevel=59, giver="Kharan Mighthammer", inside=true, at="High Interrogator Gerstahn" },
+        { id=4361, name="The Bearer of Bad News", faction="A", level=50, qlevel=59, giver="Kharan Mighthammer", inside=true, at="High Interrogator Gerstahn", turnin="King Magni Bronzebeard", tzone="Ironforge", tx=39.1, ty=56.2 },
+        { id=4362, name="The Fate of the Kingdom", faction="A", level=50, qlevel=59, giver="King Magni Bronzebeard", zone="Ironforge", x=39.1, y=56.2, turnin="Princess Moira Bronzebeard", tinside=true, tat="Emperor Dagran Thaurissan" },
         { id=4286, name="The Good Stuff", faction="A", level=50, qlevel=56, giver="Oralius", zone="Burning Steppes", x=84.6, y=68.7 },
-        { id=4363, name="The Princess's Surprise", faction="A", level=50, qlevel=59, giver="Princess Moira Bronzebeard", inside=true, turnin="King Magni Bronzebeard", tzone="Ironforge", tx=39.1, ty=56.2 },
-        { id=3981, name="Commander Gor'shak", faction="H", level=48, qlevel=52, giver="Galamav the Marksman", zone="Badlands", x=6.0, y=47.7, turnin="Commander Gor'shak", tinside=true },
+        { id=4363, name="The Princess's Surprise", faction="A", level=50, qlevel=59, giver="Princess Moira Bronzebeard", inside=true, at="Emperor Dagran Thaurissan", turnin="King Magni Bronzebeard", tzone="Ironforge", tx=39.1, ty=56.2 },
+        { id=3981, name="Commander Gor'shak", faction="H", level=48, qlevel=52, giver="Galamav the Marksman", zone="Badlands", x=6.0, y=47.7, turnin="Commander Gor'shak", tinside=true, tat="High Interrogator Gerstahn" },
         { id=3907, name="Disharmony of Fire", faction="H", level=48, qlevel=56, giver="Thunderheart", zone="Badlands", x=3.3, y=48.3 },
         { id=3906, name="Disharmony of Flame", faction="H", level=48, qlevel=52, giver="Thunderheart", zone="Badlands", x=3.3, y=48.3 },
         { id=4081, name="KILL ON SIGHT: Dark Iron Dwarves", faction="H", level=48, qlevel=52, giver="WANTED", start="object", zone="Badlands", x=3.7, y=47.4, turnin="Warlord Goretooth", tzone="Badlands", tx=5.8, ty=47.5 },
         { id=4002, name="The Eastern Kingdom", faction="H", level=48, qlevel=54, giver="Thrall", zone="Orgrimmar", x=31.7, y=37.8 },
         { id=7201, name="The Last Element", faction="H", level=48, qlevel=54, giver="Shadowmage Vivian Lagrave", zone="Badlands", x=2.9, y=47.8 },
-        { id=4004, name="The Princess Saved?", faction="H", level=48, qlevel=60, giver="Princess Moira Bronzebeard", inside=true, turnin="Thrall", tzone="Orgrimmar", tx=31.7, ty=37.8 },
-        { id=4003, name="The Royal Rescue", faction="H", level=48, qlevel=59, giver="Thrall", zone="Orgrimmar", x=31.7, y=37.8, turnin="Princess Moira Bronzebeard", tinside=true },
-        { id=3982, name="What Is Going On?", faction="H", level=48, qlevel=54, giver="Commander Gor'shak", inside=true },
-        { id=4001, name="What Is Going On?", faction="H", level=48, qlevel=54, giver="Commander Gor'shak", inside=true, turnin="Thrall", tzone="Orgrimmar", tx=31.7, ty=37.8 },
+        { id=4004, name="The Princess Saved?", faction="H", level=48, qlevel=60, giver="Princess Moira Bronzebeard", inside=true, at="Emperor Dagran Thaurissan", turnin="Thrall", tzone="Orgrimmar", tx=31.7, ty=37.8 },
+        { id=4003, name="The Royal Rescue", faction="H", level=48, qlevel=59, giver="Thrall", zone="Orgrimmar", x=31.7, y=37.8, turnin="Princess Moira Bronzebeard", tinside=true, tat="Emperor Dagran Thaurissan" },
+        { id=3982, name="What Is Going On?", faction="H", level=48, qlevel=54, giver="Commander Gor'shak", inside=true, at="High Interrogator Gerstahn" },
+        { id=4001, name="What Is Going On?", faction="H", level=48, qlevel=54, giver="Commander Gor'shak", inside=true, at="High Interrogator Gerstahn", turnin="Thrall", tzone="Orgrimmar", tx=31.7, ty=37.8 },
         { id=4082, name="KILL ON SIGHT: High Ranking Dark Iron Officials", faction="H", level=50, qlevel=54, giver="KILL ON SIGHT", start="object", zone="Badlands", x=3.9, y=46.7, turnin="Warlord Goretooth", tzone="Badlands", tx=5.8, ty=47.5 },
         { id=4134, name="Lost Thunderbrew Recipe", faction="H", level=50, qlevel=55, giver="Shadowmage Vivian Lagrave", zone="Badlands", x=2.9, y=47.8 },
         { id=4132, name="Operation: Death to Angerforge", faction="H", level=52, qlevel=58, giver="Warlord Goretooth", zone="Badlands", x=5.8, y=47.5 },
@@ -299,7 +299,7 @@ local QUESTS = {
         { id=5518, name="The Gordok Ogre Suit", faction="B", level=56, qlevel=60, giver="Knot Thimblejack", inside=true },
         { id=7461, name="The Madness Within", faction="B", level=56, qlevel=60, giver="Shen'dralar Ancient", inside=true },
         { id=7877, name="The Treasure of the Shen'dralar", faction="B", level=56, qlevel=60, giver="Shen'dralar Ancient", inside=true, turnin="Treasure of the Shen'dralar", tinside=true },
-        { id=7703, name="Unfinished Gordok Business", faction="B", level=56, qlevel=60, giver="Captain Kromcrush", inside=true },
+        { id=7703, name="Unfinished Gordok Business", faction="B", level=56, qlevel=60, giver="Captain Kromcrush", inside=true, at="Captain Kromcrush" },
         { id=5525, name="Free Knot!", faction="B", level=57, qlevel=60, giver="Knot Thimblejack", inside=true },
         { id=7463, name="Arcane Refreshment", faction="B", level=60, qlevel=60, classes="Mage", giver="Lorekeeper Lydros", inside=true },
     },
@@ -393,6 +393,21 @@ for _, list in pairs(QUESTS) do
     end
 end
 
+-- Quest ID -> the dungeon quests whose chain has it as a step, so a quest
+-- can show the steps after it as well as before (BossNav_QuestFullChain.lua).
+local CHAIN_ENDS = {}
+local function AddEnds(q, rows)
+    for _, step in ipairs(rows or {}) do
+        CHAIN_ENDS[step.id] = CHAIN_ENDS[step.id] or {}
+        table.insert(CHAIN_ENDS[step.id], q)
+    end
+end
+for _, list in pairs(QUESTS) do
+    for _, q in ipairs(list) do
+        AddEnds(q, q.chain); AddEnds(q, q.chainA); AddEnds(q, q.chainH)
+    end
+end
+
 -- The quests of a dungeon config, or an empty list.
 local function DungeonQuests(cfg)
     return cfg and QUESTS_BY_KEY[cfg.key] or {}
@@ -400,3 +415,4 @@ end
 
 -- shared with the other BossNav files
 ns.DungeonQuests = DungeonQuests
+ns.QUEST_CHAIN_ENDS = CHAIN_ENDS

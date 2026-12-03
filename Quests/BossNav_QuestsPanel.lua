@@ -8,7 +8,7 @@ local ADDON, ns = ...
 -- from the files loaded before this one
 local canvas                 = ns.canvas
 local CANVAS_W               = ns.CANVAS_W
-local ChainFor               = ns.QuestChainFor
+local ChainLines             = ns.QuestChainLines
 local headerText             = ns.headerText
 local IsReady                = ns.QuestIsReady
 local listAnchor             = ns.listAnchor
@@ -233,20 +233,15 @@ local function ShowQuest(q, myLevel)
     lines[#lines + 1] = LABEL:format("Arrow leads to")
         .. (QuestEnd(q) == "handin" and "where to hand it in" or "where to take it")
         .. "  |cff3d2b12(Switch Quest Navigation key, or /bnav quest handin / take)|r"
-    if q.chainOf then
-        lines[#lines + 1] = LABEL:format("Chain") .. string.format("step %d of %d before %s", q.step, q.steps, q.chainOf.name)
-    end
-    local chain = ChainFor(q)
-    if chain then
-        local names = {}
-        for i, step in ipairs(chain) do names[i] = step.name end
-        lines[#lines + 1] = LABEL:format("Do first") .. table.concat(names, ", ")
+    local chainLines, step, steps = ChainLines(q)
+    if chainLines then
+        lines[#lines + 1] = LABEL:format("Chain") .. string.format("step %d of %d  |cff3d2b12(every step under Quest Chain below)|r", step, steps)
     elseif q.pre then
         lines[#lines + 1] = LABEL:format("Do first") .. q.pre
     end
     if q.note then lines[#lines + 1] = LABEL:format("Tip") .. q.note end
     title:Hide(); body:Hide(); empty:Hide()
-    ns.ShowQuestInfo(q, q.name, lines)
+    ns.ShowQuestInfo(q, q.name, lines, chainLines)
 end
 
 --------------------------------------------------------------------------

@@ -376,14 +376,30 @@ def step_lua(sid, wants):
     elif r.get('giver') and r.get('start') is None:
         # a giver with no spot on the world map stands inside a dungeon
         f.append('inside=true')
+        if r['giver'] in INSIDE_AT: f.append(f'at={lua_str(INSIDE_AT[r["giver"]])}')
         report.append(f'INSIDE step {r.get("name")} [{sid}] giver {r.get("giver")}')
     if r.get('turnin'):
         f.append(f'turnin={lua_str(r["turnin"])}')
         if isinstance(r.get('tzone'), str): f += [f'tzone={lua_str(r["tzone"])}', f'tx={r["tx"]}', f'ty={r["ty"]}']
+        else:
+            # a turn-in NPC with no spot on the world map stands inside a dungeon
+            f.append('tinside=true')
+            if r['turnin'] in INSIDE_AT: f.append(f'tat={lua_str(INSIDE_AT[r["turnin"]])}')
     if group: f.append(f'after={lua_list(group)}')
     if opts: f.append(f'afterAny={lua_list(opts)}')
     if r.get('note'): f.append(f'note={lua_str(r["note"])}')
     return '    [' + str(sid) + '] = { ' + ', '.join(f) + ' },'
+
+# Where inside its dungeon an NPC stands: the boss it is next to (a boss
+# pinned in Core/BossNav_Data.lua) or plain words. Becomes at= / tat=.
+INSIDE_AT = {
+    'Celebras the Redeemed': 'Celebras the Cursed',
+    "Commander Gor'shak": 'High Interrogator Gerstahn',
+    'Kharan Mighthammer': 'High Interrogator Gerstahn',
+    'Princess Moira Bronzebeard': 'Emperor Dagran Thaurissan',
+    'Baelog': 'The Lost Dwarves',
+    'Captain Kromcrush': 'Captain Kromcrush',
+}
 
 L = []
 L.append('-- Quest chains: the earlier quests a dungeon quest needs, as quest rows.')
