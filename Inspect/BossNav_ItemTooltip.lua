@@ -24,7 +24,7 @@ local function Readable(v)
     return v ~= nil and not (IsSecret and IsSecret(v))
 end
 
-local function AddLines(tooltip, id)
+local function AddLines(tooltip, id, resize)
     if not Readable(id) or type(id) ~= "number" then return end
     local places = ItemDropSources(id)
     local profs = ItemProfessions(id)
@@ -58,7 +58,10 @@ local function AddLines(tooltip, id)
         tooltip:AddLine("Alt+click: open in BossNav", 0.5, 0.5, 0.5)
     end
     tooltip:AddLine("|cff555555-------------------------------|r")
-    tooltip:Show()   -- resize to fit the new lines
+    -- older clients need a Show() to resize to the new lines. Newer ones resize
+    -- by themselves; an extra Show() there re-places the comparison tooltips
+    -- on every refresh, so they jump.
+    if resize then tooltip:Show() end
 end
 
 -- Item ID from a tooltip that already shows an item (older clients)
@@ -78,7 +81,7 @@ else
     for _, tip in ipairs({ GameTooltip, ItemRefTooltip }) do
         if tip then
             tip:HookScript("OnTooltipSetItem", function(self)
-                pcall(AddLines, self, IdFromTooltip(self))
+                pcall(AddLines, self, IdFromTooltip(self), true)
             end)
         end
     end

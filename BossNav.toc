@@ -67,7 +67,9 @@ Quests\BossNav_QuestReward.lua
 Quests\BossNav_QuestText.lua
 Quests\BossNav_QuestLogInfo.lua
 Quests\BossNav_QuestInfo.lua
+Quests\BossNav_QuestInside.lua
 Quests\BossNav_QuestList.lua
+Quests\BossNav_QuestFullChain.lua
 Quests\BossNav_QuestPick.lua
 Quests\BossNav_QuestsPanel.lua
 Quests\BossNav_QuestMapPins.lua
