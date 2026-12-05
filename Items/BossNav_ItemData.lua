@@ -474,7 +474,7 @@ local SOURCES = {
         { boss = "Tidemistress Ca'zass", items = { 276737, 276736, 276735 }, chance = { 47, 25, 18 } },
         { boss = "The Questioner", items = { 276742, 276741, 276743 }, chance = { 41, 29, 22 } },
         { boss = "Katerina the Cleaner", items = { 276739, 276740, 276738 }, chance = { 48, 30, 22 } },
-        { boss = "Trash", extra = true, items = { 287017, 287019, 287020, 287021, 287025 }, chance = { 0, 0, 0, 0, 0 } },
+        { boss = "Trash", extra = true, items = { 287017, 287019, 287020, 287021, 287024, 287025 }, chance = { 0, 0, 0, 0, 0, 0 } },
     },
     ["Krol'dok Stronghold"] = {
         { boss = "Nar'gurk", items = { 275004, 275005, 275006, 267104 }, chance = { 28, 26, 26, 75 } },
@@ -3173,6 +3173,7 @@ local NAMES = {
     [287019] = "Defias Enforcer's Mask",
     [287020] = "Defias Enforcer's Chest",
     [287021] = "Defias Enforcer's Prowlers",
+    [287024] = "Mark of Captivity",
     [287025] = "Enchantresses' Spire",
     [287034] = "Grove Subjugator's Blade",
     [287068] = "Excavated Dagger",

@@ -319,8 +319,17 @@ local DUNGEONS = {
         {"Withermaw"},{"Impaan the Imprisoner"},{"Bonesnout the Unbroken"},{"Blackmaw Behemoth"},
         {"Elder Shaman Bloodmane"},{"Varrox Bleakhoof"},{"Unbound Spirit"},
     } },
-    { zones = {"Alcaz Prison"}, floors = {1}, bosses = {
-        {"Overseer Wrex"},{"Blazeroar"},{"Tidemistress Ca'zass"},{"The Questioner"},{"Katerina the Cleaner"},
+    -- Maps by Santiago Reyes (Atlas de Azeroth: Forever, via wowforever.gg). The maps carry no
+    -- boss marks, so the pins are placed from the guides' room descriptions (wowforever.gg,
+    -- warcrafttavern, method.gg): Ca'zass in the water room, Wrex in the circular room with
+    -- three side rooms, The Questioner in the Matarius Cell behind the barred door; Katerina
+    -- and Zarla Ober / Blazeroar (largest chamber) on the Maximum Security floor. Not yet
+    -- checked in game. Bosses in the suggested kill order (wowforever.gg).
+    { zones = {"Alcaz Prison"}, floors = {1,2}, floorNames = {"Main Unit","Maximum Security Unit"},
+      bundled = { FOREVER_IMG .. "AlcazPrison1.tga", FOREVER_IMG .. "AlcazPrison2.tga" },
+      bundledAspect = 1.5, bosses = {
+        {"Tidemistress Ca'zass",25.1,15.6,1},{"Overseer Wrex",35.3,72.1,1},
+        {"Katerina the Cleaner",38.9,68.9,2},{"Blazeroar",65.9,68.9,2},{"The Questioner",64.2,33.8,1},
     } },
     { zones = {"Krol'dok Stronghold"}, floors = {1}, bosses = {
         {"Nar'gurk"},{"Slavecrusher Grox"},{"Overseer Mugg"},{"Twilight Commander Zarmok"},{"Handler Ashka"},

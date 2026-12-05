@@ -75,8 +75,11 @@ local function RenderLegacy(cfg, floor)
     return true
 end
 
-local function RenderBundled(cfg)
-    if not cfg.bundled then return false end
+-- cfg.bundled is one picture, or one per floor: { [1] = file, [2] = file }
+local function RenderBundled(cfg, floor)
+    local file = cfg.bundled
+    if type(file) == "table" then file = file[floor] end
+    if not file then return false end
     local x0, y0, w, h = FitRect(cfg.bundledAspect or 1)
     SetDrawRect(x0, y0, w, h)
     local tile = GetTile(1)
@@ -84,7 +87,7 @@ local function RenderBundled(cfg)
     tile:SetSize(w, h)
     tile:SetPoint("TOPLEFT", canvas, "TOPLEFT", x0, -y0)
     tile:SetTexCoord(0, 1, 0, 1)
-    tile:SetTexture(cfg.bundled)
+    tile:SetTexture(file)
     tile:Show()
     HideTilesFrom(2)
     ns.renderedMapID = nil

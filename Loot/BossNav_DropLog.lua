@@ -11,10 +11,9 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local DB                     = ns.DB
-local ForgetFilteredItems    = ns.ForgetFilteredItems
-local ForgetItemSources      = ns.ForgetItemSources
 local ITEM_NAMES             = ns.ITEM_NAMES
 local ITEM_SOURCES           = ns.ITEM_SOURCES
+local RefreshDropChances     = ns.RefreshDropChances
 
 local UNKNOWN = "Unknown mob"
 
@@ -71,6 +70,7 @@ end
 local function NoteOpened(dungeon, source)
     local s = SourceLog(dungeon, source)
     s.opened = s.opened + 1
+    RefreshDropChances()
 end
 
 -- One item seen on a source. count = false logs it without counting it
@@ -82,10 +82,7 @@ local function NoteItem(dungeon, source, id, name, count)
     elseif not s.items[id] then s.items[id] = 0 end
     if name then s.names[id] = name end
     local added = AddToLists(dungeon, source, id, name)
-    if added then
-        ForgetItemSources()
-        ForgetFilteredItems()
-    end
+    RefreshDropChances()   -- the count changed, and with it the chance
     return added
 end
 
@@ -98,8 +95,7 @@ local function ApplyDropLog()
             end
         end
     end
-    ForgetItemSources()
-    ForgetFilteredItems()
+    RefreshDropChances()   -- also forgets the cached item lists
 end
 
 -- shared with the other BossNav files
