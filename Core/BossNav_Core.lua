@@ -110,6 +110,7 @@
 --   Loot/BossNav_Loot.lua              loot roll tracker (Need / Greed / Pass, rolls, winner)
 --   Loot/BossNav_LootPanel.lua         the Loot tab: item list and roll panel in the window
 --   Loot/BossNav_LootPopup.lua         popup that shows Need / Greed / Pass live while an item is rolled
+--   Loot/BossNav_DropChance.lua        drop chances worked out from the drop log where the loot data has none
 --   Loot/BossNav_DropLog.lua           saved drop log; drops missing from the loot lists are added to them
 --   Loot/BossNav_DropWatch.lua         reads your loot window and loot chat inside dungeons for the drop log
 --   Loot/BossNav_DropCommands.lua      /bnav drops: what the drop log collected, with counts and chance

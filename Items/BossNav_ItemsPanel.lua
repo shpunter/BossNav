@@ -36,6 +36,7 @@ local ROW_H = 28
 local MAX_ROWS = 22         -- 22 x 28 px fits the column (taller since the item filters)
 local ICON = ROW_H - 8     -- 4 px above and below
 local TAG_W = 96           -- "who drops it" column at a row's right end
+local CHANCE_W = 40        -- drop chance, left of the "who drops it" column
 local BIG_ICON = 52
 
 state.itemIdx = state.itemIdx or 1
@@ -111,9 +112,14 @@ local function GetItemRow(i)
     b.tag:SetWidth(TAG_W)
     b.tag:SetJustifyH("RIGHT")
     b.tag:SetWordWrap(false)
+    b.chance = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    b.chance:SetPoint("RIGHT", b.tag, "LEFT", -4, 0)
+    b.chance:SetWidth(CHANCE_W)
+    b.chance:SetJustifyH("RIGHT")
+    b.chance:SetWordWrap(false)
     b.text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     b.text:SetPoint("LEFT", b.icon, "RIGHT", 6, 0)
-    b.text:SetPoint("RIGHT", b.tag, "LEFT", -4, 0)
+    b.text:SetPoint("RIGHT", b.chance, "LEFT", -4, 0)
     b.text:SetJustifyH("LEFT")
     b.text:SetWordWrap(false)
     b:SetScript("OnClick", function(self)
@@ -248,9 +254,19 @@ local function SourceText(e, cfg)
     return (e.extra and "From " or "Drops from ") .. who .. where
 end
 
+-- Row chance: white from the loot data, light blue when it is your own
+-- count from the drop log (BossNav_DropChance.lua), empty when unknown
+local function RowChance(e)
+    if not e.chance then return "" end
+    local pct = (e.chance >= 10 or e.chance % 1 == 0) and string.format("%d%%", math.floor(e.chance + 0.5))
+        or string.format("%.1f%%", e.chance)
+    return (e.logged and "|cff99ccff" or "|cffffffff") .. pct .. "|r"
+end
+
 local function FactsText(e, info)
     local parts = {}
-    parts[#parts + 1] = e.chance and string.format("Drop chance |cffffffff%.1f%%|r", e.chance)
+    local yours = e.logged and string.format(" |cff99ccff(your loot: %d of %d)|r", e.logged[1], e.logged[2]) or ""
+    parts[#parts + 1] = e.chance and string.format("Drop chance |cffffffff%.1f%%|r%s", e.chance, yours)
         or "Drop chance |cff888888unknown|r"
     if info.slot or info.kind then
         parts[#parts + 1] = "|cffffffff" .. (info.slot and info.kind and (info.slot .. ", " .. info.kind) or info.slot or info.kind) .. "|r"
@@ -341,6 +357,7 @@ local function RenderItemTab()
         -- with one boss picked the column has nothing new to say: show the slot
         -- (Trash spans many mobs, so it keeps naming the source)
         r.tag:SetText((boss and boss ~= ns.TRASH) and (info.slot or info.kind or "") or e.boss)
+        r.chance:SetText(RowChance(e))
         r:Show()
     end
     HideRows(shown + 1)

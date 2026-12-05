@@ -4,13 +4,28 @@
 -- player's roles come from C_LFGList.GetSearchResultLeaderInfo (.lfgRoles);
 -- a group stays only when a member already plays a checked role
 -- (C_LFGList.GetSearchResultMemberCounts).
--- Keyboard use: /bnav lfg [tank|heal|dps|off], /bnav lfg list, invite, whisper.
+-- The level range (BossNav_LFGLevel.lua) is checked first, on the
+-- player's or group leader's level.
+-- Keyboard use: /bnav lfg [tank|heal|dps|off], /bnav lfg lvl 48 55,
+-- /bnav lfg list, invite, whisper.
 local ADDON, ns = ...
 -- from the files loaded before this one
 local AddCommand             = ns.AddCommand
 local DB                     = ns.DB
 local IsSecret               = ns.IsSecret
 local Print                  = ns.Print
+local LFGLevelActive         = ns.LFGLevelActive
+local LFGLevelOK             = ns.LFGLevelOK
+local LFGSetLevels           = ns.LFGSetLevels
+local LFGLevelText           = ns.LFGLevelText
+local LFGGroupsShown         = ns.LFGGroupsShown
+local LFGToggleGroups        = ns.LFGToggleGroups
+local LFGClassActive         = ns.LFGClassActive
+local LFGClassOK             = ns.LFGClassOK
+local LFGClassText           = ns.LFGClassText
+local LFGClassFile           = ns.LFGClassFile
+local LFGToggleClass         = ns.LFGToggleClass
+local LFGClearClasses        = ns.LFGClearClasses
 
 local ROLES  = { "tank", "healer", "dps" }
 local LABEL  = { tank = "Tank", healer = "Healer", dps = "DPS" }
@@ -42,6 +57,11 @@ end
 -- true while at least one role is checked
 local function Wanted()
     return next(Checked()) ~= nil
+end
+
+-- true while any filter (roles, level range, hidden groups) is set
+local function FilterActive()
+    return Wanted() or LFGLevelActive() or LFGClassActive() or not LFGGroupsShown()
 end
 
 local function IsChecked(role)
@@ -79,6 +99,13 @@ end
 -- groups that already have a healer); a single player stays when they listed
 -- one of the checked roles. Anything that cannot be read stays visible.
 local function Matches(resultID)
+    if not LFGGroupsShown() and MemberCount(resultID) > 1 then return false end
+    if LFGLevelActive() or LFGClassActive() then
+        local leader = LeaderInfo(resultID)
+        if not LFGLevelOK(leader and leader.level) then return false end
+        -- classes: single players only, a group's classes aren't listed
+        if MemberCount(resultID) == 1 and not LFGClassOK(leader) then return false end
+    end
     if not Wanted() then return true end
     if MemberCount(resultID) > 1 then
         local unknown = false
@@ -111,7 +138,13 @@ local function FilterText()
     for _, r in ipairs(ROLES) do
         if IsChecked(r) then t[#t + 1] = PLURAL[r] end
     end
-    return #t > 0 and table.concat(t, " + ") or "everyone"
+    local text = #t > 0 and table.concat(t, " + ") or "everyone"
+    local lvl = LFGLevelText()
+    if lvl then text = text .. ", " .. lvl end
+    local classes = LFGClassText()
+    if classes then text = text .. ", " .. classes end
+    if not LFGGroupsShown() then text = text .. ", no groups" end
+    return text
 end
 
 local function SearchResults()
@@ -135,6 +168,7 @@ local function CollectMatches()
                 shown[#shown + 1] = {
                     name = name, level = info and Plain(info.level),
                     roles = info and info.lfgRoles, members = MemberCount(id),
+                    class = ns.LFGClassOf(info),
                 }
             end
         end
@@ -150,8 +184,9 @@ local function ListMatches()
     end
     Print(string.format("Group finder (%s): %d of %d listings.", FilterText(), #shown, total))
     for i, e in ipairs(shown) do
-        Print(string.format("  %d. |cffffd100%s|r%s  %s%s", i, e.name,
-            e.level and (" lvl " .. e.level) or "", RoleText(e.roles),
+        Print(string.format("  %d. |cffffd100%s|r%s %s  %s%s", i, e.name,
+            e.level and (" lvl " .. e.level) or "",
+            e.class and ns.LFGClassName(e.class) or "(class ?)", RoleText(e.roles),
             (e.members or 1) > 1 and string.format("  (group of %d)", e.members) or ""))
     end
     Print("  /bnav lfg invite N  or  /bnav lfg w N message")
@@ -162,11 +197,36 @@ local function Changed()
     Print("Group finder shows: " .. FilterText() .. ".")
     if ns.RefreshLFGWindow then ns.RefreshLFGWindow() end
     if ns.RefreshLFGChecks then ns.RefreshLFGChecks() end
+    if ns.RefreshLFGClassRow then ns.RefreshLFGClassRow() end
 end
 
 local function ToggleRole(role)
     local checked = Checked()
     checked[role] = (not checked[role]) or nil
+    Changed()
+end
+
+-- "48 55" -> 48-55, "50" -> 50 and up, "off" -> no range
+local function SetLevelCommand(arg)
+    local lo, hi = arg:match("^(%d+)%D+(%d+)")
+    if not lo then lo = arg:match("^(%d+)") end
+    if not lo and arg ~= "off" and arg ~= "" then
+        Print("Usage: /bnav lfg lvl 48 55  |  /bnav lfg lvl 50  |  /bnav lfg lvl off")
+        return
+    end
+    LFGSetLevels(lo, hi)
+    Changed()
+end
+
+-- "mage" -> tick / untick Mage; "off" -> any class
+local function ClassCommand(arg)
+    if arg == "off" or arg == "" then
+        LFGClearClasses()
+    else
+        local class = LFGClassFile(arg)
+        if not class then Print("Unknown class: " .. arg) return end
+        LFGToggleClass(class)
+    end
     Changed()
 end
 
@@ -231,6 +291,14 @@ local function LFGCommand(rest)
         Invite(arg)
     elseif word == "w" or word == "whisper" then
         Whisper(arg)
+    elseif word == "class" or word == "classes" then
+        ClassCommand(arg:lower())
+    elseif word == "groups" or word == "group" then
+        LFGToggleGroups()
+    elseif word == "lvl" or word == "level" then
+        SetLevelCommand(arg:lower())
+    elseif word == "auto" or word == "autoinvite" then
+        if ns.LFGAutoInviteToggle then ns.LFGAutoInviteToggle() end
     elseif word == "window" then
         if ns.LFGWindowReport then ns.LFGWindowReport() end
     else
@@ -241,15 +309,19 @@ end
 AddCommand({ "lfg", "lfr", "role" }, LFGCommand, {
     "  /bnav lfg             group finder role filter: off -> tanks -> healers -> DPS -> off (also a keybind)",
     "  /bnav lfg tank|heal|dps  tick / untick that role (same as the checkboxes); /bnav lfg off shows everyone",
+    "  /bnav lfg lvl 48 55   only levels 48-55 (lvl 50 = 50 and up, lvl off = any level)",
+    "  /bnav lfg groups      show / hide listings of groups (single players stay)",
+    "  /bnav lfg class mage  tick / untick a class (class off = any class)",
     "  /bnav lfg list        print the matching players, numbered",
     "  /bnav lfg invite N    invite line N of that list; /bnav lfg w N text whispers them",
+    "  /bnav lfg auto        auto invite single players with a ticked role after each search (on/off)",
 })
 
 -- after each search, say how many match, so no clicking is needed to know
 local events = CreateFrame("Frame")
 pcall(events.RegisterEvent, events, "LFG_LIST_SEARCH_RESULTS_RECEIVED")
 events:SetScript("OnEvent", function()
-    if not Wanted() then return end
+    if not FilterActive() then return end
     local total = CollectMatches()
     if total > 0 then
         Print(string.format("Group finder: %d of %d listings are %s (/bnav lfg list).",
@@ -261,4 +333,9 @@ end)
 ns.LFGIsChecked = IsChecked
 ns.LFGMatches = Matches
 ns.LFGRoleWanted = Wanted
+ns.LFGFilterActive = FilterActive
+ns.LFGFilterChanged = Changed
 ns.LFGToggleRole = ToggleRole
+ns.LFGLeaderInfo = LeaderInfo
+ns.LFGMemberCount = MemberCount
+ns.LFGSearchResults = SearchResults

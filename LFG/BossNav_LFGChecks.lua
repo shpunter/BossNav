@@ -1,10 +1,19 @@
 -- Tank / Heal / DD checkboxes in a small bar above the Looking For Group
 -- window. The bar is a child of the window, so it shows and hides with it.
 -- Ticking a box is the same as /bnav lfg tank|heal|dps.
+-- Two level boxes (from - to) are the same as /bnav lfg lvl 48 55; the
+-- range applies when you press Enter or leave the box.
 local ADDON, ns = ...
 -- from the files loaded before this one
 local LFGIsChecked           = ns.LFGIsChecked
 local LFGToggleRole          = ns.LFGToggleRole
+local LFGAutoInviteOn        = ns.LFGAutoInviteOn
+local LFGAutoInviteToggle    = ns.LFGAutoInviteToggle
+local LFGLevelRange          = ns.LFGLevelRange
+local LFGSetLevels           = ns.LFGSetLevels
+local LFGFilterChanged       = ns.LFGFilterChanged
+local LFGGroupsShown         = ns.LFGGroupsShown
+local LFGToggleGroups        = ns.LFGToggleGroups
 
 -- the window's frame name differs between client styles; the first one found wins
 local HOSTS = { "LFGBrowseFrame", "LFGParentFrame", "LFGListFrame", "PVEFrame" }
@@ -12,18 +21,74 @@ local BOXES = {
     { role = "tank",   label = "Tank" },
     { role = "healer", label = "Heal" },
     { role = "dps",    label = "DD" },
+    { role = "groups", label = "Groups" },        -- not a role: show / hide groups
+    { role = "auto",   label = "Auto invite" },   -- not a role: the auto invite switch
 }
 
 local bar, host
 local checks = {}
+local lvlFrom, lvlTo
 
 local function RefreshLFGChecks()
-    for role, cb in pairs(checks) do cb:SetChecked(LFGIsChecked(role)) end
+    for role, cb in pairs(checks) do
+        if role == "auto" then
+            cb:SetChecked(LFGAutoInviteOn())
+        elseif role == "groups" then
+            cb:SetChecked(LFGGroupsShown())
+        else
+            cb:SetChecked(LFGIsChecked(role))
+        end
+    end
+    if lvlFrom then
+        local lo, hi = LFGLevelRange()
+        if not lvlFrom:HasFocus() then lvlFrom:SetText(lo and tostring(lo) or "") end
+        if not lvlTo:HasFocus() then lvlTo:SetText(hi and tostring(hi) or "") end
+    end
+end
+
+local function ApplyLevels()
+    local oldLo, oldHi = LFGLevelRange()
+    LFGSetLevels(lvlFrom:GetText(), lvlTo:GetText())
+    local lo, hi = LFGLevelRange()
+    if lo ~= oldLo or hi ~= oldHi then
+        LFGFilterChanged()   -- prints the new filter and re-hides rows
+    else
+        RefreshLFGChecks()
+    end
+end
+
+local function LevelBox(anchor, gap)
+    local eb = CreateFrame("EditBox", nil, bar, "InputBoxTemplate")
+    eb:SetSize(26, 20)
+    eb:SetPoint("LEFT", anchor, "RIGHT", gap, 0)
+    eb:SetAutoFocus(false)
+    eb:SetNumeric(true)
+    eb:SetMaxLetters(2)
+    eb:SetJustifyH("CENTER")
+    eb:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+    eb:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    eb:SetScript("OnEditFocusLost", ApplyLevels)
+    eb:SetScript("OnTabPressed", function(self)
+        if self == lvlFrom then lvlTo:SetFocus() else lvlFrom:SetFocus() end
+    end)
+    return eb
+end
+
+-- "Lvl [48] - [55]" to the right of the checkboxes
+local function BuildLevelBoxes(after, afterLabel)
+    local label = bar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    label:SetPoint("LEFT", afterLabel or after, "RIGHT", 14, 0)
+    label:SetText("Lvl")
+    lvlFrom = LevelBox(label, 10)
+    local dash = bar:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    dash:SetPoint("LEFT", lvlFrom, "RIGHT", 4, 0)
+    dash:SetText("-")
+    lvlTo = LevelBox(dash, 9)
 end
 
 local function Build(parent)
     bar = CreateFrame("Frame", nil, parent)
-    bar:SetSize(250, 28)
+    bar:SetSize(560, 28)
     bar:SetPoint("BOTTOM", parent, "TOP", 0, 2)
     bar:SetFrameStrata("HIGH")
     local bg = bar:CreateTexture(nil, "BACKGROUND")
@@ -42,11 +107,23 @@ local function Build(parent)
         local text = cb:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
         text:SetPoint("LEFT", cb, "RIGHT", 0, 1)
         text:SetText(b.label)
-        cb:SetScript("OnClick", function() LFGToggleRole(b.role) end)
+        cb:SetScript("OnClick", function()
+            if b.role == "auto" then
+                LFGAutoInviteToggle()
+            elseif b.role == "groups" then
+                LFGToggleGroups()
+            else
+                LFGToggleRole(b.role)
+            end
+        end)
         checks[b.role] = cb
         prev = cb
+        prev.label = text
     end
+    BuildLevelBoxes(prev, prev.label)
     RefreshLFGChecks()
+    -- the class icon row (BossNav_LFGClassRow.lua) sits under this bar
+    if ns.BuildLFGClassRow then ns.BuildLFGClassRow(bar, parent) end
 end
 
 local function TryAttach()

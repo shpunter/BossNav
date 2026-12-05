@@ -1,4 +1,4 @@
--- Hides (alpha 0, not clickable) the rows that fail the role filter in the
+-- Hides (alpha 0, not clickable) the rows that fail the role or level filter in the
 -- Looking For Group window.
 --
 -- The window's own result list and redraw functions are never changed or
@@ -10,7 +10,7 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local LFGMatches             = ns.LFGMatches
-local LFGRoleWanted          = ns.LFGRoleWanted
+local LFGFilterActive        = ns.LFGFilterActive
 local Print                  = ns.Print
 
 -- fully invisible; the row keeps its place (moving rows breaks scrolling)
@@ -29,7 +29,7 @@ end
 local function FadeRow(row)
     local id = type(row) == "table" and rawget(row, "resultID")
     if type(id) ~= "number" or not row.SetAlpha then return end
-    local keep = not LFGRoleWanted() or LFGMatches(id)
+    local keep = not LFGFilterActive() or LFGMatches(id)
     row:SetAlpha(keep and 1 or HIDDEN)
     -- an invisible row must not be clickable either
     if row.EnableMouse then pcall(row.EnableMouse, row, keep) end

@@ -110,6 +110,7 @@ local function AddDungeon(list, cfg, boss)
                     list[#list + 1] = {
                         id = id, boss = src.boss, dungeon = cfg.name, extra = src.extra,
                         chance = (chance and chance > 0) and chance or nil,
+                        logged = src.logged and src.logged[i],   -- { drops, looted } when it is your own count
                     }
                 end
             end

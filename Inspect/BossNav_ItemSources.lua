@@ -19,6 +19,7 @@ local function Build()
                     boss = src.boss,
                     chance = src.chance and src.chance[i] or 0,
                     extra = src.extra,
+                    logged = src.logged and src.logged[i],   -- { drops, looted } when it is your own count
                 }
             end
         end
@@ -47,6 +48,7 @@ local function ItemPlaceText(p)
     local chance = nil
     if p.chance and p.chance > 0 then
         chance = ((p.chance % 1 == 0) and tostring(p.chance) or string.format("%.1f", p.chance)) .. "%"
+        if p.logged then chance = chance .. " (" .. p.logged[1] .. "/" .. p.logged[2] .. ")" end
     end
     return where, chance
 end

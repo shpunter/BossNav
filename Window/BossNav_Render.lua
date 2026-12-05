@@ -48,7 +48,7 @@ end
 local function DrawBossArt(cfg, floor, liveMap)
     local rendered = false
     if cfg.bundled then
-        rendered = RenderBundled(cfg)
+        rendered = RenderBundled(cfg, floor)
     end
     if not rendered and liveMap and (not state.autoFloor or state.autoFloor == floor) then
         rendered = RenderNative(liveMap)
