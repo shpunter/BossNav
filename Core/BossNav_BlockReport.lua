@@ -29,7 +29,9 @@ frame:RegisterEvent("ADDON_ACTION_FORBIDDEN")
 frame:RegisterEvent("ADDON_ACTION_BLOCKED")
 frame:SetScript("OnEvent", function(_, _, addon, call)
     if addon ~= ADDON then return end
-    local where = Culprit() or "unknown place"
+    -- no BossNav line on the stack: the game's own code made the call, in a
+    -- window BossNav had changed earlier
+    local where = Culprit() or "a game window BossNav changed"
     local key = where .. " " .. tostring(call)
     if reported[key] then return end
     reported[key] = true

@@ -337,10 +337,11 @@ local function QuestInfo(q)
 end
 
 -- Draw a quest. title: the quest name; infoLines: BossNav's own lines
--- (level, faction, giver, place) shown under the title. Redrawing the same
+-- (level, faction, giver, place) shown under the title; chainLines: one
+-- entry per step of the quest's chain, or nil. Redrawing the same
 -- quest keeps the scroll position; another quest starts at the top.
 local shownID
-local function ShowQuestInfo(q, titleText, infoLines)
+local function ShowQuestInfo(q, titleText, infoLines, chainLines)
     local sameQuest = (q.id == shownID)
     shownID = q.id
     frame:Show()
@@ -350,6 +351,10 @@ local function ShowQuestInfo(q, titleText, infoLines)
 
     Put("head", titleText)
     Put("small", table.concat(infoLines, "\n"), 6)
+    if chainLines then
+        Put("head", "Quest Chain", 14)
+        for i, line in ipairs(chainLines) do Put("small", line, i == 1 and 6 or 8) end
+    end
 
     local desc = FillPlaceholders(info.d)
     local obj = FillPlaceholders(info.o)
