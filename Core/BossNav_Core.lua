@@ -58,6 +58,7 @@
 -- the others only through the addon namespace table `ns`):
 --   Core/BossNav_Core.lua              constants, helpers, shared state
 --   Core/BossNav_Data.lua              dungeon list, boss pins, trails, portrait IDs
+--   Bosses/BossNav_Rares.lua           rares in the boss list: the "(rare)" tag, kill counts without rares
 --   Core/BossNav_BossImages.lua        bundled portraits for the bosses new in WoW Forever (Images/Portraits)
 --   Quests/BossNav_QuestChains.lua     GENERATED: the earlier quests of each quest chain (Tools/build_quest_chains.py)
 --   Quests/BossNav_QuestData.lua       quests per dungeon: giver, place, faction, level

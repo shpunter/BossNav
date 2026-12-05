@@ -5,6 +5,7 @@
 ## SavedVariables: BossNavDB
 Core\BossNav_Core.lua
 Core\BossNav_Data.lua
+Bosses\BossNav_Rares.lua
 Core\BossNav_BossImages.lua
 Quests\BossNav_QuestChains.lua
 Quests\BossNav_QuestData.lua
