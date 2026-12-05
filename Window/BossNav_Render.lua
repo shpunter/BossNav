@@ -12,6 +12,7 @@ local KilledCount            = ns.KilledCount
 local MAX_ROWS               = ns.MAX_ROWS
 local Place                  = ns.Place
 local PlayerMapID            = ns.PlayerMapID
+local RARE_TAG               = ns.RARE_TAG
 local RenderBlank            = ns.RenderBlank
 local RenderBundled          = ns.RenderBundled
 local RenderLegacy           = ns.RenderLegacy
@@ -74,7 +75,7 @@ local function DrawBossPins(cfg, floor, bossIdx, killed)
             SetBossIcon(p.icon, b[1], dead)
             if i == bossIdx then
                 p:SetSize(28, 28); p.ring:Show()
-                p.label:SetText("|cffffd100" .. b[1] .. "|r")
+                p.label:SetText("|cffffd100" .. b[1] .. "|r" .. (b.rare and RARE_TAG or ""))
                 p.label:Show()
             else
                 p:SetSize(22, 22); p.ring:Hide()
@@ -137,7 +138,7 @@ local function DrawBossRows(cfg, targetIdx, killed)
         local dead = killed[b[1]]
         local active = (picked == b[1])
         local color = dead and "|cff777777" or ((active or i == targetIdx) and "|cffffd100" or "|cffffffff")
-        local tag = dead and " |cff777777[DEAD]|r" or ""
+        local tag = (b.rare and RARE_TAG or "") .. (dead and " |cff777777[DEAD]|r" or "")
         if not b[2] then tag = tag .. " |cff666666(no pin)|r" end
         r.bossIdx = i
         r.travelIdx = nil

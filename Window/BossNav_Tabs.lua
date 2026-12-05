@@ -24,6 +24,7 @@
 -- (the focus: Dungeons / Bosses / Items columns).
 local ADDON, ns = ...
 -- from the files loaded before this one
+local CountKills             = ns.CountKills
 local PaintTab               = ns.PaintTab
 local SIDEBAR_W              = ns.SIDEBAR_W
 local SavedKilled            = ns.SavedKilled
@@ -216,12 +217,8 @@ end
 
 local function KillText(cfg, killed)
     local part = InsidePart(cfg)
-    local list = part and part.bosses or cfg.bosses
-    local n = 0
-    for _, b in ipairs(list) do
-        if killed[b[1]] then n = n + 1 end
-    end
-    return string.format("|cff888888%d/%d killed|r", n, #list)
+    local n, total = CountKills(part and part.bosses or cfg.bosses, killed)
+    return string.format("|cff888888%d/%d killed|r", n, total)
 end
 
 -- The dungeon the columns are about and its kills, or nil.

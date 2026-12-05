@@ -1,6 +1,11 @@
 -- Dungeon list, boss pins, trails and portraits.
 -- A boss row is { name, x, y, floor }; faction = "Horde" or "Alliance" marks a
--- boss only that side can fight (BossNav_Kills.lua drops it for the other side).
+-- boss only that side can fight (BossNav_Kills.lua drops it for the other side);
+-- rare = true marks a rare mob, listed as "(rare)" (BossNav_Rares.lua). Rares
+-- go after the bosses. Rare pins are cmangos classic-db spawn points converted
+-- with the retail UiMapAssignment bounds of the floor, scaled to the map tiles
+-- (x * 1002/1024, y * 668/768; Blackrock Spire unscaled, its tiles match the
+-- bounds as they are). Not yet checked in game.
 local ADDON, ns = ...
 -- from the files loaded before this one
 local FOREVER_IMG            = ns.FOREVER_IMG
@@ -86,6 +91,14 @@ local BOSS_DISPLAY = {
     ["Instructor Razuvious"]=16582, ["Gothik the Harvester"]=16279, ["The Four Horsemen"]=16139,
     ["Patchwerk"]=16174, ["Grobbulus"]=16035, ["Gluth"]=16064, ["Thaddius"]=16137,
     ["Sapphiron"]=16033, ["Kel'Thuzad"]=15945,
+    -- Rares, added 2026-12-04 from the same cmangos table (creature_template ModelId1).
+    ["Deviate Faerie Dragon"]=1267, ["Deathsworn Captain"]=3224, ["Bruegal Ironknuckle"]=2142,
+    ["Dark Iron Ambassador"]=6669, ["Earthcaller Halmgar"]=6102, ["Blind Hunter"]=4735,
+    ["Azshir the Sleepless"]=5534, ["Fallen Champion"]=5230, ["Ironspine"]=5231,
+    ["Zerillis"]=9293, ["Dustwraith"]=9292, ["Sandarr Dunereaver"]=9291,
+    ["Meshlok the Harvester"]=9014,
+    ["Spirestone Butcher"]=11574, ["Spirestone Battle Lord"]=11576, ["Spirestone Lord Magus"]=11578,
+    ["Bannok Grimaxe"]=9668, ["Ghok Bashguud"]=11809, ["Crystal Fang"]=9755,
 }
 
 --------------------------------------------------------------------------
@@ -100,6 +113,7 @@ local DUNGEONS = {
         {"Lady Anacondra",30.1,37.3,1},{"Lord Cobrahn",15.5,49.3,1},{"Kresh",37.6,30.4,1},
         {"Lord Pythas",69.0,54.7,1},{"Skum",53.9,77.3,1},{"Lord Serpentis",60.1,46.7,1},
         {"Verdan the Everliving",66.0,72.5,1},{"Mutanus the Devourer",54.0,40.6,1},
+        {"Deviate Faerie Dragon",63.7,29.3,1,rare=true},
       },
       -- Draft trails (map percent). Unverified in game: fix with /bnav mark, undo, clear.
       routes = {
@@ -114,19 +128,23 @@ local DUNGEONS = {
       } },
     { zones = {"The Deadmines","Deadmines"}, title = "Deadmines", folder = "TheDeadmines", floors = {1,2},
       floorNames = {"The Deadmines","Ironclad Cove"}, bosses = {
-        {"Rhahk'Zor",35.5,53.5,1},{"Miner Johnson"},{"Sneed",49.2,75.3,1},{"Gilnid",12.1,65.9,2},
+        {"Rhahk'Zor",35.5,53.5,1},{"Sneed",49.2,75.3,1},{"Gilnid",12.1,65.9,2},
         {"Captain Greenskin",59.2,32.7,2},{"Mr. Smite",27.8,40.1,2},{"Cookie",70.0,45.0,2},
-        {"Edwin VanCleef",59.4,39.2,2},
+        {"Edwin VanCleef",59.4,39.2,2},{"Miner Johnson",51.6,44.0,1,rare=true},
     } },
     { zones = {"Shadowfang Keep"}, folder = "ShadowfangKeep", floors = {1,2,3,4,5,6,7},
       floorNames = {"The Courtyard","Dining Hall","The Wall Walk","The Vacant Den","Lower Observatory","Upper Observatory","Lord Godfrey's Chamber"}, bosses = {
         {"Rethilgore",65.2,62.9,1},{"Razorclaw the Butcher",47.8,21.0,2},{"Baron Silverlaine",29.7,66.9,2},
         {"Commander Springvale",27.3,52.2,3},{"Odo the Blindwatcher",57.8,70.8,4},{"Fenrus the Devourer",53.1,46.8,5},
-        {"Wolf Master Nandos",54.9,55.0,6},{"Archmage Arugal",50.0,52.0,7},
+        {"Wolf Master Nandos",54.9,55.0,6},{"Archmage Arugal",50.0,52.0,7},{"Deathsworn Captain",64.3,39.6,3,rare=true},
     } },
     { zones = {"The Stockade","Stormwind Stockade","Stormwind Stockades"}, title = "Stormwind Stockades", folder = "TheStockade", floors = {1}, bosses = {
-        {"Targorr the Dread"},{"Kam Deepfury",68.1,25.5,1},{"Hamhock"},{"Dextren Ward"},{"Bazil Thredd"},
-    } },
+        {"Targorr the Dread"},{"Kam Deepfury",68.1,25.5,1},{"Hamhock"},{"Dextren Ward"},{"Bazil Thredd"},{"Bruegal Ironknuckle",37.3,20.9,1,rare=true},
+      },
+      -- other spawn spots of rares (cmangos), shown as dots when the rare is picked
+      routes = {
+        ["Bruegal Ironknuckle"] = { {31.8,35.8,"may spawn here instead"},{60.3,42.0,"may spawn here instead"},{60.1,21.8,"may spawn here instead"} },
+      } },
     { zones = {"Blackfathom Deeps"}, folder = "BlackfathomDeeps", floors = {1,2,3},
       floorNames = {"The Pool of Ask'Ar","Moonshrine Sanctum","The Forgotten Pool"}, bosses = {
         {"Ghamoo-ra",32.1,52.6,1},{"Lady Sarevess",11.1,34.4,1},{"Gelihast",53.2,49.3,1},{"Lorgus Jett"},
@@ -135,15 +153,16 @@ local DUNGEONS = {
     { zones = {"Gnomeregan"}, folder = "Gnomeregan", floors = {1,2,3,4},
       floorNames = {"The Hall of Gears","The Dormitory","Launch Bay","Tinkers' Court"}, bosses = {
         {"Grubbis",75.8,57.8,1},{"Viscous Fallout",74.1,40.5,2},{"Electrocutioner 6000",23.7,59.0,2},
-        {"Crowd Pummeler 9-60",42.1,76.4,3},{"Mekgineer Thermaplugg",50.0,58.0,4},
+        {"Crowd Pummeler 9-60",42.1,76.4,3},{"Mekgineer Thermaplugg",50.0,58.0,4},{"Dark Iron Ambassador",28.9,47.0,4,rare=true},
     } },
     { zones = {"Razorfen Kraul"}, folder = "RazorfenKraul", floors = {1}, bosses = {
         {"Roogug",87.3,41.3,1},{"Aggem Thorncurse",78.9,44.9,1},{"Death Speaker Jargba",85.5,36.2,1},
         {"Overlord Ramtusk",56.2,26.8,1},{"Agathelos the Raging",7.5,59.2,1},{"Charlga Razorflank",21.2,26.7,1},
+        {"Earthcaller Halmgar",48.3,40.9,1,rare=true},{"Blind Hunter",10.7,26.4,1,rare=true},
     } },
     { zones = {"Razorfen Downs"}, folder = "RazorfenDowns", floors = {1}, bosses = {
         {"Tuten'kash",57.8,29.6,1},{"Mordresh Fire Eye",83.9,40.4,1},{"Glutton",33.8,58.0,1},
-        {"Ragglesnout",34.9,42.0,1},{"Amnennar the Coldbringer",43.4,52.5,1},{"Plaguemaw the Rotting",49.3,60.5,1},
+        {"Amnennar the Coldbringer",43.4,52.5,1},{"Plaguemaw the Rotting",49.3,60.5,1},{"Ragglesnout",34.9,42.0,1,rare=true},
     } },
     { zones = {"Scarlet Monastery"}, folder = "ScarletMonastery", floors = {1,2,3,4},
       floorNames = {"Graveyard","Library","Armory","Cathedral"},
@@ -160,18 +179,36 @@ local DUNGEONS = {
         -- top. Measured from an in-game screenshot.
         {"Herod",78.5,9.0,3},
         {"High Inquisitor Fairbanks",40.0,24.0,4},{"Scarlet Commander Mograine",48.1,14.4,4},{"High Inquisitor Whitemane",48.0,24.0,4},
-    } },
+        {"Azshir the Sleepless",40.7,59.0,1,rare=true},{"Fallen Champion",35.9,38.2,1,rare=true},{"Ironspine",25.6,60.1,1,rare=true},
+      },
+      -- the three Graveyard rares share six spawn spots (cmangos): the dots are the other five
+      routes = {
+        ["Azshir the Sleepless"] = { {40.0,40.5,"may spawn here instead"},{35.9,38.2,"may spawn here instead"},{34.7,57.8,"may spawn here instead"},{25.6,60.1,"may spawn here instead"},{23.6,45.9,"may spawn here instead"} },
+        ["Fallen Champion"] = { {40.7,59.0,"may spawn here instead"},{40.0,40.5,"may spawn here instead"},{34.7,57.8,"may spawn here instead"},{25.6,60.1,"may spawn here instead"},{23.6,45.9,"may spawn here instead"} },
+        ["Ironspine"] = { {40.7,59.0,"may spawn here instead"},{40.0,40.5,"may spawn here instead"},{35.9,38.2,"may spawn here instead"},{34.7,57.8,"may spawn here instead"},{23.6,45.9,"may spawn here instead"} },
+      } },
     { zones = {"Uldaman"}, folder = "Uldaman", floors = {1}, bosses = {
         {"The Lost Dwarves",57.3,80.0,1},{"Revelosh",52.2,63.0,1},{"Ironaya",36.1,64.1,1},{"Obsidian Sentinel",28.3,52.2,1},
         {"Ancient Stone Keeper",46.5,38.3,1},{"Galgann Firehammer",25.8,28.3,1},{"Grimlok",21.3,22.6,1},{"Archaedas",40.8,14.3,1},
     } },
+    -- cmangos spawn points converted with retail UiMapAssignment 219
+    -- bounds (checked: trash lands on the map's paths, entrance on the
+    -- portal). Gahz'rilla is summoned in Velratha's pool; Nekrum and
+    -- Sezz'ziz come up the stairs of the north-west pyramid where
+    -- Sergeant Bly's group is caged (the purple area).
     { zones = {"Zul'Farrak"}, folder = "ZulFarrak", floors = {1}, special = true, bosses = {
-        {"Antu'sul",62.9,23.9,1},{"Theka the Martyr",51.6,22.8,1},{"Witch Doctor Zum'rah",28.8,14.8,1},{"Nekrum Gutchewer",29.8,18.3,1},
-        {"Shadowpriest Sezz'ziz",24.0,15.2,1},{"Hydromancer Velratha",41.4,29.1,1},{"Gahz'rilla",62.7,63.3,1},{"Chief Ukorz Sandscalp",88.0,63.3,1},
-    } },
+        {"Antu'sul",67.5,22.3,1},{"Theka the Martyr",54.2,25.8,1},{"Witch Doctor Zum'rah",43.1,13.2,1},{"Nekrum Gutchewer",28.5,14.5,1},
+        {"Shadowpriest Sezz'ziz",31.5,19.5,1},{"Hydromancer Velratha",28.3,35.0,1},{"Gahz'rilla",32.0,39.0,1},{"Chief Ukorz Sandscalp",42.9,30.7,1},
+        {"Zerillis",52.6,32.4,1,rare=true},{"Dustwraith",31.0,40.0,1,rare=true},{"Sandarr Dunereaver",45.3,50.3,1,rare=true},
+      },
+      -- other spawn spots of rares (cmangos), shown as dots when the rare is picked
+      routes = {
+        ["Dustwraith"] = { {48.2,22.6,"may spawn here instead"},{30.4,13.2,"may spawn here instead"},{43.3,13.2,"may spawn here instead"} },
+        ["Sandarr Dunereaver"] = { {51.3,36.8,"may spawn here instead"} },
+      } },
     { zones = {"Maraudon"}, folder = "Maraudon", floors = {1,2}, floorNames = {"Orange / Purple Side","Earth Song Falls"}, bosses = {
         {"Noxxion",35.0,8.6,1},{"Razorlash",16.0,29.6,1},{"Lord Vyletongue",36.8,61.4,1},{"Celebras the Cursed",23.9,12.1,2},
-        {"Landslide",40.3,42.6,2},{"Tinkerer Gizlock",49.6,56.6,2},{"Rotgrip",40.5,71.0,2},{"Princess Theradras",25.4,68.6,2},
+        {"Landslide",40.3,42.6,2},{"Tinkerer Gizlock",49.6,56.6,2},{"Rotgrip",40.5,71.0,2},{"Princess Theradras",25.4,68.6,2},{"Meshlok the Harvester",24.1,76.0,1,rare=true},
     } },
     { zones = {"The Temple of Atal'Hakkar","Temple of Atal'Hakkar","Sunken Temple"}, title = "Sunken Temple", folder = "TheTempleofAtalhakkar", floors = {1}, bosses = {
         {"Atal'alarion",59.6,13.4,1},{"Avatar of Hakkar",23.5,39.4,1},{"Jammal'an the Prophet",74.4,39.7,1},{"Dreamscythe",51.9,41.5,1},
@@ -191,23 +228,31 @@ local DUNGEONS = {
         {"Highlord Omokk",38.7,59.0,3},{"Urok Doomhowl",45.5,55.7,3},{"Quartermaster Zigris",54.0,84.4,3},{"Halycon",38.0,84.0,3},{"Gizrul the Slavener",39.5,79.3,3},
         {"Overlord Wyrmthalak",57.5,60.0,6},
         {"Pyroguard Emberseer",18.0,69.0,2},{"Warchief Rend Blackhand",49.0,46.0,7},{"The Beast",82.0,53.0,7},{"General Drakkisath",51.0,10.0,7},{"Lord Valthalak",82.0,53.0,7},
-    } },
+        {"Spirestone Butcher",44.8,57.8,3,rare=true},{"Spirestone Battle Lord",35.8,60.4,3,rare=true},{"Spirestone Lord Magus",37.4,61.4,3,rare=true},
+        {"Bannok Grimaxe",46.9,64.1,3,rare=true},{"Ghok Bashguud",34.8,60.0,3,rare=true},{"Crystal Fang",54.1,74.9,1,rare=true},
+      },
+      -- other spawn spots of rares (cmangos), shown as dots when the rare is picked
+      routes = {
+        ["Bannok Grimaxe"] = { {49.5,56.0,"may spawn here instead"} },
+        ["Ghok Bashguud"] = { {39.5,67.5,"may spawn here instead"} },
+      } },
     { zones = {"Scholomance"}, folder = "Scholomance", floors = {1,2,3,4}, floorNames = {"Reliquary","Summoning / Ossuary","Lower Study","Headmaster's Study"}, bosses = {
         {"Kirtonos the Herald (Kirtonos)",78.0,82.0,1},{"Jandice Barov",39.0,10.0,2},{"Rattlegore",49.0,45.0,2},{"Marduk Blackpool",69.0,58.0,2},{"Vectus",79.0,66.0,2},
         {"Kormok",7.0,74.0,2},{"Ras Frostwhisper",7.0,74.0,2},{"Instructor Malicia",33.0,79.0,4},{"Doctor Theolen Krastinov",69.0,62.0,4},
         {"Lorekeeper Polkelt",32.0,47.0,4},{"The Ravenian",33.0,30.0,4},{"Lord Alexei Barov",59.0,17.0,4},{"Lady Illucia Barov",32.0,8.0,4},{"Darkmaster Gandling",37.0,17.0,4},
     } },
     { zones = {"Stratholme"}, folder = "Stratholme", floors = {1,2}, floorNames = {"Living Side","Undead Side"}, bosses = {
-        {"Skul",81.9,34.7,1},{"Hearthsinger Forresten",83.1,29.4,1},{"The Unforgiven",72.0,17.4,1},{"Timmy the Cruel",38.4,24.7,1},{"Malor the Zealous",29.0,35.3,1},
+        {"The Unforgiven",72.0,17.4,1},{"Timmy the Cruel",38.4,24.7,1},{"Malor the Zealous",29.0,35.3,1},
         {"Crimson Hammersmith",11.4,41.6,1},{"Cannon Master Willey",4.0,44.0,1},{"Archivist Galford",26.6,65.1,1},{"Balnazzar",19.8,71.0,1},
-        {"Magistrate Barthilas",61.0,65.3,2},{"Stonespine",66.3,63.6,2},{"Baroness Anastari",66.0,43.7,2},{"Black Guard Swordsmith",72.5,40.1,2},
-        {"Nerub'enkan",55.8,40.4,2},{"Maleki the Pallid",66.1,18.9,2},{"Ramstein the Gorger",44.3,17.1,2},{"Baron Rivendare",38.2,17.7,2},
+        {"Skul",81.9,34.7,1,rare=true},{"Hearthsinger Forresten",83.1,29.4,1,rare=true},
+        {"Magistrate Barthilas",61.0,65.3,2},{"Baroness Anastari",66.0,43.7,2},{"Black Guard Swordsmith",72.5,40.1,2},
+        {"Nerub'enkan",55.8,40.4,2},{"Maleki the Pallid",66.1,18.9,2},{"Ramstein the Gorger",44.3,17.1,2},{"Baron Rivendare",38.2,17.7,2},{"Stonespine",66.3,63.6,2,rare=true},
     } },
     { zones = {"Dire Maul"}, folder = "Diremaul", floors = {1,2,3,4,5,6},
       floorNames = {"North: Gordok Commons","West: Capital Gardens","West: Upper Gardens","West: Prison of Immol'thar","East: Warpwood Quarter","East: Conservatory"}, bosses = {
         {"Guard Mol'dar",67.9,66.0,1},{"Stomper Kreeg",59.5,59.3,1},{"Guard Fengus",48.4,67.9,1},{"Guard Slip'kik",25.6,49.5,1},{"Captain Kromcrush",31.2,43.4,1},{"Cho'Rush the Observer",31.1,22.9,1},{"King Gordok",31.1,19.1,1},
-        {"Tendris Warpwood",32.5,46.4,2},{"Illyanna Ravenoak",18.8,48.7,2},{"Magister Kalendris",20.3,68.0,2},{"Tsu'zee",31.3,12.7,3},{"Immol'thar",34.1,49.9,4},{"Prince Tortheldrin",60.8,20.3,4},{"Lord Hel'nurath",37.6,50.0,4},
-        {"Pusillin",42.9,41.4,5},{"Zevrim Thornhoof",56.5,64.2,6},{"Hydrospawn",56.4,60.3,6},{"Lethtendris",52.4,62.0,6},{"Alzzin the Wildshaper",55.2,25.0,6},
+        {"Tendris Warpwood",32.5,46.4,2},{"Illyanna Ravenoak",18.8,48.7,2},{"Magister Kalendris",20.3,68.0,2},{"Immol'thar",34.1,49.9,4},{"Prince Tortheldrin",60.8,20.3,4},{"Lord Hel'nurath",37.6,50.0,4},
+        {"Pusillin",42.9,41.4,5},{"Zevrim Thornhoof",56.5,64.2,6},{"Hydrospawn",56.4,60.3,6},{"Lethtendris",52.4,62.0,6},{"Alzzin the Wildshaper",55.2,25.0,6},{"Tsu'zee",31.3,12.7,3,rare=true},
     } },
     -- Raids
     { zones = {"Molten Core"}, folder = "MoltenCore", floors = {1}, bosses = {
@@ -257,7 +302,7 @@ local DUNGEONS = {
         {"Bjork",33.7,32.0,1},{"Rath'mael",38.5,61.4,1},{"Viktor the Vile",27.2,63.3,1},
         -- rare, may spawn in the west part once the others are dead; friendly to
         -- the Alliance, so only Horde can kill it (guides on method.gg, icy-veins)
-        {"Lordaeron Captain", faction = "Horde"},
+        {"Lordaeron Captain", faction = "Horde", rare = true},
     } },
     { zones = {"Excavation Site: Wetlands","Excavation Site"}, floors = {1}, bosses = {
         {"Saltspine"},{"Shadetooth"},{"Highland Horror"},{"Relic Guardian"},

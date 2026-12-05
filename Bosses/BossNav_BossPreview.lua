@@ -5,11 +5,13 @@
 -- current run there, if it is still fresh.
 local ADDON, ns = ...
 -- from the files loaded before this one
+local CountKills             = ns.CountKills
 local DrawBossArt            = ns.DrawBossArt
 local DrawBossPins           = ns.DrawBossPins
 local DrawWaypoints          = ns.DrawWaypoints
 local FloorName              = ns.FloorName
 local RefreshIfShown         = ns.RefreshIfShown
+local RARE_TAG               = ns.RARE_TAG
 local RenderBlank            = ns.RenderBlank
 local SavedKilled            = ns.SavedKilled
 local SelectedDungeon        = ns.SelectedDungeon
@@ -86,14 +88,11 @@ local function RenderBossPreview()
     DrawBossArt(cfg, floor, nil)
 
     local killed = SavedKilled(cfg)
-    local done = 0
-    for _, b in ipairs(cfg.bosses) do
-        if killed[b[1]] then done = done + 1 end
-    end
+    local done, total = CountKills(cfg.bosses, killed)
     local floorLabel = (#cfg.floors > 1) and ("  |cff888888" .. FloorName(cfg, floor) .. "|r") or ""
     headerText:SetText(string.format("|cffffd100%s|r%s  |cff888888(outside)|r", cfg.name, floorLabel))
     if boss then
-        statusText:SetText(string.format("Boss: |cffffd100%s|r   |cff888888Killed %d/%d|r", boss[1], done, #cfg.bosses))
+        statusText:SetText(string.format("Boss: |cffffd100%s|r   |cff888888Killed %d/%d|r", boss[1] .. (boss.rare and RARE_TAG or ""), done, total))
     else
         statusText:SetText("")
     end

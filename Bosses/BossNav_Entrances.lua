@@ -74,8 +74,10 @@ local ENTRANCES = {
     -- Krol'dok Stronghold: a cave west of the big fortress gates, north of Sunnyglade
     -- (warcrafttavern and mmonster.co, Nov 2026; one other guide says 39, 39).
     ["Krol'dok Stronghold"]       = { zone = "Riverglades",          x = 37.5, y = 37.5, levels = {40, 47} },
+    -- Alcaz Prison: the basement of the keep on Alcaz Island, off the north-east coast;
+    -- swim over, the portal is down the stairs (most guides, Dec 2026; some say 75.5, 13.7).
+    ["Alcaz Prison"]              = { zone = "Dustwallow Marsh",     x = 75.3, y = 14.1, levels = {48, 55} },
     -- in the game's group finder, entrance not known yet
-    ["Alcaz Prison"]              = { levels = {48, 55} },
     ["Blackmaw Hold"]             = { levels = {55, 60} },
     ["The Shaper's Terrace"]      = { levels = {58, 60} },
 }

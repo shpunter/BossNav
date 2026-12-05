@@ -1,6 +1,7 @@
 -- Boss selection, floors and waypoints.
 local ADDON, ns = ...
 -- from the files loaded before this one
+local CountKills             = ns.CountKills
 local DB                     = ns.DB
 local state                  = ns.state
 
@@ -35,15 +36,10 @@ local function CurrentPart(cfg)
     return nil
 end
 
--- killed, total: for the wing you are in, or the whole dungeon
+-- killed, total: for the wing you are in, or the whole dungeon (rares not counted)
 local function KilledCount(cfg)
     local part = CurrentPart(cfg)
-    local list = part and part.bosses or cfg.bosses
-    local n = 0
-    for _, b in ipairs(list) do
-        if state.killed[b[1]] then n = n + 1 end
-    end
-    return n, #list
+    return CountKills(part and part.bosses or cfg.bosses, state.killed)
 end
 
 local function CurrentFloor(cfg)

@@ -26,7 +26,7 @@ local function SelectNextAlive()
         for step = 1, #cfg.bosses do
             local idx = ((state.bossIdx - 1 + step) % #cfg.bosses) + 1
             local name = cfg.bosses[idx][1]
-            if inPart[name] and not state.killed[name] then
+            if inPart[name] and not state.killed[name] and not cfg.bosses[idx].rare then
                 state.bossIdx = idx
                 return
             end
@@ -35,7 +35,8 @@ local function SelectNextAlive()
     end
     for step = 1, #cfg.bosses do
         local idx = ((state.bossIdx - 1 + step) % #cfg.bosses) + 1
-        if not state.killed[cfg.bosses[idx][1]] then
+        -- rares may not spawn: the arrow only goes to one picked by hand
+        if not state.killed[cfg.bosses[idx][1]] and not cfg.bosses[idx].rare then
             state.bossIdx = idx
             return
         end
