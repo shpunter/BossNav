@@ -1,5 +1,5 @@
--- Tank / Heal / DD checkboxes in a small bar above the Looking For Group
--- window. The bar is a child of the window, so it shows and hides with it.
+-- Tank / Heal / DD checkboxes in a bar at the top of BossNav's own group
+-- finder window (BossNav_LFGCopy.lua), so it shows and hides with it.
 -- Ticking a box is the same as /bnav lfg tank|heal|dps.
 -- Two level boxes (from - to) are the same as /bnav lfg lvl 48 55; the
 -- range applies when you press Enter or leave the box.
@@ -51,7 +51,7 @@ local function ApplyLevels()
     LFGSetLevels(lvlFrom:GetText(), lvlTo:GetText())
     local lo, hi = LFGLevelRange()
     if lo ~= oldLo or hi ~= oldHi then
-        LFGFilterChanged()   -- prints the new filter and re-hides rows
+        LFGFilterChanged()   -- prints the new filter and redraws the list
     else
         RefreshLFGChecks()
     end
@@ -89,11 +89,7 @@ end
 local function Build(parent)
     bar = CreateFrame("Frame", nil, parent)
     bar:SetSize(560, 28)
-    bar:SetPoint("BOTTOM", parent, "TOP", 0, 2)
-    bar:SetFrameStrata("HIGH")
-    local bg = bar:CreateTexture(nil, "BACKGROUND")
-    bg:SetAllPoints()
-    bg:SetColorTexture(0, 0, 0, 0.75)
+    bar:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, 0)
 
     local title = bar:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     title:SetPoint("LEFT", 8, 0)
@@ -123,16 +119,18 @@ local function Build(parent)
     BuildLevelBoxes(prev, prev.label)
     RefreshLFGChecks()
     -- the class icon row (BossNav_LFGClassRow.lua) sits under this bar
-    if ns.BuildLFGClassRow then ns.BuildLFGClassRow(bar, parent) end
+    if ns.BuildLFGClassRow then ns.BuildLFGClassRow(bar) end
 end
 
+-- the filters go into BossNav's window; the game's window is only looked up
+-- (by name) so that BossNav's window can open and close with it
 local function TryAttach()
-    if bar then return end
+    if not bar and ns.LFGCopyFilters then Build(ns.LFGCopyFilters) end
+    if host then return end
     for _, name in ipairs(HOSTS) do
         local f = _G[name]
         if type(f) == "table" and f.GetObjectType then
             host = name
-            Build(f)
             return
         end
     end

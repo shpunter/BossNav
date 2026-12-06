@@ -38,9 +38,6 @@
     <Binding name="BOSSNAV_QUEST_UP">
         BossNav_ScrollQuest(-1)
     </Binding>
-    <Binding name="BOSSNAV_TOGGLE_THREAT">
-        BossNav_ToggleThreat()
-    </Binding>
     <Binding name="BOSSNAV_RESET_KILLS">
         BossNav_ResetKills()
     </Binding>

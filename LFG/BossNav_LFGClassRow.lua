@@ -1,4 +1,4 @@
--- Second row above the Looking For Group window: one class icon per class.
+-- Second filter row in BossNav's group finder window: one icon per class.
 -- A ticked icon is in full colour with a gold frame; an unticked one is grey.
 -- Clicking an icon is the same as /bnav lfg class <name>.
 local ADDON, ns = ...
@@ -57,20 +57,12 @@ local function MakeButton(class, anchor, gap)
     return b
 end
 
--- called by BossNav_LFGChecks.lua once its bar exists: this row goes
--- between the bar and the window, and the bar moves up on top of it
-local function BuildLFGClassRow(bar, window)
+-- called by BossNav_LFGChecks.lua once its bar exists: this row goes under it
+local function BuildLFGClassRow(bar)
     if row then return end
-    row = CreateFrame("Frame", nil, window)
+    row = CreateFrame("Frame", nil, bar:GetParent())
     row:SetSize(bar:GetWidth(), 32)
-    row:SetPoint("BOTTOM", window, "TOP", 0, 2)
-    row:SetFrameStrata("HIGH")
-    local bg = row:CreateTexture(nil, "BACKGROUND")
-    bg:SetAllPoints()
-    bg:SetColorTexture(0, 0, 0, 0.75)
-
-    bar:ClearAllPoints()
-    bar:SetPoint("BOTTOM", row, "TOP", 0, 0)
+    row:SetPoint("TOPLEFT", bar, "BOTTOMLEFT", 0, -4)
 
     local title = row:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     title:SetPoint("LEFT", 8, 0)

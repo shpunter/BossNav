@@ -157,7 +157,7 @@ end
 
 --------------------------------------------------------------------------
 -- Core /bnav commands: map, bosses, floors, waypoints. Feature commands
--- (loot, quests, items, threat, plates...) are registered by their own files
+-- (loot, quests, items, plates...) are registered by their own files
 -- with ns.AddCommand.
 --------------------------------------------------------------------------
 local AddCommand = ns.AddCommand

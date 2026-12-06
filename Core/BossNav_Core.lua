@@ -95,18 +95,12 @@
 --   Bosses/BossNav_RareAlert.lua       says in chat when a rare mob comes into view inside a dungeon
 --   Bosses/BossNav_Portraits.lua       boss portraits learned in game for bosses without a known one
 --   Core/BossNav_Roster.lua            group roster: names, classes, class colours, group chat channel
---   Core/BossNav_Role.lua              is the player tanking: group role, spec, stance or Righteous Fury
---   Threat/BossNav_ThreatPlates.lua    threat label next to each enemy nameplate health bar
 --   Plates/BossNav_ClassColor.lua      paints a health bar in the class colour of the player it shows
 --   Plates/BossNav_ClassPlates.lua     that colour on nameplates and party / raid blocks
 --   Plates/BossNav_ClassFrames.lua     that colour on target, target of target and party frames
 --   Plates/BossNav_RangeFade.lua       fades party and raid frames of members farther than ~30 yards
 --   Plates/BossNav_DrinkIcon.lua       cup icon next to a group member who is drinking
 --   Plates/BossNav_PartyDistance.lua   how far each group member is, on party and raid frames
---   Threat/BossNav_AggroAlert.lua      tank alert: a mob that was attacking you turns to someone else
---   Threat/BossNav_ThreatRead.lua      reading the mobs for the threat window: who is on each list, your threat, sort order
---   Threat/BossNav_Threat.lua          threat window: every mob in combat, who it attacks, your threat on it
---   Threat/BossNav_ThreatCommands.lua  threat window on/off keybind and /bnav threat with its options
 --   Loot/BossNav_Loot.lua              loot roll tracker (Need / Greed / Pass, rolls, winner)
 --   Loot/BossNav_LootPanel.lua         the Loot tab: item list and roll panel in the window
 --   Loot/BossNav_LootPopup.lua         popup that shows Need / Greed / Pass live while an item is rolled
@@ -139,8 +133,8 @@
 --   Items/BossNav_FilterPanel.lua      the item filter boxes under the map (class, slot, weapon, hand) and their commands
 --   Items/BossNav_ItemsPanel.lua       the Items column: item list with icons and an item card over the map
 --   LFG/BossNav_LFGFilter.lua          group finder role filter (tank / healer / dps) and /bnav lfg
---   LFG/BossNav_LFGWindow.lua          hides the listings that fail the role filter in the Looking For Group window
---   LFG/BossNav_LFGChecks.lua          Tank / Heal / DD boxes above the Looking For Group window
+--   LFG/BossNav_LFGCopy.lua            BossNav's own group finder window: filters + matching listings, no gaps
+--   LFG/BossNav_LFGChecks.lua          Tank / Heal / DD boxes and level range in that window
 --   Core/BossNav_Zone.lua              zone changes
 --   Core/BossNav_MapEdits.lua          editing map data in game: entrances, boss pins, waypoint dots, added bosses, kill marks
 --   Core/BossNav_Diagnostics.lua       /bnav pos: what the client reports about your position and map
@@ -166,7 +160,6 @@ BINDING_NAME_BOSSNAV_SWITCH_NAV = "Switch Navigation: Quest Giver / Dungeon"
 BINDING_NAME_BOSSNAV_QUEST_END = "Switch Quest Navigation: Take It / Hand It In"
 BINDING_NAME_BOSSNAV_QUEST_DOWN = "Scroll Down (quest text / item list)"
 BINDING_NAME_BOSSNAV_QUEST_UP = "Scroll Up (quest text / item list)"
-BINDING_NAME_BOSSNAV_TOGGLE_THREAT = "Toggle Threat Window"
 BINDING_NAME_BOSSNAV_RESET_KILLS = "Reset Kill Marks (after a dungeon reset)"
 BINDING_NAME_BOSSNAV_POST_EARNED = "Post Gold and XP Earned to Party Chat"
 
@@ -256,7 +249,7 @@ local function NamesMatch(cfgName, unitName)
 end
 
 -- Settings that are on unless you turned them off.
-local ON_BY_DEFAULT = { "hud", "minimap", "skull", "worldmap", "flightmap", "questmap", "threat" }
+local ON_BY_DEFAULT = { "hud", "minimap", "skull", "worldmap", "flightmap", "questmap" }
 
 -- The saved settings, with defaults filled in. The defaults are filled once
 -- per table: the game swaps in the saved table after this file loads, so a

@@ -192,12 +192,12 @@ local function ListMatches()
     Print("  /bnav lfg invite N  or  /bnav lfg w N message")
 end
 
--- after any change: redraw the window and the checkboxes, say what is shown
+-- after any change: redraw BossNav's window and its filters, say what is shown
 local function Changed()
     Print("Group finder shows: " .. FilterText() .. ".")
-    if ns.RefreshLFGWindow then ns.RefreshLFGWindow() end
     if ns.RefreshLFGChecks then ns.RefreshLFGChecks() end
     if ns.RefreshLFGClassRow then ns.RefreshLFGClassRow() end
+    if ns.RefreshLFGCopy then ns.RefreshLFGCopy() end
 end
 
 local function ToggleRole(role)
@@ -299,8 +299,8 @@ local function LFGCommand(rest)
         SetLevelCommand(arg:lower())
     elseif word == "auto" or word == "autoinvite" then
         if ns.LFGAutoInviteToggle then ns.LFGAutoInviteToggle() end
-    elseif word == "window" then
-        if ns.LFGWindowReport then ns.LFGWindowReport() end
+    elseif word == "copy" then
+        if ns.LFGCopyToggle then ns.LFGCopyToggle() end
     else
         Print("Group finder shows: " .. FilterText() .. ". Try /bnav lfg heal, /bnav lfg list.")
     end
@@ -314,6 +314,7 @@ AddCommand({ "lfg", "lfr", "role" }, LFGCommand, {
     "  /bnav lfg class mage  tick / untick a class (class off = any class)",
     "  /bnav lfg list        print the matching players, numbered",
     "  /bnav lfg invite N    invite line N of that list; /bnav lfg w N text whispers them",
+    "  /bnav lfg copy        show / hide BossNav's own list of the matching listings",
     "  /bnav lfg auto        auto invite single players with a ticked role after each search (on/off)",
 })
 
@@ -324,8 +325,7 @@ events:SetScript("OnEvent", function()
     if not FilterActive() then return end
     local total = CollectMatches()
     if total > 0 then
-        Print(string.format("Group finder: %d of %d listings are %s (/bnav lfg list).",
-            #shown, total, FilterText()))
+        Print(string.format("LFG: %d of %d match (/bnav lfg list).", #shown, total))
     end
 end)
 

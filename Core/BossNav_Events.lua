@@ -18,7 +18,6 @@ local ColorPlate             = ns.ColorPlate
 local ColorUnitFrames        = ns.ColorUnitFrames
 local DB                     = ns.DB
 local DropOtherFactionBosses = ns.DropOtherFactionBosses
-local EnsureNameplates       = ns.EnsureNameplates
 local IsSecret               = ns.IsSecret
 local OnBossKilled           = ns.OnBossKilled
 local OnEncounterStart       = ns.OnEncounterStart
@@ -111,7 +110,6 @@ events:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5)
             -- the group list can be empty for a moment right after login
             if C_Timer and C_Timer.After then C_Timer.After(3, function() SafeCall(CheckLeftGroup) end) else SafeCall(CheckLeftGroup) end
             SafeCall(SetupWorldMapPins)   -- the map frame may not have existed at load time
-            if DB().threat then SafeCall(EnsureNameplates) end   -- the threat window sees mobs through them
             SafeCall(ColorUnitFrames)
         end
         SafeCall(DropOtherFactionBosses)   -- the faction may be unknown at ADDON_LOADED
