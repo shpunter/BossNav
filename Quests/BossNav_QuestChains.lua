@@ -262,7 +262,12 @@ local STEPS = {
     [94889] = { id=94889, name="Carving a Path", level=38, qlevel=44, giver="Sergeant Riftan", zone="Riverglades", x=30.7, y=49.1, afterAny={94886}, note="Defeat 8 Twilight Fanatics, 8 Twilight Corrupters, and 8 Twilight Champions within the Twilight's Shroud for Sergeant Riftan." },
     [94890] = { id=94890, name="Bring Me His Head", level=38, qlevel=46, giver="Sergeant Riftan", zone="Riverglades", x=30.4, y=49, after={94888, 94889}, note="Defeat Overlord Kilgar within the Twilight's Shroud and bring his head to Sergeant Riftan." },
     [94907] = { id=94907, name="A Small Favor", level=36, qlevel=44, giver="Ashe Amberhall", zone="Riverglades", x=66.6, y=81, afterAny={94881}, note="Summon a Twilight's Thrall from a conduit within the Twilight Shroud and capture it with Amberhall's Soulstone." },
+    [95194] = { id=95194, name="Our Man in Theramore", level=48, qlevel=53, giver="Master Mathias Shaw", zone="Stormwind City", x=78.3, y=70.7, turnin="Sully McCleary", tzone="Dustwallow Marsh", tx=66.2, ty=45.2, note="Seek out the SI:7 agent stationed on Theramore Isle." },
+    [95196] = { id=95196, name="Watch Yer Back", level=48, qlevel=53, giver="Sully McCleary", zone="Dustwallow Marsh", x=66.2, y=45.2, turnin="Sully McCleary", tzone="Dustwallow Marsh", tx=63.4, ty=42.4, afterAny={95194}, note="Meet Sully McCleary in Dustwallow Marsh and learn more about your mission." },
+    [95198] = { id=95198, name="The Return of the King?", level=48, qlevel=53, giver="Sully McCleary", zone="Dustwallow Marsh", x=63.4, y=42.4, afterAny={95196}, note="Use the SI:7 Disguise Kit to eavesdrop on Jaina and her inner circle at the Theramore Mage Tower." },
     [95278] = { id=95278, name="It Is Time, Brother...", level=38, qlevel=45, giver="Da'grosh", zone="Riverglades", x=33.4, y=38, turnin="Krom'rosh", tzone="Riverglades", tx=59.4, ty=45.6, afterAny={94768}, note="Deliver the missive to Krom'rosh at Rog'mar." },
+    [95284] = { id=95284, name="The Elite of the Elite", level=48, qlevel=53, giver="Nazeer Bloodpike", zone="Dustwallow Marsh", x=35.2, y=30.7, turnin="Sergeant Ulka", tzone="Dustwallow Marsh", tx=70.3, ty=18.9, note="Find the missing Kor'kron Elites." },
+    [95285] = { id=95285, name="Right Place, Wrong Time", level=48, qlevel=53, giver="Sergeant Ulka", zone="Dustwallow Marsh", x=70.3, y=18.9, afterAny={95284}, note="Speak with Sergeant Ulka to learn more about the situation on Alcaz Isle." },
     [95417] = { id=95417, name="The Purple Ones", level=36, qlevel=40, giver="Clubtoe", zone="Riverglades", x=49.9, y=47, turnin="Twilight Brute", tzone="Riverglades", tx=48.0, ty=48.0, afterAny={94727}, note="Find missing ogres in the caves beneath Sunnyglade for Clubtoe." },
     [95418] = { id=95418, name="Spread the Word", level=36, qlevel=40, giver="Clubtoe", zone="Riverglades", x=50.0, y=47.0, turnin="Tran'gul", tzone="Riverglades", tx=59.5, ty=44.0, afterAny={95427}, note="Deliver the head of Chogg to Tran'gul in Rog'mar." },
     [95420] = { id=95420, name="Land of Giants", level=36, qlevel=40, giver="Tran'gul", zone="Riverglades", x=59.4, y=44.2, turnin="Clugfist", tzone="Riverglades", tx=64.5, ty=14.7, afterAny={95418}, note="Deliver Chogg's head to the ogre city to the north." },
@@ -392,15 +397,21 @@ local CHAINS = {
     [94968] = {93786, 93787, 94483, 94672, 94680, 94727, 95417, 95601, 95602, 95427, 95418, 95420, 95424, 95425, 95428, 94744, 94745, 94748, 94768, 95278},   -- Eye of Mugg
     [94972] = {93786, 93787, 94483, 94672, 94680, 94727, 95417, 95601, 95602, 95427, 95418, 95420, 95424, 95425, 95428, 94744, 94745, 94748, 94768, 95278},   -- Tome of Twilight
     [94975] = {93786, 93787, 94483, 94672, 94680, 94727, 95417, 95601, 95602, 95427, 95418, 95420, 95424, 95425, 95428, 94744, 94745, 94748, 94768},   -- A Token of Vengeance
+    [94982] = {94879, 94886, 94888, 94889, 94890},   -- Eye of Mugg
     [94983] = {94879, 94886, 94888, 94889, 94890},   -- Twilight Mementos
     [94984] = {94881, 94907},   -- Tome of Twilight
     [95216] = {447, 450, 451},   -- The New Plague
+    [95262] = {95194, 95196, 95198},   -- The Secret Prison
+    [95309] = {95284, 95285},   -- No Orc Left Behind
     [95646] = {276, 277, 275},   -- Horrors in the Highland
     [95682] = {95663},   -- Open the Maw
     [95775] = {629, 95748, 95770},   -- The Drowned City
     [95776] = {629, 95748, 95770, 95773},   -- The Only Good Brinescale...
     [95787] = {204, 203, 207, 205, 95786},   -- Take Two With Water
     [95788] = {204, 203, 207, 205, 95786},   -- Magics of the Drowned City
+    [96332] = {95284, 95285},   -- A Little Payback
+    [96334] = {95284, 95285},   -- Blood Red Bandanas
+    [96381] = {95194, 95196, 95198},   -- A Bit of Wet Work
     [96393] = {96391},   -- Old Ironforge Incursion
     [96984] = {544, 93680, 545, 92434},   -- Heart of Disruption
     [98815] = {484},   -- Highland Hides
@@ -517,15 +528,21 @@ local NEEDS = {
     [94968] = { afterAny={95278} },   -- Eye of Mugg
     [94972] = { afterAny={95278} },   -- Tome of Twilight
     [94975] = { afterAny={94768} },   -- A Token of Vengeance
+    [94982] = { afterAny={94890} },   -- Eye of Mugg
     [94983] = { afterAny={94890} },   -- Twilight Mementos
     [94984] = { afterAny={94907} },   -- Tome of Twilight
     [95216] = { afterAny={451} },   -- The New Plague
+    [95262] = { afterAny={95198} },   -- The Secret Prison
+    [95309] = { afterAny={95285} },   -- No Orc Left Behind
     [95646] = { afterAny={275} },   -- Horrors in the Highland
     [95682] = { afterAny={95663} },   -- Open the Maw
     [95775] = { afterAny={95770} },   -- The Drowned City
     [95776] = { after={95770, 95773} },   -- The Only Good Brinescale...
     [95787] = { afterAny={95786} },   -- Take Two With Water
     [95788] = { afterAny={95786} },   -- Magics of the Drowned City
+    [96332] = { afterAny={95285} },   -- A Little Payback
+    [96334] = { afterAny={95285} },   -- Blood Red Bandanas
+    [96381] = { afterAny={95198} },   -- A Bit of Wet Work
     [96393] = { afterAny={96391} },   -- Old Ironforge Incursion
     [96984] = { afterAny={92434} },   -- Heart of Disruption
     [98815] = { afterAny={484} },   -- Highland Hides

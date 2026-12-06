@@ -353,7 +353,11 @@ OVERRIDE = {95786: dict(giver="Brother Nimetz", zone="Stranglethorn Vale", x=37.
                         turnin="Tran'gul", tzone="Riverglades", tx=59.5, ty=44.0),
             95601: dict(giver="Twilight Brute", zone="Riverglades", x=49.2, y=46.7, zid=16591,
                         turnin="Clubtoe", tzone="Riverglades", tx=50.0, ty=47.0),
-            94889: dict(giver="Sergeant Riftan", zone="Riverglades", x=30.7, y=49.1, zid=16591)}
+            94889: dict(giver="Sergeant Riftan", zone="Riverglades", x=30.7, y=49.1, zid=16591),
+            # Alcaz Prison Horde steps QuestieDB has no giver for (bindonforever.com, 2026-12-06)
+            95284: dict(giver="Nazeer Bloodpike", zone="Dustwallow Marsh", x=35.2, y=30.7, zid=15,
+                        turnin="Sergeant Ulka", tzone="Dustwallow Marsh", tx=70.3, ty=18.9),
+            95285: dict(giver="Sergeant Ulka", zone="Dustwallow Marsh", x=70.3, y=18.9, zid=15)}
 
 def step_lua(sid, wants):
     r = row(sid)

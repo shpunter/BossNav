@@ -19,6 +19,8 @@ local ITEM_SOURCES           = ns.ITEM_SOURCES
 local ItemForTickedClasses   = ns.ItemForTickedClasses
 local ItemForTickedSlots     = ns.ItemForTickedSlots
 local SlotFilterKey          = ns.SlotFilterKey
+local SortItemsByQuality     = ns.SortItemsByQuality
+local MergeSameItems         = ns.MergeSameItems
 local SelectedDungeon        = ns.SelectedDungeon
 local TravelMode             = ns.TravelMode
 local state                  = ns.state
@@ -92,8 +94,9 @@ local function Passes(src, boss)
 end
 
 -- One list entry per item and source: { id, boss, dungeon, chance, extra }.
--- Order: dungeons as in the dungeon list, bosses in kill order, then rares,
--- trash and other sources.
+-- Order here: dungeons as in the dungeon list, bosses in kill order, then
+-- rares, trash and other sources. FilteredItems then puts the best quality
+-- first, keeping this order inside each quality.
 local function AddDungeon(list, cfg, boss)
     -- a part of a split dungeon (BossNav_Parts.lua): only its bosses' loot,
     -- plus the trash of the whole dungeon
@@ -130,7 +133,12 @@ local function FilteredItems()
     else
         for _, d in ipairs(DUNGEONS) do AddDungeon(list, d, nil) end
     end
-    cache.key, cache.list = key, list
+    -- no boss picked: each item once, its sources joined (BossNav_ItemMerge.lua)
+    if not boss then list = MergeSameItems(list) end
+    -- best quality on top (BossNav_ItemSort.lua); while some item is not
+    -- loaded yet the list is not kept, so it sorts again when it arrives
+    local allKnown = SortItemsByQuality(list)
+    cache.key, cache.list = allKnown and key or nil, list
     return list, cfg, boss
 end
 

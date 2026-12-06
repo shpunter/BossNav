@@ -23,6 +23,10 @@ mapFrame:SetSize(12 + CANVAS_W + 10 + SIDEBAR_W + 12, CANVAS_H + 246 + FILTER_H)
 mapFrame:SetPoint("CENTER")
 mapFrame:SetFrameStrata("HIGH")
 mapFrame:SetClampedToScreen(true)
+-- whole window on top when opened or clicked, so a window under it (the
+-- group finder, same strata) cannot show its buttons through this one
+mapFrame:SetToplevel(true)
+mapFrame:HookScript("OnShow", function(self) self:Raise() end)
 mapFrame:Hide()
 tinsert(UISpecialFrames, "BossNavMapFrame")   -- Esc closes the window
 
@@ -81,7 +85,7 @@ sidebarBg:SetColorTexture(0.06, 0.06, 0.08, 1)
 --
 --   +-- canvas --------+ +- sidebar -+ +- bossCol -+ +- itemCol -+
 --   | map or item card | | Dungeons  | | Bosses    | | Items     |
-local BOSS_COL_W, ITEM_COL_W, COL_GAP = 210, 270, 4
+local BOSS_COL_W, ITEM_COL_W, COL_GAP = 210, 405, 4
 local NARROW_W = 12 + CANVAS_W + 10 + SIDEBAR_W + 12
 local WIDE_W = NARROW_W + COL_GAP + BOSS_COL_W + COL_GAP + ITEM_COL_W
 

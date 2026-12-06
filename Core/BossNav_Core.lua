@@ -104,7 +104,7 @@
 --   Loot/BossNav_Loot.lua              loot roll tracker (Need / Greed / Pass, rolls, winner)
 --   Loot/BossNav_LootPanel.lua         the Loot tab: item list and roll panel in the window
 --   Loot/BossNav_LootPopup.lua         popup that shows Need / Greed / Pass live while an item is rolled
---   Loot/BossNav_DropChance.lua        drop chances worked out from the drop log where the loot data has none
+--   Loot/BossNav_DropChance.lua        drop chances worked out from the drop log only (loot data chances unused)
 --   Loot/BossNav_DropLog.lua           saved drop log; drops missing from the loot lists are added to them
 --   Loot/BossNav_DropWatch.lua         reads your loot window and loot chat inside dungeons for the drop log
 --   Loot/BossNav_DropCommands.lua      /bnav drops: what the drop log collected, with counts and chance
@@ -127,6 +127,8 @@
 --   Items/BossNav_ItemRandom.lua       which dungeon drops come with a random bonus ("of the Eagle")
 --   Items/BossNav_ItemClasses.lua      which class can use an item; the saved class ticks
 --   Items/BossNav_ItemSlots.lua        slot, weapon type and hand of an item; the saved ticks
+--   Items/BossNav_ItemSort.lua         Items list order: best quality on top
+--   Items/BossNav_ItemMerge.lua        general Items list: each item once, its sources joined
 --   Items/BossNav_ItemFilter.lua       which items the Items column lists (the dungeon and boss you picked)
 --   Items/BossNav_ItemInfo.lua         item name, icon, quality and level from the game client
 --   Items/BossNav_ItemCompare.lua      the item card's comparison with the item you wear in that slot
