@@ -1,6 +1,6 @@
 -- BossNav's own Looking For Group window: the filters on top (roles, groups,
--- auto invite, level range, classes; built by BossNav_LFGChecks.lua and
--- BossNav_LFGClassRow.lua) and under them only the listings that pass,
+-- auto invite, level range, classes, your own group; built by
+-- BossNav_LFGChecks.lua, BossNav_LFGClassRow.lua and BossNav_LFGMyGroup.lua) and under them only the listings that pass,
 -- one under the other with no empty gaps. Each line has the role icons:
 -- the roles a single player listed, or the roles already in a group.
 -- Single players also get an Invite button (BossNav_LFGInviteButton.lua).
@@ -31,7 +31,7 @@ local BTN_W = 64              -- the Invite button at the end of each line
 local MAX_ROWS = 20
 local PAD = 18                -- inside the border
 local FILTER_TOP = 30         -- below the title header
-local FILTER_H = 66           -- the role bar and the class row
+local FILTER_H = 94           -- the role bar, the class row and your group
 local TOP = FILTER_TOP + FILTER_H + 8
 local GROUP_SIZE = 5
 
@@ -87,6 +87,9 @@ local win = CreateFrame("Frame", "BossNavLFGCopy", UIParent,
 win:SetSize(WIDTH, TOP + PAD)
 win:SetFrameStrata("HIGH")
 win:SetClampedToScreen(true)
+-- whole window on top when opened or clicked, never mixed with the map window
+win:SetToplevel(true)
+win:HookScript("OnShow", function(self) self:Raise() end)
 win:EnableMouse(true)
 win:Hide()
 if win.SetBackdrop then
@@ -262,3 +265,4 @@ end)
 ns.LFGCopyFilters = filters
 ns.RefreshLFGCopy = Refresh
 ns.LFGCopyToggle = Toggle
+ns.LFGRoleIcon = RoleIcon

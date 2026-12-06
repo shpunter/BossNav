@@ -254,8 +254,8 @@ local function SourceText(e, cfg)
     return (e.extra and "From " or "Drops from ") .. who .. where
 end
 
--- Row chance: white from the loot data, light blue when it is your own
--- count from the drop log (BossNav_DropChance.lua), empty when unknown
+-- Row chance: your own count from the drop log (BossNav_DropChance.lua),
+-- light blue; empty until you have looted the item
 local function RowChance(e)
     if not e.chance then return "" end
     local pct = (e.chance >= 10 or e.chance % 1 == 0) and string.format("%d%%", math.floor(e.chance + 0.5))
@@ -267,7 +267,7 @@ local function FactsText(e, info)
     local parts = {}
     local yours = e.logged and string.format(" |cff99ccff(your loot: %d of %d)|r", e.logged[1], e.logged[2]) or ""
     parts[#parts + 1] = e.chance and string.format("Drop chance |cffffffff%.1f%%|r%s", e.chance, yours)
-        or "Drop chance |cff888888unknown|r"
+        or "Drop chance |cff888888not looted yet|r"
     if info.slot or info.kind then
         parts[#parts + 1] = "|cffffffff" .. (info.slot and info.kind and (info.slot .. ", " .. info.kind) or info.slot or info.kind) .. "|r"
     end

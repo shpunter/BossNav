@@ -1,9 +1,9 @@
--- Drop chances from your own looting. Where BossNav_ItemData.lua does not
--- know an item's chance (0), it is worked out from the drop log:
+-- Drop chances from your own looting only. Every chance in the loot lists
+-- is worked out from the drop log:
 --     times the item dropped / corpses of that source you looted.
--- The result is written into the loot list row, with row.logged[i] =
--- { drops, looted } so the windows can say it is your own count.
--- Chances from BossNav_ItemData.lua are never changed.
+-- The chances written in BossNav_ItemData.lua are not used: an item you
+-- have not looted yet shows no chance. The result is written into the loot
+-- list row, with row.logged[i] = { drops, looted } for the windows.
 local ADDON, ns = ...
 -- from the files loaded before this one
 local DB                     = ns.DB
@@ -22,24 +22,20 @@ end
 
 local function FillRow(log, row)
     row.chance = row.chance or {}
+    row.logged = row.logged or {}
     for i, id in ipairs(row.items) do
-        local ours = row.logged and row.logged[i]
-        local known = (row.chance[i] or 0) > 0 and not ours
-        if not known then
-            local n, looted = Counted(log, row, id)
-            if n then
-                row.logged = row.logged or {}
-                row.logged[i] = { n, looted }
-                row.chance[i] = math.min(100, n * 100 / looted)
-            elseif ours then
-                row.logged[i] = nil
-                row.chance[i] = 0
-            end
+        local n, looted = Counted(log, row, id)
+        if n then
+            row.logged[i] = { n, looted }
+            row.chance[i] = math.min(100, n * 100 / looted)
+        else
+            row.logged[i] = nil
+            row.chance[i] = 0
         end
     end
 end
 
--- Works every logged chance out again (after a load or a new loot)
+-- Works every chance out again (after a load or a new loot)
 local function RefreshDropChances()
     local drops = DB().drops or {}
     for dungeon, rows in pairs(ITEM_SOURCES) do

@@ -48,6 +48,7 @@ Plates\BossNav_ClassFrames.lua
 Plates\BossNav_RangeFade.lua
 Plates\BossNav_DrinkIcon.lua
 Plates\BossNav_PartyDistance.lua
+Plates\BossNav_PlateDebuffs.lua
 Loot\BossNav_Loot.lua
 Loot\BossNav_LootPanel.lua
 Loot\BossNav_LootPopup.lua
@@ -72,6 +73,8 @@ Items\BossNav_ItemData.lua
 Items\BossNav_ItemRandom.lua
 Items\BossNav_ItemClasses.lua
 Items\BossNav_ItemSlots.lua
+Items\BossNav_ItemSort.lua
+Items\BossNav_ItemMerge.lua
 Items\BossNav_ItemFilter.lua
 Items\BossNav_ItemInfo.lua
 Items\BossNav_ItemCompare.lua
@@ -94,6 +97,8 @@ LFG\BossNav_LFGAutoInvite.lua
 LFG\BossNav_LFGClassRow.lua
 LFG\BossNav_LFGInviteButton.lua
 LFG\BossNav_LFGCopy.lua
+LFG\BossNav_LFGReload.lua
+LFG\BossNav_LFGMyGroup.lua
 LFG\BossNav_LFGChecks.lua
 Core\BossNav_Zone.lua
 Core\BossNav_MapEdits.lua

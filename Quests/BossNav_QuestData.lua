@@ -182,6 +182,7 @@ local QUESTS = {
         { id=7067, name="The Pariah's Instructions", faction="B", level=39, qlevel=48, giver="Centaur Pariah", zone="Desolace", x=50.4, y=86.7 },
         { id=7044, name="Legends of Maraudon", faction="B", level=41, qlevel=49, giver="Cavindra", zone="Desolace", x=32.1, y=64.0, turnin="Celebras the Redeemed", tinside=true, tat="Celebras the Cursed" },
         { id=7046, name="The Scepter of Celebras", faction="B", level=41, qlevel=49, giver="Celebras the Redeemed", inside=true, at="Celebras the Cursed", note="Celebras the Redeemed shows up where you kill Celebras the Cursed" },
+        { id=7066, name="Seed of Life", faction="B", level=45, qlevel=51, giver="Zaetar's Spirit", inside=true, at="Princess Theradras", turnin="Keeper Remulos", tzone="Moonglade", tx=36.2, ty=41.8, note="Zaetar's Spirit shows up where you kill Princess Theradras" },
         { id=7028, name="Twisted Evils", faction="B", level=41, qlevel=47, giver="Willow", zone="Desolace", x=62.2, y=39.6 },
     },
     ["The Temple of Atal'Hakkar"] = {
@@ -358,6 +359,18 @@ local QUESTS = {
         { id=94972, name="Tome of Twilight", faction="H", level=39, qlevel=44, giver="Tran'gul", zone="Riverglades", x=59.5, y=44.0, note="Rog'mar. The Tome of Twilight from Nar'gurk, the ogre magi in the summoning circle up the left fork" },
         { id=94975, name="A Token of Vengeance", faction="H", level=38, qlevel=42, giver="Da'grosh", zone="Riverglades", x=33.5, y=37.9, note="Twilight's Shroud. 15 Cultist Ears from the Twilight's Hammer inside" },
         { id=94973, name="Krol'dok Moulding", faction="H", level=38, qlevel=41, giver="Krol'dok Moulding", start="item", from="Tunk", inside=true, turnin="Kreza Darkthorn", tzone="Riverglades", tx=59.9, ty=46.0, note="Tunk the blacksmith stands at a forge where the road curves left after War Handler Ashka. Then Key Ingredients (4 Thick Leather, 12 Iron Bars) gives the Krol'dok Compound Key" },
+    },
+    -- Quest list from the method.gg and outof.games guides; givers, spots,
+    -- levels and prerequisites from bindonforever.com (QuestieDB data), Dec
+    -- 2026. Unverified in game.
+    ["Alcaz Prison"] = {
+        { id=96772, name="The Dragon's Journal", faction="A", level=46, qlevel=53, giver="Archmage Lan'dalock", zone="Alterac Mountains", x=15.3, y=73.9, note="Dalaran. Zarla's Journal from Blazeroar, the last boss" },
+        { id=96381, name="A Bit of Wet Work", faction="A", level=48, qlevel=53, giver="Sully McCleary", zone="Dustwallow Marsh", x=63.5, y=42.3, note="Theramore Isle. 15 Strashaz Soldiers, 8 Strashaz Enchantresses and the head of Tidemistress Ca'zass, the first boss; may need more than one run. Reward: Theramore Defender's Gauntlets, Marshdweller's Pants or Naga Scale Spaulders" },
+        { id=95262, name="The Secret Prison", faction="A", level=48, qlevel=53, giver="Sully McCleary", zone="Dustwallow Marsh", x=63.5, y=42.3, turnin="Perfumed Note", tinside=true, note="Theramore Isle. Kill Blazeroar, the last boss, then click the Perfumed Note on the ground. Then Somber News to Sully and Shaw Needs To Know to Mathias Shaw in Stormwind. Reward: Fatebound Buckler, Courier's Clasp or Dustwallow Dirk" },
+        { id=96332, name="A Little Payback", faction="H", level=48, qlevel=53, giver="Sergeant Ulka", zone="Dustwallow Marsh", x=70.3, y=18.9, note="Alcaz Island. 15 Strashaz Soldiers, 8 Strashaz Enchantresses and the head of Tidemistress Ca'zass, the first boss; may need more than one run" },
+        { id=96334, name="Blood Red Bandanas", faction="H", level=48, qlevel=53, giver="Sergeant Ulka", zone="Dustwallow Marsh", x=70.3, y=18.9, turnin="Eitrigg", tzone="Orgrimmar", tx=34.3, ty=39.4, note="Alcaz Island. 8 Blood Red Bandanas from the human guards (Alcaz Jailers, Chaplains, Defias). Reward: Bloodsplattered Bandana or Makeshift Belt" },
+        { id=95309, name="No Orc Left Behind", faction="H", level=48, qlevel=53, giver="Sergeant Ulka", zone="Dustwallow Marsh", x=70.3, y=18.9, turnin="Commander Folkar", tinside=true, note="Alcaz Island. Kill Katerina the Cleaner; Commander Folkar is in her room. Then The Honor of the Kor'kron: kill Blazeroar, click the Perfumed Note, back to Folkar, then Thrall. Reward: Fatebound Buckler, Courier's Clasp or Dustwallow Dirk" },
+        { id=96335, name="The Man in the Iron Chains", faction="B", level=48, giver="Mason Connery", inside=true, note="Mason Connery sits in a cell after Blazeroar. Do NOT kill The Questioner before you take it: his Ornate Shackle Key opens the cell. Then More Valuable than Gold (loose floorboard, Moonbrook Inn, Westfall 43.7, 67.8) and State Secrets" },
     },
 }
 
