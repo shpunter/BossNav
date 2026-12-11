@@ -87,6 +87,12 @@
 --   Travel/BossNav_TravelPanel.lua     the dungeon list column, and outside a dungeon the zone map with the entrance pin
 --   Bosses/BossNav_BossPreview.lua     outside a dungeon, Bosses column focused: the picked dungeon's map and boss pins
 --   Travel/BossNav_WorldMap.lua        dungeon entrance marks on the game's world map
+--   Paths/BossNav_PathStore.lua        your own saved paths (BossNavDB.paths) and finding one by name
+--   Paths/BossNav_PathMark.lua         one path mark: your position outside, room + targeted landmark inside
+--   Paths/BossNav_PathWalk.lua         walking a path: HUD arrow / room hint to the next mark, auto tick-off
+--   Paths/BossNav_PathCommands.lua     /bnav path and the Mark Path Spot / Next / Previous Path Step keys
+--   Paths/BossNav_PathMapPins.lua      the shown path on the world map: numbered dots joined by lines
+--   Paths/BossNav_PathPanel.lua        panel beside the world map: New path, Mark here, Click map, Undo, Save, Walk
 --   Bosses/BossNav_Kills.lua           kill tracking and extra bosses
 --   Bosses/BossNav_InstanceReset.lua   dungeon reset detection: clears the old copy's kill marks
 --   Bosses/BossNav_ResetButton.lua     "Reset Kills" button on the map window and its keybind
@@ -164,6 +170,9 @@ BINDING_NAME_BOSSNAV_QUEST_DOWN = "Scroll Down (quest text / item list)"
 BINDING_NAME_BOSSNAV_QUEST_UP = "Scroll Up (quest text / item list)"
 BINDING_NAME_BOSSNAV_RESET_KILLS = "Reset Kill Marks (after a dungeon reset)"
 BINDING_NAME_BOSSNAV_POST_EARNED = "Post Gold and XP Earned to Party Chat"
+BINDING_NAME_BOSSNAV_PATH_MARK = "Mark Path Spot (record your own path)"
+BINDING_NAME_BOSSNAV_PATH_NEXT = "Next Path Step"
+BINDING_NAME_BOSSNAV_PATH_PREV = "Previous Path Step"
 
 BossNavDB = BossNavDB or {}
 

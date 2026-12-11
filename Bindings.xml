@@ -47,4 +47,13 @@
     <Binding name="BOSSNAV_POST_EARNED">
         BossNav_PostEarned()
     </Binding>
+    <Binding name="BOSSNAV_PATH_MARK">
+        BossNav_PathMark()
+    </Binding>
+    <Binding name="BOSSNAV_PATH_NEXT">
+        BossNav_PathNext()
+    </Binding>
+    <Binding name="BOSSNAV_PATH_PREV">
+        BossNav_PathPrev()
+    </Binding>
 </Bindings>

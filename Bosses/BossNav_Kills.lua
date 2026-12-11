@@ -241,17 +241,41 @@ end
 -- Called from the game's boss-kill events: mark the boss dead. When the
 -- game's name is not in the list: a near spelling of a listed boss, else the
 -- boss seen when the encounter started, else add it as a new extra boss.
+-- Bosses fought as one encounter: the game's kill names only the first, so
+-- the others are marked with it.
+local TOGETHER = {
+    ["Morphaz"] = { "Hazzas" },
+    ["Hazzas"]  = { "Morphaz" },
+}
+
+local function MarkFightPartners(name, engaged)
+    local cfg = state.cfg
+    if not cfg then return end
+    local _, b = FindBoss(cfg, name)
+    for _, other in ipairs(b and TOGETHER[b[1]] or {}) do
+        if FindBoss(cfg, other) and not state.killed[other] then MarkKilled(other) end
+    end
+    -- every boss shown as boss1..boss5 in a won encounter died in it
+    for bossName in pairs(engaged or {}) do
+        if not state.killed[bossName] then MarkKilled(bossName) end
+    end
+end
+
 local function OnBossKilled(name)
     if type(name) ~= "string" or name == "" then return end
     local engaged = state.encounterBosses
     state.encounterBosses = nil
-    if MarkKilled(name) then return end
+    if MarkKilled(name) or FindBoss(state.cfg, name) then
+        MarkFightPartners(name, engaged)
+        return
+    end
     local cfg = state.cfg
     if not cfg or state.killed[name] then return end
     if FindBoss(cfg, name) then return end   -- listed and already dead
     local close = FindCloseBoss(cfg, name)
     if close then
         if not state.killed[close[1]] then MarkKilled(close[1]) end
+        MarkFightPartners(close[1], engaged)
         return
     end
     if engaged then

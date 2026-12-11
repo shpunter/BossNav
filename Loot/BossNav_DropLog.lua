@@ -56,14 +56,43 @@ local function Row(dungeon, source)
     return row
 end
 
+local function IndexIn(row, id)
+    for i, have in ipairs(row.items) do
+        if have == id then return i end
+    end
+end
+
+-- Takes the item out of the "Unknown mob" row: it was seen in chat first,
+-- now you have looted it yourself and know who drops it.
+local function DropFromUnknown(dungeon, id)
+    for _, src in ipairs(ITEM_SOURCES[dungeon] or {}) do
+        if src.boss == UNKNOWN then
+            local i = IndexIn(src, id)
+            if i then
+                table.remove(src.items, i)
+                if src.chance then table.remove(src.chance, i) end
+                if src.logged then table.remove(src.logged, i) end
+            end
+            return
+        end
+    end
+end
+
 -- Puts one logged item into the loot lists. True when it was new.
-local function AddToLists(dungeon, source, id, name)
+-- counted = you looted it yourself from this source: it goes into this
+-- source's row even when another row lists it already, so its drop chance
+-- (worked out per source) can be shown. Items seen only in chat are added
+-- only when no row has them yet.
+local function AddToLists(dungeon, source, id, name, counted)
     if name and not ITEM_NAMES[id] then ITEM_NAMES[id] = name end
-    if Listed(dungeon, id) then return false end
+    local wasListed = Listed(dungeon, id)
+    if not counted and wasListed then return false end
+    if counted and source ~= UNKNOWN then DropFromUnknown(dungeon, id) end
     local row = Row(dungeon, source)
+    if IndexIn(row, id) then return false end
     row.items[#row.items + 1] = id
     row.chance[#row.chance + 1] = 0
-    return true
+    return not wasListed
 end
 
 -- One looted corpse (or boss chest): counted once per corpse by the caller.
@@ -81,17 +110,23 @@ local function NoteItem(dungeon, source, id, name, count)
     if count ~= false then s.items[id] = (s.items[id] or 0) + 1
     elseif not s.items[id] then s.items[id] = 0 end
     if name then s.names[id] = name end
-    local added = AddToLists(dungeon, source, id, name)
+    local added = AddToLists(dungeon, source, id, name, (s.items[id] or 0) > 0)
     RefreshDropChances()   -- the count changed, and with it the chance
     return added
 end
 
 -- At load: put everything logged in earlier sessions into the loot lists.
+-- Your own looted items first, so an item also seen in chat lands under
+-- the source you looted it from, not under "Unknown mob".
 local function ApplyDropLog()
-    for dungeon, sources in pairs(Log()) do
-        for source, s in pairs(sources) do
-            for id in pairs(s.items or {}) do
-                AddToLists(dungeon, source, id, s.names and s.names[id])
+    for _, pass in ipairs({ true, false }) do
+        for dungeon, sources in pairs(Log()) do
+            for source, s in pairs(sources) do
+                for id, n in pairs(s.items or {}) do
+                    if (n > 0) == pass then
+                        AddToLists(dungeon, source, id, s.names and s.names[id], pass)
+                    end
+                end
             end
         end
     end

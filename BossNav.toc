@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: BossNav
-## Notes: Dungeon boss navigator: real dungeon map with boss pins, live position, direction HUD, kill tracking, auto skull mark on bosses, a loot roll tracker, a per-member profession tracker, dungeon quests with giver locations per faction, the loot of every dungeon boss and a travel arrow to any dungeon entrance
+## Notes: Dungeon boss navigator: real dungeon map with boss pins, live position, direction HUD, kill tracking, auto skull mark on bosses, a loot roll tracker, a per-member profession tracker, dungeon quests with giver locations per faction, the loot of every dungeon boss, a travel arrow to any dungeon entrance and your own recorded paths (/bnav path)
 ## Version: 2.9
 ## SavedVariables: BossNavDB
 Core\BossNav_Core.lua
@@ -34,6 +34,12 @@ Travel\BossNav_DungeonFilter.lua
 Travel\BossNav_TravelPanel.lua
 Bosses\BossNav_BossPreview.lua
 Travel\BossNav_WorldMap.lua
+Paths\BossNav_PathStore.lua
+Paths\BossNav_PathMark.lua
+Paths\BossNav_PathWalk.lua
+Paths\BossNav_PathCommands.lua
+Paths\BossNav_PathMapPins.lua
+Paths\BossNav_PathPanel.lua
 Bosses\BossNav_Kills.lua
 Bosses\BossNav_InstanceReset.lua
 Bosses\BossNav_ResetButton.lua
@@ -73,6 +79,7 @@ Items\BossNav_ItemData.lua
 Items\BossNav_ItemRandom.lua
 Items\BossNav_ItemClasses.lua
 Items\BossNav_ItemSlots.lua
+Items\BossNav_ItemStats.lua
 Items\BossNav_ItemSort.lua
 Items\BossNav_ItemMerge.lua
 Items\BossNav_ItemFilter.lua
