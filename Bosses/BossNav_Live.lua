@@ -35,6 +35,11 @@ local state                  = ns.state
 -- Live update: player marker, HUD arrow, waypoint progress, floor changes
 --------------------------------------------------------------------------
 local function UpdateLive(skipRefresh)
+    -- Walking one of your own paths: it owns the HUD (Paths/BossNav_PathWalk.lua).
+    if ns.PathActive and ns.PathActive() then
+        ns.UpdatePathLive()
+        return
+    end
     -- Outside every dungeon the travel arrow runs instead (BossNav_Travel.lua).
     if ns.TravelMode and ns.TravelMode() then
         ns.UpdateTravelLive(skipRefresh)
@@ -175,7 +180,7 @@ ticker:SetScript("OnUpdate", function(_, dt)
     if acc < 0.1 then return end
     acc = 0
     local minimapActive = state.inInstance and state.cfg and BossNavDB.minimap
-    local travelActive = ns.TravelActive and ns.TravelActive()
+    local travelActive = (ns.TravelActive and ns.TravelActive()) or (ns.PathActive and ns.PathActive())
     if mapFrame:IsShown() or hud:IsShown() or minimapActive or travelActive then
         SafeCall(BossNav_UpdateLive)
     end

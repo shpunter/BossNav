@@ -3,7 +3,7 @@
 -- unticking one hides the matching items from the Items column. The ticks
 -- and the open tab are saved, so they are still there next session.
 --
---   [Class] [Armor*] [Gear] [Weapon] [Wield] [Other]               [reset]
+--   [Class] [Armor*] [Gear] [Weapon] [Wield] [Stats] [Other]               [reset]
 --   ---------------------------------------------------------------
 --   [x] Cloth  [x] Leather  [ ] Mail  [ ] Plate  [x] Miscellaneous
 --
@@ -31,6 +31,7 @@ local SetAllClasses          = ns.SetAllClasses
 local SetClassTicked         = ns.SetClassTicked
 local SlotFilter             = ns.SlotFilter
 local SlotFiltersActive      = ns.SlotFiltersActive
+local StatFilter             = ns.StatFilter
 local StyleTab               = ns.StyleTab
 local TAB_EDGE               = ns.TAB_EDGE
 local TickedCount            = ns.TickedCount
@@ -50,13 +51,13 @@ local ClassFilter = {
     Find = FindClass,
 }
 
-local GROUPS = { ClassFilter, ArmorFilter, SlotFilter, WeaponFilter, HandFilter, GoodsFilter }
-local BY_ID = { class = ClassFilter, armor = ArmorFilter, slot = SlotFilter, weapon = WeaponFilter, hand = HandFilter, other = GoodsFilter }
+local GROUPS = { ClassFilter, ArmorFilter, SlotFilter, WeaponFilter, HandFilter, StatFilter, GoodsFilter }
+local BY_ID = { class = ClassFilter, armor = ArmorFilter, slot = SlotFilter, weapon = WeaponFilter, hand = HandFilter, stat = StatFilter, other = GoodsFilter }
 -- what the commands call them
-local COMMAND = { class = "class", armor = "armor", slot = "gear", weapon = "weapon", hand = "wield", other = "other" }
+local COMMAND = { class = "class", armor = "armor", slot = "gear", weapon = "weapon", hand = "wield", stat = "stat", other = "other" }
 
 local function FiltersActive()
-    return TickedCount() < #ITEM_CLASSES or SlotFiltersActive()
+    return TickedCount() < #ITEM_CLASSES or SlotFiltersActive() or not StatFilter.AllTicked()
 end
 
 -- the open tab, saved
@@ -208,7 +209,7 @@ local function HideFilterPanel()
 end
 
 --------------------------------------------------------------------------
--- /bnav class | armor | gear | weapon | wield | other  [name | all | none]
+-- /bnav class | armor | gear | weapon | wield | stat | other  [name | all | none]
 -- A name flips that box (and opens that tab); /bnav class mine keeps only
 -- your class; /bnav filters reset ticks everything; /bnav filters next
 -- opens the next tab.
@@ -275,9 +276,11 @@ FilterWords("armor", { "armor", "armour" })
 FilterWords("slot", { "gear", "slot", "slots" })
 FilterWords("weapon", { "weapon", "weapons" })
 FilterWords("hand", { "wield", "hand", "hands" })
+FilterWords("stat", { "stat", "stats" })
 ns.AddCommand({ "filter", "filters" }, FiltersCommand, {
     "  /bnav class name      tick / untick a class in the item filters under the map (all | none | mine); saved",
     "  /bnav armor | gear | weapon | wield name   the same for armour type (cloth, plate...), gear (helm, boots, ring...), weapon types (axe, staff...), wield (one-hand, two-hand...)",
+    "  /bnav stat name       the same for stats (intellect, agility, armor...): gear with a ticked stat stays",
     "  /bnav other name      the same for everything else, by auction house category (recipe, trade goods, consumable...)",
     "  /bnav filters [reset | next]  list the item filters, tick everything again, or open the next filter tab",
 })

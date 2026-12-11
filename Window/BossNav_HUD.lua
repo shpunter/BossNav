@@ -45,7 +45,8 @@ end
 local function UpdateHUDVisibility()
     local inDungeon = state.cfg and (state.inInstance or state.testMode)
     local travelling = ns.TravelActive and ns.TravelActive()
-    if DB().hud and (inDungeon or travelling) then
+    local walkingPath = ns.PathActive and ns.PathActive()
+    if DB().hud and (inDungeon or travelling or walkingPath) then
         hud:Show()
     else
         hud:Hide()

@@ -10,7 +10,8 @@
 -- The game's window is only read here, never changed: its results come from
 -- C_LFGList (the same calls /bnav lfg list uses) and its OnShow / OnHide are
 -- only hooked. This window then redraws by itself after every search.
--- Keyboard use: /bnav lfg copy shows or hides it.
+-- Keyboard use: /bnav lfg copy shows or hides it; /bnav lfg down / up
+-- scrolls the list a page (the mouse wheel scrolls it too).
 local ADDON, ns = ...
 -- from the files loaded before this one
 local ColorName              = ns.ColorName
@@ -29,6 +30,7 @@ local WIDTH = 600
 local ROW_H = 20
 local BTN_W = 64              -- the Invite button at the end of each line
 local MAX_ROWS = 20
+local BAR_GAP = 10            -- room for the scrollbar right of the Invite buttons
 local PAD = 18                -- inside the border
 local FILTER_TOP = 30         -- below the title header
 local FILTER_H = 94           -- the role bar, the class row and your group
@@ -135,6 +137,14 @@ line:SetPoint("TOPRIGHT", win, "TOPRIGHT", -PAD, -TOP + 4)
 local empty = win:CreateFontString(nil, "OVERLAY", "GameFontDisable")
 empty:SetJustifyH("LEFT")
 
+-- Scrolling: first is the list position of the top line
+local first = 1
+local listAnchor = CreateFrame("Frame", nil, win)
+listAnchor:SetPoint("TOPLEFT", win, "TOPLEFT", PAD, -TOP - 4)
+listAnchor:SetPoint("TOPRIGHT", win, "TOPRIGHT", -PAD + 2, -TOP - 4)
+listAnchor:SetHeight(1)
+local scrollbar = ns.NewScrollbar(win, listAnchor, MAX_ROWS, ROW_H)
+
 -- one line per listing: number + name, level, class, role icons, Invite
 local rows = {}
 local function GetRow(i)
@@ -152,9 +162,9 @@ local function GetRow(i)
     r.name  = Cell(0, 230, "LEFT")
     r.level = Cell(235, 30, "RIGHT")
     r.class = Cell(280, 90, "LEFT")
-    r.roles = Cell(375, WIDTH - 2 * PAD - 375 - BTN_W - 4, "LEFT")
+    r.roles = Cell(375, WIDTH - 2 * PAD - 375 - BTN_W - BAR_GAP - 4, "LEFT")
     r.invite = InviteButtonNew(win)
-    r.invite:SetPoint("TOPRIGHT", win, "TOPRIGHT", -PAD, y + 3)
+    r.invite:SetPoint("TOPRIGHT", win, "TOPRIGHT", -PAD - BAR_GAP, y + 3)
     rows[i] = r
     return r
 end
@@ -164,7 +174,7 @@ local function ShowRow(r, shown)
     if not shown then InviteButtonSet(r.invite, nil) end
 end
 
--- the listings that pass the filter, in the game's order
+-- the listings that pass the filter, grouped by class, each class by level
 local function Collect()
     local list, total = {}, 0
     for _, id in ipairs(LFGSearchResults()) do
@@ -180,6 +190,19 @@ local function Collect()
             end
         end
     end
+    -- same class together (A to Z), inside each class highest level first;
+    -- otherwise the game's order; unknown class or level last
+    for i, e in ipairs(list) do
+        e.order = i
+        e.className = e.class and LFGClassName(e.class) or "~"
+    end
+    table.sort(list, function(a, b)
+        if a.className ~= b.className then return a.className < b.className end
+        local la = type(a.level) == "number" and a.level or -1
+        local lb = type(b.level) == "number" and b.level or -1
+        if la ~= lb then return la > lb end
+        return a.order < b.order
+    end)
     return list, total
 end
 
@@ -187,10 +210,12 @@ local function Refresh()
     if not win:IsShown() then return end
     local list, total = Collect()
     count:SetText(total > 0 and string.format("%d of %d", #list, total) or "")
+    first = math.max(1, math.min(first, #list - MAX_ROWS + 1))
     local n = math.min(#list, MAX_ROWS)
     for i = 1, n do
-        local e, r = list[i], GetRow(i)
-        r.name:SetText(i .. ". " .. ColorName(e.name, e.class, 14))
+        local idx = first + i - 1
+        local e, r = list[idx], GetRow(i)
+        r.name:SetText(idx .. ". " .. ColorName(e.name, e.class, 14))
         r.level:SetText(e.level or "?")
         r.class:SetText(e.class and LFGClassName(e.class) or "?")
         local isGroup = (e.members or 1) > 1
@@ -199,6 +224,7 @@ local function Refresh()
         InviteButtonSet(r.invite, not isGroup and e.name or nil)
     end
     for i = n + 1, #rows do ShowRow(rows[i], false) end
+    scrollbar:Draw(first, #list)
 
     empty:ClearAllPoints()
     empty:SetPoint("TOPLEFT", win, "TOPLEFT", PAD, -TOP - 4 - n * ROW_H)
@@ -206,15 +232,21 @@ local function Refresh()
         empty:SetText("No results yet. Search a dungeon first.")
     elseif #list == 0 then
         empty:SetText("Nobody matches the filter.")
-    elseif #list > MAX_ROWS then
-        empty:SetText(string.format("... and %d more (/bnav lfg list)", #list - MAX_ROWS))
     else
         empty:SetText("")
     end
     local lines = n + ((empty:GetText() or "") ~= "" and 1 or 0)
     win:SetHeight(TOP + 4 + math.max(lines, 1) * ROW_H + PAD)
 end
-win:SetScript("OnShow", Refresh)
+win:SetScript("OnShow", function() first = 1 Refresh() end)
+
+-- step lines down (positive) or up (negative); Refresh keeps it in range
+local function ScrollBy(step)
+    first = first + step
+    Refresh()
+end
+win:EnableMouseWheel(true)
+win:SetScript("OnMouseWheel", function(_, delta) ScrollBy(-delta * 3) end)
 
 --------------------------------------------------------------------------
 -- Opening and closing together with the game's window
@@ -239,7 +271,9 @@ local function TryHookHost()
     hostFrame = f
     f:HookScript("OnShow", function() Place() win:Show() end)
     f:HookScript("OnHide", function() win:Hide() end)
-    if f:IsShown() then Place() win:Show() end
+    -- IsVisible, not IsShown: an inner panel stays "shown" while the game's
+    -- window around it is closed, which opened this window on every reload
+    if f:IsVisible() then Place() win:Show() end
 end
 
 local function Toggle()
@@ -265,4 +299,5 @@ end)
 ns.LFGCopyFilters = filters
 ns.RefreshLFGCopy = Refresh
 ns.LFGCopyToggle = Toggle
+ns.LFGCopyScroll = function(dir) ScrollBy(dir * (MAX_ROWS - 1)) end
 ns.LFGRoleIcon = RoleIcon

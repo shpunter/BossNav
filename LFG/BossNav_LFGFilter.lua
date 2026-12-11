@@ -301,6 +301,8 @@ local function LFGCommand(rest)
         if ns.LFGAutoInviteToggle then ns.LFGAutoInviteToggle() end
     elseif word == "copy" then
         if ns.LFGCopyToggle then ns.LFGCopyToggle() end
+    elseif word == "down" or word == "up" then
+        if ns.LFGCopyScroll then ns.LFGCopyScroll(word == "up" and -1 or 1) end
     else
         Print("Group finder shows: " .. FilterText() .. ". Try /bnav lfg heal, /bnav lfg list.")
     end
@@ -315,6 +317,7 @@ AddCommand({ "lfg", "lfr", "role" }, LFGCommand, {
     "  /bnav lfg list        print the matching players, numbered",
     "  /bnav lfg invite N    invite line N of that list; /bnav lfg w N text whispers them",
     "  /bnav lfg copy        show / hide BossNav's own list of the matching listings",
+    "  /bnav lfg down|up     scroll that list a page (or use the mouse wheel)",
     "  /bnav lfg auto        auto invite single players with a ticked role after each search (on/off)",
 })
 
