@@ -271,10 +271,33 @@ local function ZoomWorldMapTo(fx, fy)
     end
 end
 
+-- Moving the game's map (map shown, zoom) from addon code marks the map as
+-- "touched by an addon". In a fight the map's own pin code then gets one
+-- call blocked (Button:SetPassThroughButtons, "Interface action failed").
+-- So in combat the move waits until the fight ends.
+local afterCombat
+local combatWait = CreateFrame("Frame")
+combatWait:SetScript("OnEvent", function(self)
+    self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+    local run = afterCombat
+    afterCombat = nil
+    if run then ns.SafeCall(run) end
+end)
+
+-- true when the map may be moved now; else keeps run() for after the fight
+local function MapMoveAllowed(run)
+    if not (InCombatLockdown and InCombatLockdown()) then return true end
+    afterCombat = run
+    combatWait:RegisterEvent("PLAYER_REGEN_ENABLED")
+    ns.Print("In combat: the world map moves there when the fight ends.")
+    return false
+end
+
 -- Open the game's world map on a uiMap, zoomed in on (fx, fy). The map lays
 -- itself out a frame after opening, so it zooms again a moment later and
 -- calls after() then (to redraw the pins).
 local function OpenWorldMapAt(mapID, fx, fy, after)
+    if not MapMoveAllowed(function() OpenWorldMapAt(mapID, fx, fy, after) end) then return end
     if not WorldMapFrame:IsShown() then
         if not (OpenWorldMap and pcall(OpenWorldMap, mapID)) then
             pcall(ShowUIPanel, WorldMapFrame)
@@ -329,6 +352,7 @@ end, {
 })
 
 -- shared with the other BossNav files
+ns.MapMoveAllowed = MapMoveAllowed
 ns.OpenWorldMapAt = OpenWorldMapAt
 ns.ShowDungeonOnWorldMap = ShowDungeonOnWorldMap
 ns.RefreshWorldMapPins = RefreshWorldMapPins
