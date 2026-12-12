@@ -15,7 +15,7 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local ColorName              = ns.ColorName
-local IsSecret               = ns.IsSecret
+local Plain                  = ns.PlainValue
 local LFGClassName           = ns.LFGClassName
 local LFGClassOf             = ns.LFGClassOf
 local LFGFilterActive        = ns.LFGFilterActive
@@ -50,11 +50,6 @@ local COUNT_KEY = { tank = "TANK", healer = "HEALER", dps = "DAMAGER" }
 local function RoleIcon(role)
     local c = ROLE_COORDS[role]
     return string.format("|T%s:16:16:0:0:64:64:%d:%d:%d:%d|t", ROLE_FILE, c[1], c[2], c[3], c[4])
-end
-
-local function Plain(v)
-    if IsSecret(v) then return nil end
-    return v
 end
 
 -- a single player: one icon per listed role

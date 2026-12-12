@@ -9,7 +9,7 @@
 -- BossNav_CraftData.lua, quests from BossNav_QuestRewardData.lua.
 local ADDON, ns = ...
 -- from the files loaded before this one
-local IsSecret               = ns.IsSecret
+local Readable               = ns.Readable
 local ItemDropSources        = ns.ItemDropSources
 local ItemProfessions        = ns.ItemProfessions
 local ItemPlaceText          = ns.ItemPlaceText
@@ -19,10 +19,6 @@ local MAX_PLACES = 3          -- places named per item, the rest is "+N more"
 local MAX_QUESTS = 2          -- quests named per item, the rest is "+N more quests"
 -- quest faction shown at the line's right end, before the quest level
 local FACTION = { A = "|cff4a9effAlliance|r", H = "|cffff4a4aHorde|r", B = "" }
-
-local function Readable(v)
-    return v ~= nil and not (IsSecret and IsSecret(v))
-end
 
 local function AddLines(tooltip, id, resize)
     if not Readable(id) or type(id) ~= "number" then return end

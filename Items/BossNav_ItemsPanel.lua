@@ -41,7 +41,7 @@ local BIG_ICON = 52
 
 state.itemIdx = state.itemIdx or 1
 local first = 1            -- list index shown in the top row
-local lastList = nil       -- the list drawn last time
+local lastKey = nil        -- what was listed last time (dungeon, boss, filters)
 
 --------------------------------------------------------------------------
 -- Selection and scrolling
@@ -316,12 +316,12 @@ local function RenderItemTab()
     ns.ShowFilterPanel()
     local focused = (state.tab == "item")
 
-    local list, cfg, boss = FilteredItems()
+    local list, cfg, boss, key = FilteredItems()
     local n = #list
-    -- another dungeon or boss picked: start at the top of the new list
-    if list ~= lastList then
-        if lastList then state.itemIdx, first = 1, 1 end
-        lastList = list
+    -- another dungeon, boss or filter picked: start at the top of the new list
+    if key ~= lastKey then
+        if lastKey then state.itemIdx, first = 1, 1 end
+        lastKey = key
     end
     state.itemIdx = math.max(1, math.min(state.itemIdx or 1, math.max(n, 1)))
     first = ClampFirst(n)

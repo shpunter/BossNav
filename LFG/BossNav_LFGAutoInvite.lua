@@ -15,7 +15,9 @@ local ADDON, ns = ...
 -- from the files loaded before this one
 local DB                     = ns.DB
 local IsSecret               = ns.IsSecret
+local Plain                  = ns.PlainValue
 local Print                  = ns.Print
+local ShortName              = ns.ShortName
 local LFGIsChecked           = ns.LFGIsChecked
 local LFGRoleWanted          = ns.LFGRoleWanted
 local LFGLeaderInfo          = ns.LFGLeaderInfo
@@ -35,23 +37,14 @@ local function IsOn()
     return DB().lfgAutoInvite == true
 end
 
-local function Plain(v)
-    if IsSecret(v) then return nil end
-    return v
-end
-
--- "Name" without the realm, for comparing listing names with party names
-local function Short(name)
-    return (name:match("^([^%-]+)")) or name
-end
-
--- short names of everyone in your party right now
+-- everyone in your party right now, names spelled the ShortName way (the unit
+-- API and the listings spell one name differently)
 local function PartyNames()
     local names = {}
     for i = 1, PARTY_SIZE - 1 do
         local ok, name = pcall(UnitName, "party" .. i)
         name = ok and Plain(name)
-        if type(name) == "string" then names[Short(name)] = true end
+        if type(name) == "string" then names[ShortName(name)] = true end
     end
     return names
 end
@@ -67,7 +60,7 @@ local function Taken()
     local party, now = PartyNames(), GetTime()
     local pending, roles = 0, { tank = 0, healer = 0, dps = 0 }
     for name, e in pairs(invited) do
-        local inParty = party[Short(name)]
+        local inParty = party[ShortName(name)]
         local waiting = not inParty and not e.declinedAt and now - e.time < PENDING_SECONDS
         if waiting then pending = pending + 1 end
         if inParty or waiting then roles[e.role] = roles[e.role] + 1 end
@@ -80,7 +73,7 @@ end
 local function Blocked(name, party)
     local e = invited[name]
     if not e then return false end
-    if party[Short(name)] then return true end
+    if party[ShortName(name)] then return true end
     local declinedAt = e.declinedAt or (e.time + PENDING_SECONDS)
     return GetTime() < declinedAt + DECLINE_COOLDOWN
 end
@@ -151,11 +144,7 @@ local function QueueRun()
 end
 
 -- "Name declines your group invitation." / "Name is already in a group."
-local function Pattern(fmt)
-    if type(fmt) ~= "string" then return nil end
-    return "^" .. fmt:gsub("[%(%)%.%+%-%*%?%[%]%^%$]", "%%%0"):gsub("%%s", "(.+)") .. "$"
-end
-local FREE_MESSAGES = { Pattern(ERR_DECLINE_GROUP_S), Pattern(ERR_ALREADY_IN_GROUP_S) }
+local FREE_MESSAGES = { ns.ChatPattern("ERR_DECLINE_GROUP_S"), ns.ChatPattern("ERR_ALREADY_IN_GROUP_S") }
 
 local function OnSystemMessage(msg)
     msg = Plain(msg)
@@ -164,7 +153,7 @@ local function OnSystemMessage(msg)
         local who = msg:match(pat)
         if who then
             for name, e in pairs(invited) do
-                if Short(name) == Short(who) and not e.declinedAt then e.declinedAt = GetTime() end
+                if ShortName(name) == ShortName(who) and not e.declinedAt then e.declinedAt = GetTime() end
             end
             QueueRun()
             return

@@ -3,6 +3,7 @@
 -- buttons themselves live in BossNav_Tabs.lua.
 local ADDON, ns = ...
 -- from the files loaded before this one
+local ItemIcon               = ns.ItemIcon
 local CANVAS_W               = ns.CANVAS_W
 local ChatChannel            = ns.ChatChannel
 local ClassText              = ns.ClassText
@@ -34,24 +35,6 @@ local MAX_LINES = 12          -- rows between the title block and the bottom con
 --------------------------------------------------------------------------
 -- Item helpers
 --------------------------------------------------------------------------
--- Icon texture of an item link; nil when the client does not know the item
-local function ItemIcon(link)
-    local ok, icon
-    if C_Item and C_Item.GetItemIconByID then
-        ok, icon = pcall(C_Item.GetItemIconByID, link)
-        if ok and icon then return icon end
-    end
-    if GetItemIcon then
-        ok, icon = pcall(GetItemIcon, link)
-        if ok and icon then return icon end
-    end
-    if GetItemInfoInstant then
-        local ok2, _, _, _, _, icon2 = pcall(GetItemInfoInstant, link)
-        if ok2 and icon2 then return icon2 end
-    end
-    return nil
-end
-
 -- Colour escape at the start of a link: old "|cff1eff00" or modern "|cnIQ2:"
 local function LinkColor(link)
     return link:match("^(|cn[^:|]+:)") or link:match("^(|c%x%x%x%x%x%x%x%x)") or "|cffffffff"

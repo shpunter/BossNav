@@ -7,6 +7,7 @@
 -- The roll data itself comes from BossNav_Loot.lua.
 local ADDON, ns = ...
 -- from the files loaded before this one
+local ItemIcon               = ns.ItemIcon
 local ColorName              = ns.ColorName
 local DB                     = ns.DB
 local LOOT_KIND_COLOR        = ns.LOOT_KIND_COLOR
@@ -109,18 +110,6 @@ end
 
 local function HideBlock(b)
     b.icon:Hide(); b.head:Hide(); b.status:Hide(); b.body:Hide()
-end
-
-local function ItemIcon(link)
-    if C_Item and C_Item.GetItemIconByID then
-        local ok, icon = pcall(C_Item.GetItemIconByID, link)
-        if ok and icon then return icon end
-    end
-    if GetItemInfoInstant then
-        local ok, _, _, _, _, icon = pcall(GetItemInfoInstant, link)
-        if ok and icon then return icon end
-    end
-    return nil
 end
 
 --------------------------------------------------------------------------

@@ -39,70 +39,81 @@ end
 --------------------------------------------------------------------------
 -- Zone links: { "Zone A", ax, ay, "Zone B", bx, by, how = "...", faction = "..." }.
 -- ax, ay is the crossing point as percent of zone A's map, bx, by the same
--- spot seen from zone B. Spots are approximate classic road crossings: the
--- arrow only has to get you over the border, the route is re-planned in the
--- next zone. faction = "Alliance" or "Horde" marks a link only that side can
--- use: capital city gates, the tram, zeppelins and the Alliance boats.
+-- spot seen from zone B. The walking spots were worked out on 2026-12-12 from
+-- WoW Forever's terrain (which zone each patch of ground belongs to) and the
+-- walking paths of github.com/mod-playerbots; portals, the tram and elevators
+-- come from the same paths. Still estimates: Timbermaw Hold, Undercity, the
+-- Riverglades roads, and the boats and zeppelins. Several rows for one pair
+-- of zones are different ways over; the router takes the shortest. The route
+-- is re-planned in the next zone.
+-- faction = "Alliance" or "Horde" marks a link only that side can use:
+-- capital city gates, the tram, zeppelins and the Alliance boats.
 --------------------------------------------------------------------------
 local A, H = "Alliance", "Horde"
 local LINKS = {
     -- Eastern Kingdoms
-    { "Elwynn Forest", 32, 50,  "Stormwind City", 78, 94, faction = A },
-    { "Elwynn Forest", 23, 94,  "Westfall", 58, 9 },
-    { "Elwynn Forest", 88, 79,  "Redridge Mountains", 9, 60 },
-    { "Elwynn Forest", 55, 96,  "Duskwood", 51, 6 },
-    { "Westfall", 70, 46,       "Duskwood", 8, 38 },
-    { "Duskwood", 90, 46,       "Deadwind Pass", 20, 50 },
-    { "Deadwind Pass", 90, 45,  "Swamp of Sorrows", 5, 50 },
-    { "Swamp of Sorrows", 23, 93, "Blasted Lands", 46, 8 },
-    { "Duskwood", 74, 95,       "Stranglethorn Vale", 38, 5 },
-    { "Redridge Mountains", 34, 8, "Burning Steppes", 78, 90 },
-    { "Burning Steppes", 30, 38, "Searing Gorge", 35, 84, how = "through Blackrock Mountain" },
-    { "Searing Gorge", 38, 8,   "Loch Modan", 33, 87, how = "Stonewrought Pass gate" },
-    { "Searing Gorge", 88, 45,  "Badlands", 4, 46, how = "Kargath tunnel" },
-    { "Badlands", 5, 38,        "Loch Modan", 51, 88 },
-    { "Dun Morogh", 90, 48,     "Loch Modan", 17, 68, how = "North Gate Pass" },
-    { "Dun Morogh", 52, 36,     "Ironforge", 25, 75, faction = A },
-    { "Ironforge", 76, 52,      "Stormwind City", 65, 9, how = "Deeprun Tram", faction = A },
-    { "Loch Modan", 31, 9,      "Wetlands", 48, 69, how = "Dun Algaz" },
-    { "Wetlands", 50, 8,        "Arathi Highlands", 45, 93, how = "Thandol Span" },
-    { "Arathi Highlands", 20, 60, "Hillsbrad Foothills", 85, 50, how = "Thoradin's Wall" },
-    { "Hillsbrad Foothills", 55, 12, "Alterac Mountains", 55, 85 },
-    { "Hillsbrad Foothills", 14, 38, "Silverpine Forest", 60, 87 },
-    { "Hillsbrad Foothills", 90, 28, "The Hinterlands", 10, 48 },
-    { "Silverpine Forest", 50, 10, "Tirisfal Glades", 56, 84 },
+    { "Elwynn Forest", 31.9, 48.7, "Stormwind City", 74.5, 92.5, faction = A },
+    { "Elwynn Forest", 20.2, 80.4, "Westfall", 62.4, 17.2 },
+    { "Elwynn Forest", 94.2, 72.2, "Redridge Mountains", 2.4, 71.5 },
+    { "Elwynn Forest", 35, 93.3, "Duskwood", 19, 21.2 },
+    { "Elwynn Forest", 50.7, 89, "Duskwood", 39.1, 15.8 },
+    { "Elwynn Forest", 81.7, 89.2, "Duskwood", 79.1, 15.9 },
+    { "Westfall", 68.1, 50.6, "Duskwood", 7.4, 48.1 },
+    { "Duskwood", 91.4, 41.1, "Deadwind Pass", 32, 35.4 },
+    { "Deadwind Pass", 59.9, 40.6, "Swamp of Sorrows", 4.7, 60.3 },
+    { "Swamp of Sorrows", 33.5, 68.4, "Blasted Lands", 52.2, 4.5 },
+    { "Duskwood", 44.7, 87.9, "Stranglethorn Vale", 40.6, 3 },
+    { "Redridge Mountains", 41.7, 6.3, "Burning Steppes", 79.2, 83.7 },
+    { "Burning Steppes", 28.3, 18.8, "Searing Gorge", 34.6, 87.3, how = "through Blackrock Mountain" },
+    { "Searing Gorge", 91.6, 2.2, "Loch Modan", 13.5, 89.5, how = "Stonewrought Pass gate" },
+    { "Searing Gorge", 78.2, 56.6, "Badlands", 1, 63.4, how = "Kargath tunnel" },
+    { "Badlands", 49.8, 6.6, "Loch Modan", 48, 82.2 },
+    { "Dun Morogh", 87.3, 53, "Loch Modan", 18.3, 61.4, how = "South Gate Pass" },
+    { "Dun Morogh", 85.3, 30.4, "Loch Modan", 14.7, 21.1, how = "North Gate Pass" },
+    { "Dun Morogh", 53.5, 34.8, "Ironforge", 15.2, 85.6, faction = A },
+    { "Ironforge", 78, 51.4, "Stormwind City", 69.6, 30.3, how = "Deeprun Tram", faction = A },
+    { "Loch Modan", 25.3, 4.3, "Wetlands", 55.7, 87.8, how = "Dun Algaz" },
+    { "Wetlands", 51, 7.9, "Arathi Highlands", 45.3, 93, how = "Thandol Span" },
+    { "Arathi Highlands", 20.4, 29.2, "Hillsbrad Foothills", 83.3, 57.8, how = "Thoradin's Wall" },
+    { "Hillsbrad Foothills", 45.9, 25.1, "Alterac Mountains", 42.4, 87.6 },
+    { "Hillsbrad Foothills", 65, 3.1, "Alterac Mountains", 64.2, 62.4 },
+    { "Hillsbrad Foothills", 14.3, 45.3, "Silverpine Forest", 67.7, 79.8 },
+    { "Hillsbrad Foothills", 90.1, 25, "The Hinterlands", 6.3, 62.3 },
+    { "Silverpine Forest", 67.6, 4.7, "Tirisfal Glades", 53.6, 76.4 },
     { "Tirisfal Glades", 63, 66, "Undercity", 63, 40, how = "Ruins of Lordaeron", faction = H },
-    { "Tirisfal Glades", 85, 68, "Western Plaguelands", 26, 53, how = "the Bulwark" },
-    { "Western Plaguelands", 93, 70, "Eastern Plaguelands", 8, 68, how = "Thondroril River bridge" },
-    { "Western Plaguelands", 43, 86, "Alterac Mountains", 68, 25, how = "Chillwind Camp road" },
+    { "Tirisfal Glades", 84.8, 70.4, "Western Plaguelands", 28.3, 57.6, how = "the Bulwark" },
+    { "Western Plaguelands", 70.2, 50.1, "Eastern Plaguelands", 8, 61.4, how = "Thondroril River bridge" },
+    { "Western Plaguelands", 43.4, 87.2, "Alterac Mountains", 79.8, 33.9, how = "Chillwind Camp road" },
     -- Riverglades (WoW Forever). Guides give no coordinates for the land
     -- roads, so these spots are estimates: walking a border once saves the
     -- exact spot (BossNav_Crossings.lua), which then replaces them.
     { "Redridge Mountains", 45, 8, "Riverglades", 6, 55, how = "right fork at the signpost before the Burning Steppes gate" },
     { "Badlands", 45, 95,       "Riverglades", 40, 5, how = "road south from the Badlands" },
     -- Kalimdor
-    { "Durotar", 46, 13,        "Orgrimmar", 50, 92, faction = H },
-    { "Durotar", 33, 47,        "The Barrens", 62, 19 },
-    { "The Barrens", 31, 30,    "Mulgore", 73, 47 },
-    { "Mulgore", 47, 56,        "Thunder Bluff", 38, 62, how = "the elevators", faction = H },
-    { "The Barrens", 43, 6,     "Ashenvale", 90, 70, how = "Mor'shan Rampart" },
-    { "The Barrens", 33, 22,    "Stonetalon Mountains", 85, 92 },
-    { "The Barrens", 71, 50,    "Dustwallow Marsh", 30, 28 },
-    { "The Barrens", 45, 92,    "Thousand Needles", 10, 14, how = "the Great Lift" },
-    { "Thousand Needles", 96, 62, "Tanaris", 50, 8 },
-    { "Thousand Needles", 8, 35, "Feralas", 90, 44 },
-    { "Feralas", 62, 8,         "Desolace", 55, 93 },
-    { "Desolace", 64, 8,        "Stonetalon Mountains", 28, 90 },
-    { "Stonetalon Mountains", 75, 40, "Ashenvale", 15, 65, how = "Talondeep Path" },
-    { "Ashenvale", 22, 12,      "Darkshore", 45, 90 },
+    { "Durotar", 45.6, 11.6, "Orgrimmar", 49.5, 93.3, faction = H },
+    { "Durotar", 34.1, 42.2, "The Barrens", 63, 19.1 },
+    { "The Barrens", 41, 58.6, "Mulgore", 65.2, 63.8 },
+    { "Mulgore", 37.2, 38.1, "Thunder Bluff", 31.5, 64.3, how = "the elevators", faction = H },
+    { "Mulgore", 40.9, 31.7, "Thunder Bluff", 53.2, 26.3, how = "the elevators", faction = H },
+    { "The Barrens", 47.8, 4.1, "Ashenvale", 68.1, 86.8, how = "Mor'shan Rampart" },
+    { "The Barrens", 34.1, 27.3, "Stonetalon Mountains", 83.6, 96.7 },
+    { "The Barrens", 50.2, 78.1, "Dustwallow Marsh", 28.4, 46.5 },
+    { "The Barrens", 44.1, 91.5, "Thousand Needles", 32.2, 20.4, how = "the Great Lift" },
+    { "Thousand Needles", 75.4, 97.7, "Tanaris", 51.2, 20.8 },
+    { "Thousand Needles", 8.3, 18.5, "Feralas", 89.8, 46.2 },
+    { "Feralas", 45, 2.2, "Desolace", 42.7, 97.4 },
+    { "Desolace", 54.1, 2.8, "Stonetalon Mountains", 29.6, 78.3 },
+    { "Stonetalon Mountains", 80.3, 35.3, "Ashenvale", 41.2, 75.6, how = "Talondeep Path" },
+    { "Ashenvale", 28.1, 14.1, "Darkshore", 43.7, 96.2 },
+    { "Ashenvale", 20.6, 15.7, "Darkshore", 37.1, 97.6 },
     { "Darkshore", 36, 45,      "Teldrassil", 55, 92, how = "boat from Auberdine", faction = A },
-    { "Teldrassil", 55, 92,     "Darnassus", 40, 55, how = "the portal at Rut'theran", faction = A },
-    { "Ashenvale", 68, 12,      "Felwood", 55, 92 },
+    { "Teldrassil", 55.9, 89.7, "Darnassus", 29.1, 41.2, how = "the portal at Rut'theran", faction = A },
+    { "Ashenvale", 56.1, 28.8, "Felwood", 55.3, 93 },
     { "Felwood", 65, 8,         "Winterspring", 28, 48, how = "Timbermaw Hold" },
     { "Felwood", 65, 8,         "Moonglade", 28, 55, how = "Timbermaw Hold" },
-    { "Ashenvale", 93, 42,      "Azshara", 10, 75 },
-    { "Tanaris", 30, 48,        "Un'Goro Crater", 77, 50 },
-    { "Un'Goro Crater", 30, 75, "Silithus", 80, 18 },
+    { "Ashenvale", 95.4, 48.6, "Azshara", 10.3, 75 },
+    { "Tanaris", 26.9, 51.2, "Un'Goro Crater", 70.5, 91.8 },
+    { "Un'Goro Crater", 27.1, 10.9, "Silithus", 86.3, 11.9 },
     -- Boats and zeppelins (between continents)
     { "Stranglethorn Vale", 27, 77, "The Barrens", 63, 38, how = "boat Booty Bay - Ratchet" },
     { "Tanaris", 68.6, 23.0,    "Riverglades", 80.6, 54.6, how = "boat Steamwheedle Port - Powderfuse Port" },

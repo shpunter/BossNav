@@ -12,7 +12,7 @@ local ADDON, ns = ...
 -- from the files loaded before this one
 local AddCommand             = ns.AddCommand
 local DB                     = ns.DB
-local IsSecret               = ns.IsSecret
+local Plain                  = ns.PlainValue
 local Print                  = ns.Print
 local LFGLevelActive         = ns.LFGLevelActive
 local LFGLevelOK             = ns.LFGLevelOK
@@ -37,11 +37,6 @@ local WORDS  = {
 }
 
 BINDING_NAME_BOSSNAV_LFG_ROLE = "Group Finder Role Filter: Off / Tank / Healer / DPS"
-
-local function Plain(v)
-    if IsSecret(v) then return nil end
-    return v
-end
 
 -- the checked roles, saved: { tank = true, healer = true, ... }
 local function Checked()

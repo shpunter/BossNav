@@ -12,10 +12,13 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local DB                     = ns.DB
+local EachBlock              = ns.EachBlock
+local EachPartyFrame         = ns.EachPartyFrame
 local Forbidden              = ns.ClassForbidden
 local IsSecret               = ns.IsSecret
 local SafeCall               = ns.SafeCall
-local Plain                  = ns.ClassPlain
+local VisitBlock             = ns.VisitBlock
+local Plain                  = ns.PlainValue
 
 local FADED    = 0.4    -- alpha of a member out of range
 local INTERVAL = 0.2    -- seconds between checks
@@ -119,29 +122,15 @@ local function Fade(frame, unit)
     end
 end
 
--- party portrait frames under every name the game has used
-local function PartyFrame(i)
-    return _G["PartyMemberFrame" .. i] or (_G.PartyFrame and _G.PartyFrame["MemberFrame" .. i])
-end
-
-local function FadeCompact(uf)
-    if type(uf) ~= "table" or Forbidden(uf) then return end
-    Fade(uf, Plain(uf.displayedUnit) or Plain(uf.unit))
-end
-
 local function FadeAll()
-    for i = 1, 4 do Fade(PartyFrame(i), "party" .. i) end
-    for i = 1, 5 do FadeCompact(_G["CompactPartyFrameMember" .. i]) end
-    for i = 1, 40 do FadeCompact(_G["CompactRaidFrame" .. i]) end
-    for g = 1, 8 do
-        for m = 1, 5 do FadeCompact(_G["CompactRaidGroup" .. g .. "Member" .. m]) end
-    end
+    EachPartyFrame(Fade)
+    EachBlock(Fade)
 end
 
 -- the raid-style frames set their own 40-yard alpha; put ours back right after
 if type(CompactUnitFrame_UpdateInRange) == "function" then
     hooksecurefunc("CompactUnitFrame_UpdateInRange", function(uf)
-        if Enabled() then SafeCall(FadeCompact, uf) end
+        if Enabled() then SafeCall(VisitBlock, uf, Fade) end
     end)
 end
 

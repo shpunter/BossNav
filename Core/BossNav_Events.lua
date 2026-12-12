@@ -141,8 +141,13 @@ events:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5)
         end
     elseif event == "ENCOUNTER_END" then
         -- encounterID, encounterName, difficultyID, groupSize, success
-        if not IsSecret(arg2) and not IsSecret(arg5) and type(arg2) == "string" and (arg5 == 1 or arg5 == true) then
-            SafeCall(OnBossKilled, arg2)
+        -- (a hidden success says nothing; BOSS_KILL may still follow)
+        if not IsSecret(arg5) and arg5 ~= nil then
+            if arg5 == 1 or arg5 == true then
+                if not IsSecret(arg2) and type(arg2) == "string" then SafeCall(OnBossKilled, arg2) end
+            else
+                state.encounterBosses = nil   -- a wipe: nobody in that fight died
+            end
         end
     elseif event == "BOSS_KILL" then
         if not IsSecret(arg2) and type(arg2) == "string" then SafeCall(OnBossKilled, arg2) end
@@ -165,6 +170,7 @@ events:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5)
         SafeCall(ColorPlate, arg1)
     elseif event == "ENCOUNTER_START" then
         -- encounterID, encounterName, difficultyID, groupSize
+        state.encounterBosses = nil   -- forget the bosses of an earlier fight
         SafeCall(OnEncounterStart, arg2)
         SafeCall(LearnEncounterPortraits)
     elseif event == "INSTANCE_ENCOUNTER_ENGAGE_UNIT" then

@@ -8,18 +8,15 @@ local ADDON, ns = ...
 -- from the files loaded before this one
 local IsSecret               = ns.IsSecret
 local Print                  = ns.Print
+local ShortName              = ns.ShortName
 
 local SENT_SECONDS = 90
 local sent = {}   -- name -> time the invite went out
 
-local function Short(name)
-    return (name:match("^([^%-]+)")) or name
-end
-
 local function InParty(name)
     for i = 1, 4 do
         local ok, n = pcall(UnitName, "party" .. i)
-        if ok and type(n) == "string" and not IsSecret(n) and Short(n) == Short(name) then return true end
+        if ok and type(n) == "string" and not IsSecret(n) and ShortName(n) == ShortName(name) then return true end
     end
     return false
 end

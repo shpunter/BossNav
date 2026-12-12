@@ -5,23 +5,10 @@
 -- the turn-in check work for that quest from then on.
 local ADDON, ns = ...
 -- from the files loaded before this one
-local IsSecret               = ns.IsSecret
+local Safe                   = ns.ReadCall
 local DB                     = ns.DB
 
 local QL = C_QuestLog or {}
-
--- pcall that also turns a hidden ("secret") answer into nil.
-local function Pass(ok, ...)
-    if not ok then return nil end
-    for i = 1, select("#", ...) do
-        if IsSecret and IsSecret((select(i, ...))) then return nil end
-    end
-    return ...
-end
-local function Safe(fn, ...)
-    if type(fn) ~= "function" then return nil end
-    return Pass(pcall(fn, ...))
-end
 
 local function Plain(name)
     if type(name) ~= "string" then return nil end

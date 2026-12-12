@@ -344,6 +344,8 @@ local LEG_TEX = {
 -- the same size. Change HUD_QUEST_ICON to tune it.
 local HUD_ICON, HUD_QUEST_ICON = 34, 24
 
+-- Puts a plain picture on an icon, clearing what a dead boss may have left on
+-- it (grey, faded, crossed out, cropped).
 local function SetIcon(tex, path, fallback)
     if not tex then return end
     local okTex = tex:SetTexture(path)
@@ -543,6 +545,7 @@ ns.QuestLevelRGB = QuestLevelRGB
 ns.RestoreTravelTarget = RestoreTravelTarget
 ns.SelectedDungeon = SelectedDungeon
 ns.SetEntranceIcon = SetEntranceIcon
+ns.SetIcon = SetIcon
 ns.SetTargetIcon = SetTargetIcon
 ns.TravelActive = TravelActive
 ns.TravelMode = TravelMode

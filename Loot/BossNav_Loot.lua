@@ -5,6 +5,7 @@
 -- Who is in the group and how names are shown comes from BossNav_Roster.lua.
 local ADDON, ns = ...
 -- from the files loaded before this one
+local Pattern                = ns.ChatPattern
 local ClassOf                = ns.ClassOf
 local ColorName              = ns.ColorName
 local DB                     = ns.DB
@@ -63,23 +64,6 @@ end
 -- Leading loot-history link of a chat line; the number is the same for every
 -- line about one drop (selection, rolls, winner), so it identifies the drop.
 local LOOT_PREFIX = "^|HlootHistory:(%d+)|h%[.-%]|h:%s*(.*)$"
-
--- Turns a global string such as "%s has selected Need for: %s" into a Lua
--- pattern with one capture per placeholder. Returns nil when the string is missing.
-local function Pattern(global, fallback)
-    local s = _G[global]
-    if type(s) ~= "string" or s == "" then s = fallback end
-    if not s then return nil end
-    -- Modern clients prefix every loot line with a loot-history link,
-    -- "|HlootHistory:%d|h[Loot]|h: ...". It is cut off here and from each
-    -- incoming message (see LOOT_PREFIX) so the captures below line up.
-    s = s:gsub("^|HlootHistory:%%d|h%[.-%]|h:%s*", "")
-    s = s:gsub("%%(%d)%$([sd])", "%%%2")        -- "%1$s" -> "%s"
-    s = s:gsub("([%(%)%.%[%]%+%-%*%?%^%$])", "%%%1")
-    s = s:gsub("%%s", "(.+)")
-    s = s:gsub("%%d", "(%%d+)")
-    return "^" .. s .. "$"
-end
 
 -- { pattern, kind, order }; order says which capture is which: p=player, i=item, r=roll.
 -- Specific lines come before general ones: "(.+) passed on: (.+)" would otherwise

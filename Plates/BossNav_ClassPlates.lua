@@ -5,21 +5,24 @@
 -- so the class colour is put back right after every repaint.
 local ADDON, ns = ...
 -- from the files loaded before this one
+local EachBlock              = ns.EachBlock
 local Forbidden              = ns.ClassForbidden
 local IsSecret               = ns.IsSecret
 local OnClassColorRefresh    = ns.OnClassColorRefresh
 local PaintBar               = ns.ClassPaintBar
-local Plain                  = ns.ClassPlain
+local VisitBlock             = ns.VisitBlock
 
 -- the health bar inside a nameplate or raid frame
 local function BarOf(uf)
     return uf and (uf.healthBar or uf.HealthBar or (uf.HealthBarsContainer and uf.HealthBarsContainer.healthBar))
 end
 
-local function PaintFrame(uf)
-    if type(uf) ~= "table" or Forbidden(uf) then return end
-    local unit = Plain(uf.displayedUnit) or Plain(uf.unit)
+local function Paint(uf, unit)
     PaintBar(BarOf(uf), unit)
+end
+
+local function PaintFrame(uf)
+    VisitBlock(uf, Paint)
 end
 
 -- after the game repaints a bar, put the class colour back
@@ -47,11 +50,7 @@ local function RepaintAll()
             end
         end
     end
-    for i = 1, 5 do PaintFrame(_G["CompactPartyFrameMember" .. i]) end
-    for i = 1, 40 do PaintFrame(_G["CompactRaidFrame" .. i]) end
-    for g = 1, 8 do
-        for m = 1, 5 do PaintFrame(_G["CompactRaidGroup" .. g .. "Member" .. m]) end
-    end
+    EachBlock(Paint)
 end
 OnClassColorRefresh(RepaintAll)
 

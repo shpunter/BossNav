@@ -5,6 +5,7 @@
 -- Long quests scroll: mouse wheel, /bnav quest down|up, or the keybinds.
 local ADDON, ns = ...
 -- from the files loaded before this one
+local ItemIcon               = ns.ItemIcon
 local CANVAS_W               = ns.CANVAS_W
 local CANVAS_H               = ns.CANVAS_H
 local IsSecret               = ns.IsSecret
@@ -143,18 +144,6 @@ local function TextAt(i, kind)
         end
     end
     return texts[key]
-end
-
-local function ItemIcon(id)
-    if not id then return nil end
-    local ok, icon
-    if C_Item and C_Item.GetItemIconByID then ok, icon = pcall(C_Item.GetItemIconByID, id) if ok and icon then return icon end end
-    if GetItemIcon then ok, icon = pcall(GetItemIcon, id) if ok and icon then return icon end end
-    if GetItemInfoInstant then
-        local ok2, _, _, _, _, icon2 = pcall(GetItemInfoInstant, id)
-        if ok2 and icon2 then return icon2 end
-    end
-    return nil
 end
 
 -- Name and quality: the game's when it has the item loaded, else ours (the

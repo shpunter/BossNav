@@ -9,7 +9,7 @@ local ADDON, ns = ...
 local Forbidden              = ns.ClassForbidden
 local OnClassColorRefresh    = ns.OnClassColorRefresh
 local PaintBar               = ns.ClassPaintBar
-local Plain                  = ns.ClassPlain
+local Plain                  = ns.PlainValue
 
 -- t[k1][k2]... or nil
 local function Path(t, ...)

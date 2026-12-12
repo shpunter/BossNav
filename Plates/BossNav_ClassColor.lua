@@ -7,7 +7,7 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local DB                     = ns.DB
-local IsSecret               = ns.IsSecret
+local Plain                  = ns.PlainValue
 
 local painted    = {}   -- bar -> { r, g, b, desaturated, texture, atlas } the game had before painting
 local refreshers = {}   -- functions that repaint every bar they look after
@@ -25,11 +25,6 @@ local OVERRIDES = {
 
 local function Enabled()
     return DB().classPlates ~= false
-end
-
-local function Plain(v)
-    if IsSecret(v) then return nil end
-    return v
 end
 
 -- frames the game keeps to itself cannot be touched
@@ -146,5 +141,4 @@ end, {
 -- shared with the other BossNav files
 ns.ClassForbidden = Forbidden
 ns.ClassPaintBar = PaintBar
-ns.ClassPlain = Plain
 ns.OnClassColorRefresh = OnClassColorRefresh

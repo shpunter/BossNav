@@ -436,6 +436,7 @@ ns.GetRow = GetRow
 ns.GetBossRow = GetBossRow
 ns.SetWide = SetWide
 ns.ITEM_COL_W = ITEM_COL_W
+ns.bossAnchor = bossAnchor
 ns.bossCol = bossCol
 ns.bossColRows = bossColRows
 ns.itemAnchor = itemAnchor
