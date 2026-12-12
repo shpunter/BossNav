@@ -125,12 +125,15 @@ local function AddDungeon(list, cfg, boss)
     end
 end
 
+-- Returns list, dungeon, boss, key. The key names what is listed (dungeon,
+-- boss, filters): the list table itself may be a new one on every call while
+-- some item is not loaded, so compare keys to see if the list changed.
 local cache = { key = nil, list = nil }
 local function FilteredItems()
     local cfg = ItemDungeon()
     local boss = ItemBoss()
     local key = (cfg and cfg.name or "*") .. "|" .. (boss or "*") .. "|" .. ClassFilterKey() .. "|" .. SlotFilterKey() .. "|" .. StatFilterKey()
-    if cache.key == key then return cache.list, cfg, boss end
+    if cache.key == key then return cache.list, cfg, boss, key end
     local list = {}
     if cfg then
         AddDungeon(list, cfg, boss)
@@ -143,7 +146,7 @@ local function FilteredItems()
     -- loaded yet the list is not kept, so it sorts again when it arrives
     local allKnown = SortItemsByQuality(list)
     cache.key, cache.list = allKnown and key or nil, list
-    return list, cfg, boss
+    return list, cfg, boss, key
 end
 
 -- The loot lists changed (a newly logged drop): rebuild on the next ask.
