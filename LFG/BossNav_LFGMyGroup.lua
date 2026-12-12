@@ -7,7 +7,7 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local ColorName              = ns.ColorName
-local IsSecret               = ns.IsSecret
+local Plain                  = ns.PlainValue
 local UnitNameClass          = ns.UnitNameClass
 local RoleIcon               = ns.LFGRoleIcon
 local filters                = ns.LFGCopyFilters
@@ -16,11 +16,6 @@ local UNITS = { "player", "party1", "party2", "party3", "party4" }
 local ROLE_OF = { TANK = "tank", HEALER = "healer", DAMAGER = "dps" }
 local SLOT_W = 104
 local ROW_Y = -66             -- under the role bar and the class row
-
-local function Plain(v)
-    if IsSecret(v) then return nil end
-    return v
-end
 
 -- role icons of a unit: the assigned role, or for you your group finder roles
 local function Roles(unit)

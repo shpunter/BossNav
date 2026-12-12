@@ -2,7 +2,7 @@
 -- BossNav - keyboard-friendly dungeon boss navigator for WoW Forever (16001)
 --
 --  * Map window with the real dungeon map (native C_Map art when the client
---    exposes it, otherwise the classic tiled map textures, otherwise the map
+--    exposes it, otherwise the classic tiled map textures, otherwise the
 --    map images bundled in BossNav/Images) and a skull pin for every boss.
 --  * Your live position and facing drawn on the map while inside an instance,
 --    plus a small top-of-screen HUD arrow pointing at the selected boss.
@@ -57,6 +57,9 @@
 -- Files (loaded in the order listed in BossNav.toc; each file shares with
 -- the others only through the addon namespace table `ns`):
 --   Core/BossNav_Core.lua              constants, helpers, shared state
+--   Core/BossNav_HiddenValues.lua      reading answers the client may hide ("secret values")
+--   Core/BossNav_ItemIcon.lua          the icon of an item
+--   Core/BossNav_ChatPattern.lua       the game's chat strings turned into patterns that read those lines
 --   Core/BossNav_Data.lua              dungeon list, boss pins, trails, portrait IDs
 --   Bosses/BossNav_Rares.lua           rares in the boss list: the "(rare)" tag, kill counts without rares
 --   Core/BossNav_BossImages.lua        bundled portraits for the bosses new in WoW Forever (Images/Portraits)
@@ -77,6 +80,7 @@
 --   Window/BossNav_Tabs.lua            section tabs (Dungeons / Quests / Loot / Profs), the Dungeons column headers (Dungeons / Bosses / Items) and switching
 --   Bosses/BossNav_MapArt.lua          map art renderers
 --   Core/BossNav_Waypoints.lua         boss selection, floors, waypoints
+--   Window/BossNav_BossColumn.lua      the boss column: bosses and the Trash row, scrolling
 --   Window/BossNav_Render.lua          drawing the whole map window
 --   Window/BossNav_HUD.lua             top-of-screen direction HUD
 --   Window/BossNav_Minimap.lua         minimap boss icons
@@ -102,11 +106,13 @@
 --   Bosses/BossNav_Portraits.lua       boss portraits learned in game for bosses without a known one
 --   Core/BossNav_Roster.lua            group roster: names, classes, class colours, group chat channel
 --   Plates/BossNav_ClassColor.lua      paints a health bar in the class colour of the player it shows
+--   Plates/BossNav_GroupFrames.lua     finds the game's party and raid frames for the files below
 --   Plates/BossNav_ClassPlates.lua     that colour on nameplates and party / raid blocks
 --   Plates/BossNav_ClassFrames.lua     that colour on target, target of target and party frames
 --   Plates/BossNav_RangeFade.lua       fades party and raid frames of members farther than ~30 yards
 --   Plates/BossNav_DrinkIcon.lua       cup icon next to a group member who is drinking
 --   Plates/BossNav_PartyDistance.lua   how far each group member is, on party and raid frames
+--   Plates/BossNav_PlateDebuffs.lua    bigger debuff icons above enemy nameplates
 --   Loot/BossNav_Loot.lua              loot roll tracker (Need / Greed / Pass, rolls, winner)
 --   Loot/BossNav_LootPanel.lua         the Loot tab: item list and roll panel in the window
 --   Loot/BossNav_LootPopup.lua         popup that shows Need / Greed / Pass live while an item is rolled
@@ -125,7 +131,9 @@
 --   Quests/BossNav_QuestText.lua       built-in quest text and rewards for the quests in BossNav_QuestData.lua
 --   Quests/BossNav_QuestLogInfo.lua    quest text and rewards read from your quest log when you have the quest
 --   Quests/BossNav_QuestInfo.lua       the selected quest drawn like the game's quest window
+--   Quests/BossNav_QuestInside.lua     quests taken inside the dungeon
 --   Quests/BossNav_QuestList.lua       which quests the Quests tab lists, and where each is taken and handed in
+--   Quests/BossNav_QuestFullChain.lua  the whole quest chain of a quest
 --   Quests/BossNav_QuestPick.lua       picking a quest, the Switch Quest Navigation key and /bnav quest
 --   Quests/BossNav_QuestsPanel.lua     the Quests tab: a dungeon's quests and where to take them
 --   Quests/BossNav_QuestMapPins.lua    quest givers of the selected dungeon on the game's world map
@@ -133,6 +141,7 @@
 --   Items/BossNav_ItemRandom.lua       which dungeon drops come with a random bonus ("of the Eagle")
 --   Items/BossNav_ItemClasses.lua      which class can use an item; the saved class ticks
 --   Items/BossNav_ItemSlots.lua        slot, weapon type and hand of an item; the saved ticks
+--   Items/BossNav_ItemStats.lua        stats of an item; the saved Stats ticks
 --   Items/BossNav_ItemSort.lua         Items list order: best quality on top
 --   Items/BossNav_ItemMerge.lua        general Items list: each item once, its sources joined
 --   Items/BossNav_ItemFilter.lua       which items the Items column lists (the dungeon and boss you picked)
@@ -140,8 +149,21 @@
 --   Items/BossNav_ItemCompare.lua      the item card's comparison with the item you wear in that slot
 --   Items/BossNav_FilterPanel.lua      the item filter boxes under the map (class, slot, weapon, hand) and their commands
 --   Items/BossNav_ItemsPanel.lua       the Items column: item list with icons and an item card over the map
+--   Inspect/BossNav_ItemSources.lua    where an item drops, looked up from the dungeon loot lists
+--   Inspect/BossNav_CraftData.lua      GENERATED: which profession makes an item (Tools/build_crafted.py)
+--   Inspect/BossNav_QuestRewardData.lua GENERATED: which quests reward an item (Tools/build_quest_rewards.py)
+--   Inspect/BossNav_ItemTooltip.lua    the Source section on every item tooltip
+--   Inspect/BossNav_ItemOpen.lua       Alt+click an item to open the Items column on it
+--   LFG/BossNav_LFGLevel.lua           group finder level range filter
+--   LFG/BossNav_LFGGroups.lua          group finder switch that shows or hides groups
+--   LFG/BossNav_LFGClasses.lua         group finder class filter
 --   LFG/BossNav_LFGFilter.lua          group finder role filter (tank / healer / dps) and /bnav lfg
+--   LFG/BossNav_LFGAutoInvite.lua      invites matching single players after each search (off by default)
+--   LFG/BossNav_LFGClassRow.lua        the row of class icons in the group finder window
+--   LFG/BossNav_LFGInviteButton.lua    the Invite button on each single player's line
 --   LFG/BossNav_LFGCopy.lua            BossNav's own group finder window: filters + matching listings, no gaps
+--   LFG/BossNav_LFGReload.lua          the Reload button in that window
+--   LFG/BossNav_LFGMyGroup.lua         the row that shows your own group in that window
 --   LFG/BossNav_LFGChecks.lua          Tank / Heal / DD boxes and level range in that window
 --   Core/BossNav_Zone.lua              zone changes
 --   Core/BossNav_MapEdits.lua          editing map data in game: entrances, boss pins, waypoint dots, added bosses, kill marks

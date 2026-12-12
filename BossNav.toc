@@ -4,6 +4,9 @@
 ## Version: 2.9
 ## SavedVariables: BossNavDB
 Core\BossNav_Core.lua
+Core\BossNav_HiddenValues.lua
+Core\BossNav_ItemIcon.lua
+Core\BossNav_ChatPattern.lua
 Core\BossNav_Data.lua
 Bosses\BossNav_Rares.lua
 Core\BossNav_BossImages.lua
@@ -24,6 +27,7 @@ Window\BossNav_TabLook.lua
 Window\BossNav_Tabs.lua
 Bosses\BossNav_MapArt.lua
 Core\BossNav_Waypoints.lua
+Window\BossNav_BossColumn.lua
 Window\BossNav_Render.lua
 Window\BossNav_HUD.lua
 Window\BossNav_Minimap.lua
@@ -49,6 +53,7 @@ Bosses\BossNav_RareAlert.lua
 Bosses\BossNav_Portraits.lua
 Core\BossNav_Roster.lua
 Plates\BossNav_ClassColor.lua
+Plates\BossNav_GroupFrames.lua
 Plates\BossNav_ClassPlates.lua
 Plates\BossNav_ClassFrames.lua
 Plates\BossNav_RangeFade.lua

@@ -8,8 +8,10 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local DB                     = ns.DB
+local EachBlock              = ns.EachBlock
+local EachPartyFrame         = ns.EachPartyFrame
 local Forbidden              = ns.ClassForbidden
-local Plain                  = ns.ClassPlain
+local Plain                  = ns.PlainValue
 
 local ICON     = "Interface\\Icons\\INV_Drink_07"
 local SIZE     = 14     -- icon size in pixels
@@ -116,23 +118,9 @@ local function Mark(frame, unit, i)
     icon:Show()
 end
 
-local function MarkCompact(uf)
-    if type(uf) ~= "table" or Forbidden(uf) then return end
-    Mark(uf, Plain(uf.displayedUnit) or Plain(uf.unit))
-end
-
--- party portrait frames under every name the game has used
-local function PartyFrame(i)
-    return _G["PartyMemberFrame" .. i] or (_G.PartyFrame and _G.PartyFrame["MemberFrame" .. i])
-end
-
 local function MarkAll()
-    for i = 1, 4 do Mark(PartyFrame(i), "party" .. i, i) end
-    for i = 1, 5 do MarkCompact(_G["CompactPartyFrameMember" .. i]) end
-    for i = 1, 40 do MarkCompact(_G["CompactRaidFrame" .. i]) end
-    for g = 1, 8 do
-        for m = 1, 5 do MarkCompact(_G["CompactRaidGroup" .. g .. "Member" .. m]) end
-    end
+    EachPartyFrame(Mark)
+    EachBlock(Mark)
 end
 
 local ticker = CreateFrame("Frame")

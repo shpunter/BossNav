@@ -2,14 +2,13 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local CurrentFloor           = ns.CurrentFloor
+local DrawBossColumn         = ns.DrawBossColumn
 local FloorFromMapGroup      = ns.FloorFromMapGroup
 local FloorName              = ns.FloorName
 local GetBossPin             = ns.GetBossPin
-local GetBossRow             = ns.GetBossRow
 local GetWayPin              = ns.GetWayPin
 local HELP_BOSS              = ns.HELP_BOSS
 local KilledCount            = ns.KilledCount
-local MAX_ROWS               = ns.MAX_ROWS
 local Place                  = ns.Place
 local PlayerMapID            = ns.PlayerMapID
 local RARE_TAG               = ns.RARE_TAG
@@ -104,78 +103,6 @@ local function DrawWaypoints(cfg, boss, floor, visited)
             p:Show()
         end
     end
-end
-
-local TRASH_ICON = "Interface\\Icons\\INV_Misc_Bag_10"
-
--- The last row of the boss column: picks the loot of trash, rares and other
--- non-boss sources in the Items column. The map keeps its boss.
-local function DrawTrashRow(cfg, i, picked)
-    local r = GetBossRow(i)
-    r.bossIdx = nil
-    r.travelIdx = nil
-    r.trashCfg = cfg
-    r:SetMapButton(false)
-    ns.SetRowActive(r, picked)
-    r.mark:Show()
-    SetBossIcon(r.icon, nil, false)
-    r.icon:SetTexture(TRASH_ICON)
-    r.icon:SetTexCoord(0, 1, 0, 1)
-    r.text:SetText((picked and "|cffffd100" or "|cffbbbbbb") .. "Trash|r |cff888888(rares too)|r")
-    r:Show()
-end
-
--- The boss column (middle of the three Dungeons columns). The highlighted
--- row is the boss the Items column is filtered to - none after picking a
--- dungeon, which lists all its loot. targetIdx (inside a dungeon only) is the
--- boss the arrow leads to; its name is gold.
-local function DrawBossRows(cfg, targetIdx, killed)
-    local trash = ns.TrashPicked and ns.TrashPicked(cfg)
-    local picked = ns.ItemBoss and ns.ItemBoss()
-    for i, b in ipairs(cfg.bosses) do
-        if i > MAX_ROWS then break end
-        local r = GetBossRow(i)
-        local dead = killed[b[1]]
-        local active = (picked == b[1])
-        local color = dead and "|cff777777" or ((active or i == targetIdx) and "|cffffd100" or "|cffffffff")
-        local tag = (b.rare and RARE_TAG or "") .. (dead and " |cff777777[DEAD]|r" or "")
-        if not b[2] then tag = tag .. " |cff666666(no pin)|r" end
-        r.bossIdx = i
-        r.travelIdx = nil
-        r.trashCfg = nil
-        r:SetMapButton(false)
-        ns.SetRowActive(r, active)
-        r.mark:Show()
-        SetBossIcon(r.icon, b[1], dead)
-        r.text:SetText(color .. b[1] .. "|r" .. tag)
-        r:Show()
-    end
-    if #cfg.bosses > MAX_ROWS then
-        local last = GetBossRow(MAX_ROWS)
-        last.bossIdx = nil
-        last.travelIdx = nil
-        last.trashCfg = nil
-        last:SetMapButton(false)
-        last.icon:Hide()
-        last.mark:Hide()
-        ns.SetRowActive(last, false)
-        last.text:SetText("|cff888888... and " .. (#cfg.bosses - MAX_ROWS + 1) .. " more|r")
-    elseif ns.HasTrash and ns.HasTrash(cfg) and #cfg.bosses < MAX_ROWS then
-        DrawTrashRow(cfg, #cfg.bosses + 1, trash)
-    end
-end
-
--- Bosses of the dungeon the columns are about: the one you are in, else the
--- one picked in the dungeon list (with its saved kills).
-local function DrawBossColumn()
-    if not (ns.TravelMode and ns.TravelMode()) then
-        if state.cfg then DrawBossRows(state.cfg, state.bossIdx, state.killed) end
-        return
-    end
-    if not ns.PreviewState then return end
-    -- outside there is no arrow target among the bosses
-    local cfg = ns.PreviewState()
-    if cfg then DrawBossRows(cfg, nil, ns.SavedKilled(cfg)) end
 end
 
 --------------------------------------------------------------------------

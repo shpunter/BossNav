@@ -13,7 +13,7 @@
 -- It follows your gear: changing equipment redraws the card.
 local ADDON, ns = ...
 -- from the files loaded before this one
-local IsSecret               = ns.IsSecret
+local Plain                  = ns.PlainValue
 local ItemKind               = ns.ItemKind
 local RefreshIfShown         = ns.RefreshIfShown
 local state                  = ns.state
@@ -29,11 +29,6 @@ local SLOTS_OF = {
     INVTYPE_RANGEDRIGHT = { 18 }, INVTYPE_THROWN = { 18 }, INVTYPE_RELIC = { 18 },
     INVTYPE_TABARD = { 19 },
 }
-
-local function Plain(v)
-    if v == nil or (IsSecret and IsSecret(v)) then return nil end
-    return v
-end
 
 local function EquippedLink(slot)
     local ok, link = pcall(GetInventoryItemLink, "player", slot)

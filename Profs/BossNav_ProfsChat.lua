@@ -9,6 +9,7 @@
 -- fallback switches itself off so nothing is counted twice.
 local ADDON, ns = ...
 -- from the files loaded before this one
+local Pattern                = ns.ChatPattern
 local ClassOf                = ns.ClassOf
 local DB                     = ns.DB
 local IsSecret               = ns.IsSecret
@@ -19,19 +20,6 @@ local ShortName              = ns.ShortName
 local state                  = ns.state
 
 local GATHER_WINDOW = 3       -- seconds: ore + stone + gem from one node count as one gather
-
--- Global string such as "%s receives loot: %s." as a Lua pattern, nil when missing
-local function Pattern(global, fallback)
-    local s = _G[global]
-    if type(s) ~= "string" or s == "" then s = fallback end
-    if not s then return nil end
-    s = s:gsub("^|HlootHistory:%%d|h%[.-%]|h:%s*", "")
-    s = s:gsub("%%(%d)%$([sd])", "%%%2")
-    s = s:gsub("([%(%)%.%[%]%+%-%*%?%^%$])", "%%%1")
-    s = s:gsub("%%s", "(.+)")
-    s = s:gsub("%%d", "(%%d+)")
-    return "^" .. s .. "$"
-end
 
 -- Third-person lines only: your own ("You receive loot") come from your casts.
 local LOOT_LINES = {

@@ -10,7 +10,7 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local DB                     = ns.DB
-local IsSecret               = ns.IsSecret
+local Plain                  = ns.PlainValue
 
 local CLASSES = { "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" }
 
@@ -49,11 +49,6 @@ local WEAPON_SKILLS = {
 }
 -- 14 miscellaneous, 20 fishing pole: anyone
 local ANY_WEAPON = Set(14, 20)
-
-local function Plain(v)
-    if v == nil or (IsSecret and IsSecret(v)) then return nil end
-    return v
-end
 
 -- item class, subclass and equip slot ("INVTYPE_HEAD"...) from the client's
 -- own item table (no server trip)

@@ -37,6 +37,7 @@ local function UpdateZone()
         state.autoFloor = nil
         state.mapID = nil
         state.partFloor = nil
+        state.encounterBosses = nil
         if cfg then
             -- a split dungeon counts only the wing you are in, when it is known
             local part = ns.CurrentPart and ns.CurrentPart(cfg)

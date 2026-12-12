@@ -17,6 +17,7 @@ local PlayerFacing           = ns.PlayerFacing
 local PlayerMapID            = ns.PlayerMapID
 local PlayerPos              = ns.PlayerPos
 local Print                  = ns.Print
+local SetIcon                = ns.SetIcon
 local TargetLandmark         = ns.TargetLandmark
 local atan2                  = ns.atan2
 local hud                    = ns.hud
@@ -130,9 +131,8 @@ local function CanAutoTick(walk, path, mark)
 end
 
 local function ShowHUD(walk, path, mark, sub)
-    hud.icon:SetTexture(PATH_ICON)
+    SetIcon(hud.icon, PATH_ICON)
     hud.icon:SetSize(34, 34)
-    hud.icon:Show()
     hud.main:SetText(string.format("|cffffd100Path: %s|r  |cff888888step %d/%d|r", walk.name, walk.step, #path.marks))
     hud.sub:SetText(sub)
 end
@@ -159,7 +159,7 @@ local function UpdatePathLive()
         local p = GetMinimapPin(1)
         local clamped = PlaceMinimapPin(p, dxE, dyS, facing)
         p:SetSize(16, 16)
-        p.icon:SetTexture(PATH_ICON)
+        SetIcon(p.icon, PATH_ICON)
         p.icon:SetAlpha(clamped and 0.55 or 1)
         p.ring:Show()
         p:Show()

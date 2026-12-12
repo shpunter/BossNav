@@ -4,30 +4,14 @@
 -- name from Forever Atlas stands in.
 local ADDON, ns = ...
 -- from the files loaded before this one
+local ItemIcon               = ns.ItemIcon
 local ITEM_NAMES             = ns.ITEM_NAMES
-local IsSecret               = ns.IsSecret
+local Readable               = ns.Readable
 local state                  = ns.state
 
 local QUESTION = "Interface\\Icons\\INV_Misc_QuestionMark"
 local QUALITY_HEX = { [0] = "9d9d9d", "ffffff", "1eff00", "0070dd", "a335ee", "ff8000", "e6cc80", "00ccff" }
 local QUALITY_WORD = { [0] = "Poor", "Common", "Uncommon", "Rare", "Epic", "Legendary", "Artifact", "Heirloom" }
-
-local function Readable(v)
-    return v ~= nil and not (IsSecret and IsSecret(v))
-end
-
-local function ItemIcon(id)
-    local ok, icon
-    if C_Item and C_Item.GetItemIconByID then
-        ok, icon = pcall(C_Item.GetItemIconByID, id)
-        if ok and Readable(icon) then return icon end
-    end
-    if GetItemInfoInstant then
-        local ok2, _, _, _, _, icon2 = pcall(GetItemInfoInstant, id)
-        if ok2 and Readable(icon2) then return icon2 end
-    end
-    return QUESTION
-end
 
 -- Ask the client to load an item it does not have yet (once per item).
 local asked = {}
@@ -44,7 +28,7 @@ local function ItemInfo(id)
     local get = (C_Item and C_Item.GetItemInfo) or GetItemInfo
     local ok, name, link, quality, ilvl, minLevel, kind, subKind, _, equipLoc
     if get then ok, name, link, quality, ilvl, minLevel, kind, subKind, _, equipLoc = pcall(get, id) end
-    local info = { icon = ItemIcon(id) }
+    local info = { icon = ItemIcon(id) or QUESTION }
     if ok and Readable(name) then
         info.known = true
         info.name = name

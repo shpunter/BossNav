@@ -23,11 +23,13 @@
 local ADDON, ns = ...
 -- from the files loaded before this one
 local DB                     = ns.DB
+local EachBlock              = ns.EachBlock
+local EachPartyFrame         = ns.EachPartyFrame
 local Forbidden              = ns.ClassForbidden
 local EntranceOf             = ns.EntranceOf
 local IsSecret               = ns.IsSecret
 local SafeCall               = ns.SafeCall
-local Plain                  = ns.ClassPlain
+local Plain                  = ns.PlainValue
 local TRAVEL                 = ns.TRAVEL
 local WorldPos               = ns.WorldPos
 local state                  = ns.state
@@ -249,23 +251,9 @@ local function Mark(frame, unit, compact, i)
     fs:Show()
 end
 
-local function MarkCompact(uf)
-    if type(uf) ~= "table" or Forbidden(uf) then return end
-    Mark(uf, Plain(uf.displayedUnit) or Plain(uf.unit), true)
-end
-
--- party portrait frames under every name the game has used
-local function PartyFrame(i)
-    return _G["PartyMemberFrame" .. i] or (_G.PartyFrame and _G.PartyFrame["MemberFrame" .. i])
-end
-
 local function MarkAll()
-    for i = 1, 4 do Mark(PartyFrame(i), "party" .. i, false, i) end
-    for i = 1, 5 do MarkCompact(_G["CompactPartyFrameMember" .. i]) end
-    for i = 1, 40 do MarkCompact(_G["CompactRaidFrame" .. i]) end
-    for g = 1, 8 do
-        for m = 1, 5 do MarkCompact(_G["CompactRaidGroup" .. g .. "Member" .. m]) end
-    end
+    EachPartyFrame(function(frame, unit, i) Mark(frame, unit, false, i) end)
+    EachBlock(function(uf, unit) Mark(uf, unit, true) end)
 end
 
 local ticker = CreateFrame("Frame")
