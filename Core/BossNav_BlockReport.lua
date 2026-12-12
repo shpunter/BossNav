@@ -35,6 +35,13 @@ frame:SetScript("OnEvent", function(_, _, addon, call)
     local key = where .. " " .. tostring(call)
     if reported[key] then return end
     reported[key] = true
+    -- the world map's own pins, after BossNav moved the map
+    -- (see MapMoveAllowed in Travel/BossNav_WorldMap.lua)
+    if not Culprit() and tostring(call):find("SetPassThroughButtons", 1, true) then
+        Print("the world map BossNav moved could not update one of its pins in combat. "
+            .. "Harmless; close the map and open it again (M) to clear it.")
+        return
+    end
     Print("|cffff4444the client blocked this call:|r " .. tostring(call) ..
         " at " .. where .. "  (please report this line)")
 end)

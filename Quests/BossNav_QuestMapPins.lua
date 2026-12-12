@@ -98,9 +98,12 @@ local function GetPin(i)
             -- pick its first quest; the arrow leads to this giver
             ns.SelectQuest(self.spot.quests[1].idx)
             -- an edge pin: go to the giver's own zone map
-            if self.spot.offView and self.spot.mapID and WorldMapFrame.SetMapID then
-                pcall(WorldMapFrame.SetMapID, WorldMapFrame, self.spot.mapID)
+            -- (in combat: after the fight, see BossNav_WorldMap.lua)
+            local mapID = self.spot.offView and self.spot.mapID
+            local function go()
+                if WorldMapFrame:IsShown() then pcall(WorldMapFrame.SetMapID, WorldMapFrame, mapID) end
             end
+            if mapID and WorldMapFrame.SetMapID and ns.MapMoveAllowed(go) then go() end
             if not ns.mapFrame:IsShown() then ns.mapFrame:Show() end
             ns.SetTab("quest")
         end)
