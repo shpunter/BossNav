@@ -327,7 +327,7 @@ local state = {
     testMode = false,
     travelIdx = nil,    -- outside instances: index into the travel list of the dungeon to walk to
     tab = "travel",     -- sidebar tab: "travel", "boss", "quest", "loot" or "prof" ("travel" shows "boss" inside)
-    lootIdx = 1,        -- selected item on the Loot tab, 1 = newest
+    lootIdx = 1,        -- selected item on the Loot tab, 1 = top row (best quality, newest)
     profIdx = 1,        -- selected member on the Profs tab
     questIdx = 1,       -- selected quest on the Quests tab
     questAll = false,   -- Quests tab: true shows both factions' quests

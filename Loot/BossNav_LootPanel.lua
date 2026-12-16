@@ -40,6 +40,50 @@ local function LinkColor(link)
     return link:match("^(|cn[^:|]+:)") or link:match("^(|c%x%x%x%x%x%x%x%x)") or "|cffffffff"
 end
 
+-- Item quality (0 poor .. 7 heirloom) read from the link's colour, so it is
+-- known at once even when the item is not in the client's cache yet.
+local HEX_QUALITY = {
+    ["9d9d9d"] = 0, ["ffffff"] = 1, ["1eff00"] = 2, ["0070dd"] = 3,
+    ["a335ee"] = 4, ["ff8000"] = 5, ["e6cc80"] = 6, ["00ccff"] = 7,
+}
+local function LinkQuality(link)
+    local q = link:match("^|cnIQ(%d+):")
+    if q then return tonumber(q) end
+    local hex = link:match("^|c%x%x(%x%x%x%x%x%x)")
+    return hex and HEX_QUALITY[hex:lower()] or -1
+end
+
+-- The recorded items in list order: best quality first, newest first within
+-- the same quality. Position 1 is the top row (/bnav tab N counts from it).
+local function OrderedItems()
+    local items = LootItems()
+    local list = {}
+    for i = #items, 1, -1 do
+        list[#list + 1] = { it = items[i], q = LinkQuality(items[i].link), age = #list }
+    end
+    table.sort(list, function(a, b)
+        if a.q ~= b.q then return a.q > b.q end
+        return a.age < b.age
+    end)
+    for i, e in ipairs(list) do list[i] = e.it end
+    return list
+end
+
+-- How the winner rolled: "need", "greed" or "de" (nil when not seen)
+local function WinnerKind(it)
+    local e = it.winner and it.rolls and it.rolls[it.winner]
+    local kind = e and e.kind
+    if kind == "need" or kind == "greed" or kind == "de" then return kind end
+    return nil
+end
+
+-- Coloured "Need" / "Greed" / "DE" tag for the winner, or "" when unknown
+local function WinnerKindTag(it)
+    local kind = WinnerKind(it)
+    if not kind then return "" end
+    return "|cff" .. LOOT_KIND_COLOR[kind] .. LOOT_KIND_LABEL[kind] .. "|r"
+end
+
 --------------------------------------------------------------------------
 -- Item rows in the sidebar
 --------------------------------------------------------------------------
@@ -172,7 +216,8 @@ postBtn:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -12, 7)
 -- colour codes and icons, so there the class is written as text.
 local function PostLines(it, rich)
     local lines = {}
-    local status = it.winner and ("won by " .. it.winner) or (it.allPassed and "everyone passed" or "still rolling")
+    local kind = WinnerKind(it)
+    local status = it.winner and ("won by " .. it.winner .. (kind and (" (" .. LOOT_KIND_LABEL[kind] .. ")") or "")) or (it.allPassed and "everyone passed" or "still rolling")
     lines[1] = it.link .. " - " .. status
     local prefs = PostSettings()
     for _, kind in ipairs(LOOT_KIND_ORDER) do
@@ -196,11 +241,11 @@ local function PostLines(it, rich)
 end
 
 local function PostSelected()
-    local items = LootItems()
+    local items = OrderedItems()
     local count = #items
     if count == 0 then Print("No loot rolls to post.") return end
-    local idx = math.max(1, math.min(state.lootIdx, count))   -- 1 = newest
-    local it = items[count - idx + 1]
+    local idx = math.max(1, math.min(state.lootIdx, count))   -- 1 = top of the list
+    local it = items[idx]
     local chan = ChatChannel()
     for _, line in ipairs(PostLines(it, chan == nil)) do
         if chan then
@@ -250,7 +295,10 @@ local function HideLinesFrom(i)
 end
 
 local function ItemStatus(it)
-    if it.winner then return "|cffffd100Won by|r " .. ColorName(it.winner, LootWinnerClass(it), 16) end
+    if it.winner then
+        local tag = WinnerKindTag(it)
+        return "|cffffd100Won by|r " .. ColorName(it.winner, LootWinnerClass(it), 16) .. (tag ~= "" and ("  " .. tag) or "")
+    end
     if it.allPassed then return "|cff888888Everyone passed|r" end
     return "|cff888888Rolling...|r"
 end
@@ -308,18 +356,18 @@ local function RenderLootTab()
         return false
     end
 
-    local items = LootItems()
+    local items = OrderedItems()
     local count = #items
     if state.lootIdx < 1 then state.lootIdx = 1 end
     if state.lootIdx > count then state.lootIdx = math.max(count, 1) end
 
-    headerText:SetText("|cffffd100Loot rolls|r  |cff888888blue and better|r")
+    headerText:SetText("|cffffd100Loot rolls|r  |cff888888green and better|r")
     statusText:SetText(count > 0 and string.format("%d item%s recorded", count, count == 1 and "" or "s") or "")
     navText:SetText("")
 
-    -- Sidebar: newest first, numbered so /bnav tab N can pick one
+    -- Sidebar: best quality first, numbered so /bnav tab N can pick one
     for i = 1, math.min(count, MAX_ROWS) do
-        local it = items[count - i + 1]
+        local it = items[i]
         local r = GetLootRow(i)
         r.lootIdx = i
         r.link = it.link
@@ -328,7 +376,7 @@ local function RenderLootTab()
         local name = it.link:match("%[(.-)%]") or it.link
         local icon = ItemIcon(it.link)
         if icon then r.icon:SetTexture(icon); r.icon:Show() else r.icon:Hide() end
-        r.text:SetText(LinkColor(it.link) .. name .. "|r" .. (it.winner and ("  " .. ColorName(it.winner, LootWinnerClass(it), 12)) or ""))
+        r.text:SetText(LinkColor(it.link) .. name .. "|r" .. (it.winner and ("  " .. ColorName(it.winner, LootWinnerClass(it), 12) .. " " .. WinnerKindTag(it)) or ""))
         r:Show()
     end
     for i = math.min(count, MAX_ROWS) + 1, #lootRows do lootRows[i]:Hide() end
@@ -339,12 +387,12 @@ local function RenderLootTab()
     if count == 0 then
         panelTitle:Hide(); panelStatus:Hide(); panelIcon:Hide()
         HideLinesFrom(1)
-        panelEmpty:SetText("No loot rolls seen yet.\nGroup-loot rolls on blue and better items show up here.")
+        panelEmpty:SetText("No loot rolls seen yet.\nGroup-loot rolls on green and better items show up here.")
         panelEmpty:Show()
         selectedLink = nil
         itemTip:Hide()
     else
-        local it = items[count - state.lootIdx + 1]
+        local it = items[state.lootIdx]
         ShowItem(it)
         selectedLink = it.link
         ShowLinkTip(selectedLink)   -- item details to the right of the window

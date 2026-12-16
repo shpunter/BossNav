@@ -252,7 +252,7 @@ ns.AddCommand("loot", function(rest)
         ns.LootCommand(rest)
     end
 end, {
-    "  /bnav loot [n|all]    last 5 loot rolls (blue and better): who chose Need/Greed/Pass, their roll, the winner",
+    "  /bnav loot [n|all]    last 5 loot rolls (green and better): who chose Need/Greed/Pass, their roll, the winner",
     "  /bnav loot post       post the selected item's rolls to party/raid chat (types ticked on the Loot tab)",
     "  /bnav loot auto       toggle the roll summary printed after each item is won",
     "  /bnav loot popup      toggle the popup that shows Need / Greed / Pass live while an item is rolled",
