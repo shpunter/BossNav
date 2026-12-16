@@ -21,7 +21,7 @@ local UnitNameClass          = ns.UnitNameClass
 local MAX_ITEMS = 30          -- items kept in saved variables
 local SHOW_ITEMS = 5          -- items printed by /bnav loot
 local REUSE_WINDOW = 300      -- seconds: a second "selected" line for the same link within this window is the same drop
-local MIN_QUALITY = 3         -- 0 grey, 1 white, 2 green, 3 blue, 4 purple: items below this are ignored
+local MIN_QUALITY = 2         -- 0 grey, 1 white, 2 green, 3 blue, 4 purple: items below this are ignored
 
 -- Item quality from the colour code at the start of the link (works even when
 -- the item is not in the client's cache yet).

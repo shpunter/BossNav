@@ -144,3 +144,11 @@ events:SetScript("OnEvent", TryAttach)
 -- shared with the other BossNav files
 ns.LFGChecksHost = function() TryAttach() return host end
 ns.RefreshLFGChecks = RefreshLFGChecks
+-- the checkboxes and the level boxes from left to right; empty until they are built
+ns.LFGCheckControls = function()
+    local list = {}
+    for _, b in ipairs(BOXES) do list[#list + 1] = checks[b.role] end
+    list[#list + 1] = lvlFrom
+    list[#list + 1] = lvlTo
+    return list
+end

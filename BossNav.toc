@@ -112,6 +112,7 @@ LFG\BossNav_LFGCopy.lua
 LFG\BossNav_LFGReload.lua
 LFG\BossNav_LFGMyGroup.lua
 LFG\BossNav_LFGChecks.lua
+LFG\BossNav_LFGKeys.lua
 Core\BossNav_Zone.lua
 Core\BossNav_MapEdits.lua
 Core\BossNav_Diagnostics.lua

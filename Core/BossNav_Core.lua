@@ -165,6 +165,7 @@
 --   LFG/BossNav_LFGReload.lua          the Reload button in that window
 --   LFG/BossNav_LFGMyGroup.lua         the row that shows your own group in that window
 --   LFG/BossNav_LFGChecks.lua          Tank / Heal / DD boxes and level range in that window
+--   LFG/BossNav_LFGKeys.lua            what the KeyNav addon needs to work that window with the keyboard
 --   Core/BossNav_Zone.lua              zone changes
 --   Core/BossNav_MapEdits.lua          editing map data in game: entrances, boss pins, waypoint dots, added bosses, kill marks
 --   Core/BossNav_Diagnostics.lua       /bnav pos: what the client reports about your position and map
@@ -326,7 +327,7 @@ local state = {
     testMode = false,
     travelIdx = nil,    -- outside instances: index into the travel list of the dungeon to walk to
     tab = "travel",     -- sidebar tab: "travel", "boss", "quest", "loot" or "prof" ("travel" shows "boss" inside)
-    lootIdx = 1,        -- selected item on the Loot tab, 1 = newest
+    lootIdx = 1,        -- selected item on the Loot tab, 1 = top row (best quality, newest)
     profIdx = 1,        -- selected member on the Profs tab
     questIdx = 1,       -- selected quest on the Quests tab
     questAll = false,   -- Quests tab: true shows both factions' quests
