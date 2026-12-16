@@ -79,3 +79,4 @@ end
 -- shared with the other BossNav files
 ns.BuildLFGClassRow = BuildLFGClassRow
 ns.RefreshLFGClassRow = RefreshLFGClassRow
+ns.LFGClassButtons = function() return buttons end   -- class -> icon

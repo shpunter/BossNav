@@ -134,6 +134,7 @@ empty:SetJustifyH("LEFT")
 
 -- Scrolling: first is the list position of the top line
 local first = 1
+local listings = {}             -- what the last redraw listed, also the lines out of view
 local listAnchor = CreateFrame("Frame", nil, win)
 listAnchor:SetPoint("TOPLEFT", win, "TOPLEFT", PAD, -TOP - 4)
 listAnchor:SetPoint("TOPRIGHT", win, "TOPRIGHT", -PAD + 2, -TOP - 4)
@@ -160,12 +161,17 @@ local function GetRow(i)
     r.roles = Cell(375, WIDTH - 2 * PAD - 375 - BTN_W - BAR_GAP - 4, "LEFT")
     r.invite = InviteButtonNew(win)
     r.invite:SetPoint("TOPRIGHT", win, "TOPRIGHT", -PAD - BAR_GAP, y + 3)
+    -- the whole line; invisible, only there to put a selection frame around
+    r.line = CreateFrame("Frame", nil, win)
+    r.line:SetPoint("TOPLEFT", win, "TOPLEFT", PAD - 4, y + 4)
+    r.line:SetPoint("BOTTOMRIGHT", win, "TOPRIGHT", -PAD - BAR_GAP + 2, y + 4 - ROW_H)
     rows[i] = r
     return r
 end
 
 local function ShowRow(r, shown)
     r.name:SetShown(shown) r.level:SetShown(shown) r.class:SetShown(shown) r.roles:SetShown(shown)
+    r.line:SetShown(shown)
     if not shown then InviteButtonSet(r.invite, nil) end
 end
 
@@ -204,6 +210,7 @@ end
 local function Refresh()
     if not win:IsShown() then return end
     local list, total = Collect()
+    listings = list
     count:SetText(total > 0 and string.format("%d of %d", #list, total) or "")
     first = math.max(1, math.min(first, #list - MAX_ROWS + 1))
     local n = math.min(#list, MAX_ROWS)
@@ -296,3 +303,18 @@ ns.RefreshLFGCopy = Refresh
 ns.LFGCopyToggle = Toggle
 ns.LFGCopyScroll = function(dir) ScrollBy(dir * (MAX_ROWS - 1)) end
 ns.LFGRoleIcon = RoleIcon
+ns.LFGCopyWindow = win
+ns.LFGCopyListings = function() return listings end
+-- the line and the Invite button of a listing, or nil while it is scrolled out of view
+ns.LFGCopyLine = function(index)
+    local r = rows[index - first + 1]
+    if r and r.line:IsShown() then return r.line, r.invite end
+end
+-- scrolls just far enough to show a listing
+ns.LFGCopyScrollTo = function(index)
+    if index < first then
+        ScrollBy(index - first)
+    elseif index > first + MAX_ROWS - 1 then
+        ScrollBy(index - first - MAX_ROWS + 1)
+    end
+end
