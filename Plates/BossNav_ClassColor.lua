@@ -119,6 +119,50 @@ local function PaintBar(bar, unit)
     pcall(bar.SetStatusBarColor, bar, r, g, b)
 end
 
+-- Friendly players' nameplates inside dungeons and raids are forbidden frames
+-- that no addon may touch, so PaintBar skips them and the game paints them one
+-- lavender for everyone. The game's own setting colours them by class, so it
+-- goes on together with this toggle; turning the toggle off puts back whatever
+-- it was before. Nameplate settings cannot change in combat: wait for the end.
+local FRIENDLY_CVAR = "nameplateShowFriendlyClassColor"
+local cvarWaiter
+
+local function CVarOn()
+    local ok, v = pcall(GetCVar, FRIENDLY_CVAR)
+    return ok and (v == "1" or v == 1)
+end
+
+local function SyncFriendlyCVar()
+    local okC, inCombat = pcall(InCombatLockdown)
+    if okC and inCombat then
+        if not cvarWaiter then
+            cvarWaiter = CreateFrame("Frame")
+            cvarWaiter:SetScript("OnEvent", function(self)
+                self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+                SyncFriendlyCVar()
+            end)
+        end
+        cvarWaiter:RegisterEvent("PLAYER_REGEN_ENABLED")
+        return
+    end
+    local db = DB()
+    if Enabled() then
+        if not CVarOn() and pcall(SetCVar, FRIENDLY_CVAR, "1") then
+            db.friendlyClassCVarWas = "0"
+        end
+    elseif db.friendlyClassCVarWas then
+        if pcall(SetCVar, FRIENDLY_CVAR, db.friendlyClassCVarWas) then
+            db.friendlyClassCVarWas = nil
+        end
+    end
+end
+
+do
+    local login = CreateFrame("Frame")
+    login:RegisterEvent("PLAYER_LOGIN")
+    login:SetScript("OnEvent", function() pcall(SyncFriendlyCVar) end)
+end
+
 -- each painter file hands in a function that repaints all of its bars
 local function OnClassColorRefresh(fn)
     refreshers[#refreshers + 1] = fn
@@ -127,6 +171,7 @@ end
 -- /bnav classplates
 local function ToggleClassColors()
     DB().classPlates = not Enabled()
+    pcall(SyncFriendlyCVar)
     for _, fn in ipairs(refreshers) do pcall(fn) end
     return DB().classPlates
 end

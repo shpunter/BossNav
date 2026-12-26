@@ -25,8 +25,9 @@ local LFGMemberCount         = ns.LFGMemberCount
 local LFGSearchResults       = ns.LFGSearchResults
 local InviteButtonNew        = ns.LFGInviteButtonNew
 local InviteButtonSet        = ns.LFGInviteButtonSet
+local LFGPlaystyleText       = ns.LFGPlaystyleText
 
-local WIDTH = 600
+local WIDTH = 690
 local ROW_H = 20
 local BTN_W = 64              -- the Invite button at the end of each line
 local MAX_ROWS = 20
@@ -141,7 +142,7 @@ listAnchor:SetPoint("TOPRIGHT", win, "TOPRIGHT", -PAD + 2, -TOP - 4)
 listAnchor:SetHeight(1)
 local scrollbar = ns.NewScrollbar(win, listAnchor, MAX_ROWS, ROW_H)
 
--- one line per listing: number + name, level, class, role icons, Invite
+-- one line per listing: number + name, level, class, playstyle, role icons, Invite
 local rows = {}
 local function GetRow(i)
     if rows[i] then return rows[i] end
@@ -158,7 +159,8 @@ local function GetRow(i)
     r.name  = Cell(0, 230, "LEFT")
     r.level = Cell(235, 30, "RIGHT")
     r.class = Cell(280, 90, "LEFT")
-    r.roles = Cell(375, WIDTH - 2 * PAD - 375 - BTN_W - BAR_GAP - 4, "LEFT")
+    r.style = Cell(375, 90, "LEFT")
+    r.roles = Cell(465, WIDTH - 2 * PAD - 465 - BTN_W - BAR_GAP - 4, "LEFT")
     r.invite = InviteButtonNew(win)
     r.invite:SetPoint("TOPRIGHT", win, "TOPRIGHT", -PAD - BAR_GAP, y + 3)
     -- the whole line; invisible, only there to put a selection frame around
@@ -170,7 +172,7 @@ local function GetRow(i)
 end
 
 local function ShowRow(r, shown)
-    r.name:SetShown(shown) r.level:SetShown(shown) r.class:SetShown(shown) r.roles:SetShown(shown)
+    r.name:SetShown(shown) r.level:SetShown(shown) r.class:SetShown(shown) r.style:SetShown(shown) r.roles:SetShown(shown)
     r.line:SetShown(shown)
     if not shown then InviteButtonSet(r.invite, nil) end
 end
@@ -220,6 +222,7 @@ local function Refresh()
         r.name:SetText(idx .. ". " .. ColorName(e.name, e.class, 14))
         r.level:SetText(e.level or "?")
         r.class:SetText(e.class and LFGClassName(e.class) or "?")
+        r.style:SetText(LFGPlaystyleText(e.id))
         local isGroup = (e.members or 1) > 1
         r.roles:SetText(isGroup and GroupRoles(e.id, e.members) or PlayerRoles(e.roles))
         ShowRow(r, true)
