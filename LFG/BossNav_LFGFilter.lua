@@ -164,6 +164,7 @@ local function CollectMatches()
                     name = name, level = info and Plain(info.level),
                     roles = info and info.lfgRoles, members = MemberCount(id),
                     class = ns.LFGClassOf(info),
+                    style = ns.LFGPlaystyleText(id),
                 }
             end
         end
@@ -179,9 +180,10 @@ local function ListMatches()
     end
     Print(string.format("Group finder (%s): %d of %d listings.", FilterText(), #shown, total))
     for i, e in ipairs(shown) do
-        Print(string.format("  %d. |cffffd100%s|r%s %s  %s%s", i, e.name,
+        Print(string.format("  %d. |cffffd100%s|r%s %s  %s%s%s", i, e.name,
             e.level and (" lvl " .. e.level) or "",
             e.class and ns.LFGClassName(e.class) or "(class ?)", RoleText(e.roles),
+            e.style ~= "" and ("  " .. e.style) or "",
             (e.members or 1) > 1 and string.format("  (group of %d)", e.members) or ""))
     end
     Print("  /bnav lfg invite N  or  /bnav lfg w N message")

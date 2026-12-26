@@ -426,6 +426,30 @@ local function DungeonQuests(cfg)
     return cfg and QUESTS_BY_KEY[cfg.key] or {}
 end
 
+-- Every quest ID the data knows, and the quest names that more than one of
+-- them share ("The Defias Brotherhood" is seven quests). A shared name
+-- cannot tell its quests apart in your quest log (BossNav_QuestLog.lua).
+local KNOWN_IDS, SHARED_NAMES = {}, {}
+local function PlainName(name)
+    return type(name) == "string" and (name:lower():gsub("^%s+", ""):gsub("%s+$", "")) or nil
+end
+local idOfName = {}
+local function AddKnown(q)
+    if not (q and q.id) then return end
+    KNOWN_IDS[q.id] = true
+    local n = PlainName(q.name)
+    if not n then return end
+    if idOfName[n] and idOfName[n] ~= q.id then SHARED_NAMES[n] = true end
+    idOfName[n] = idOfName[n] or q.id
+end
+for _, list in pairs(QUESTS) do
+    for _, q in ipairs(list) do AddKnown(q) end
+end
+for _, step in pairs(CHAIN_STEPS) do AddKnown(step) end
+
 -- shared with the other BossNav files
+ns.QUEST_KNOWN_IDS = KNOWN_IDS
+ns.QUEST_SHARED_NAMES = SHARED_NAMES
+ns.QuestPlainName = PlainName
 ns.DungeonQuests = DungeonQuests
 ns.QUEST_CHAIN_ENDS = CHAIN_ENDS
