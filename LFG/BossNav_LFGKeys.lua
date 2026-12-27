@@ -1,7 +1,7 @@
 -- What another addon needs to work BossNav's group finder window
--- (BossNav_LFGCopy.lua) with the keyboard. The KeyNav addon uses it: it has the
+-- (BossNav_LFGCopy.lua) with the keyboard. The KeyboardNavigator addon uses it: it has the
 -- arrow keys and Enter while the game's group finder is open. BossNav itself
--- binds no keys here and works the same without KeyNav.
+-- binds no keys here and works the same without KeyboardNavigator.
 local ADDON, ns = ...
 -- from the files loaded before this one
 local CLASSES                = ns.LFG_CLASSES
