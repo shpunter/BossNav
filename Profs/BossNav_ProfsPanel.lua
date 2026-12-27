@@ -14,7 +14,6 @@ local ProfMembers            = ns.ProfMembers
 local ProfTotalActions       = ns.ProfTotalActions
 local listAnchor             = ns.listAnchor
 local SIDEBAR_W              = ns.SIDEBAR_W
-local canvas                 = ns.canvas
 local headerText             = ns.headerText
 local navText                = ns.navText
 local sidebar                = ns.sidebar
@@ -35,14 +34,8 @@ local COL_W = math.floor((CANVAS_W - 24 - LABEL_W) / MAX_COLS)
 local rows = {}
 local function GetMemberRow(i)
     if not rows[i] then
-        local b = CreateFrame("Button", nil, sidebar)
-        b:SetSize(SIDEBAR_W - 8, ROW_H)
-        b:SetPoint("TOPLEFT", listAnchor, "TOPLEFT", 4, -(i - 1) * ROW_H)
-        ns.AddRoundHover(b)   -- rounded mouse-over box
-        b.num = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        b.num:SetPoint("LEFT", b, "LEFT", 4, 0)
-        b.num:SetWidth(22)
-        b.num:SetJustifyH("RIGHT")
+        local b = ns.NewListRow(sidebar, listAnchor, SIDEBAR_W, ROW_H, i)
+        ns.AddRowNumber(b)
         b.count = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
         b.count:SetPoint("RIGHT", b, "RIGHT", -8, 0)
         b.count:SetWidth(40)
@@ -66,13 +59,7 @@ end
 --------------------------------------------------------------------------
 -- Table panel over the map
 --------------------------------------------------------------------------
-local panel = CreateFrame("Frame", nil, canvas)
-panel:SetAllPoints()
-panel:SetFrameLevel(canvas:GetFrameLevel() + 6)   -- above the map tiles and pins
-local panelBg = panel:CreateTexture(nil, "BACKGROUND")
-panelBg:SetAllPoints()
-panelBg:SetColorTexture(0.03, 0.03, 0.04, 1)
-panel:Hide()
+local panel = ns.NewMapPanel()
 
 local panelTitle = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 panelTitle:SetPoint("TOPLEFT", panel, "TOPLEFT", 16, -14)

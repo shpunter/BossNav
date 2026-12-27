@@ -7,11 +7,12 @@
 -- /bnav drinkicon turns it off and on.
 local ADDON, ns = ...
 -- from the files loaded before this one
-local DB                     = ns.DB
 local EachBlock              = ns.EachBlock
 local EachPartyFrame         = ns.EachPartyFrame
 local Forbidden              = ns.ClassForbidden
+local NameOf                 = ns.GroupFrameName
 local Plain                  = ns.PlainValue
+local SafeCall               = ns.SafeCall
 
 local ICON     = "Interface\\Icons\\INV_Drink_07"
 local SIZE     = 14     -- icon size in pixels
@@ -21,9 +22,7 @@ local INTERVAL = 0.3    -- seconds between checks
 -- buff names that mean "drinking" (any buff whose name holds one of these)
 local DRINK_WORDS = { "Drink", "Refreshment" }
 
-local function Enabled()
-    return DB().drinkIcon ~= false
-end
+local Enabled, Flip = ns.OnByDefault("drinkIcon")
 
 local function IsDrinkName(name)
     name = Plain(name)
@@ -62,14 +61,6 @@ local function IsDrinking(unit)
 end
 
 local icons = {}   -- frame -> its cup texture
-
--- the name text of a party portrait frame or a raid-style block
-local function NameOf(frame, i)
-    local n = frame.name or frame.Name
-    if not n and i then n = _G["PartyMemberFrame" .. i .. "Name"] end
-    if type(n) == "table" and n.GetObjectType then return n end
-    return nil
-end
 
 local function IconFor(frame, nameText)
     local icon = icons[frame]
@@ -123,21 +114,13 @@ local function MarkAll()
     EachBlock(Mark)
 end
 
-local ticker = CreateFrame("Frame")
-local elapsed = 0
-ticker:SetScript("OnUpdate", function(_, dt)
-    elapsed = elapsed + dt
-    if elapsed < INTERVAL then return end
-    elapsed = 0
-    if not (IsInGroup and IsInGroup()) and not next(icons) then return end
-    pcall(MarkAll)
-end)
+ns.RepeatInGroup(INTERVAL, icons, MarkAll)
 
 -- /bnav drinkicon
 local function ToggleDrinkIcon()
-    DB().drinkIcon = not Enabled()
-    pcall(MarkAll)
-    return DB().drinkIcon
+    local on = Flip()
+    SafeCall(MarkAll)
+    return on
 end
 
 -- /bnav drinkicon

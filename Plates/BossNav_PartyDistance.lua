@@ -22,12 +22,12 @@
 -- /bnav distance turns it off and on.
 local ADDON, ns = ...
 -- from the files loaded before this one
-local DB                     = ns.DB
 local EachBlock              = ns.EachBlock
 local EachPartyFrame         = ns.EachPartyFrame
 local Forbidden              = ns.ClassForbidden
 local EntranceOf             = ns.EntranceOf
 local IsSecret               = ns.IsSecret
+local NameOf                 = ns.GroupFrameName
 local SafeCall               = ns.SafeCall
 local Plain                  = ns.PlainValue
 local TRAVEL                 = ns.TRAVEL
@@ -46,9 +46,7 @@ local LADDER = {
     { 60, 32825 }, { 80, 35278 }, { 100, 33119 },
 }
 
-local function Enabled()
-    return DB().partyDistance ~= false
-end
+local Enabled, Flip = ns.OnByDefault("partyDistance")
 
 -- true / false, or nil when the check told nothing readable
 local function Bool(ok, v)
@@ -204,14 +202,6 @@ end
 --------------------------------------------------------------------------
 local texts = {}   -- frame -> its font string
 
--- the name text of a party portrait frame
-local function NameOf(frame, i)
-    local n = frame.name or frame.Name
-    if not n and i then n = _G["PartyMemberFrame" .. i .. "Name"] end
-    if type(n) == "table" and n.GetObjectType then return n end
-    return nil
-end
-
 local function TextFor(frame, compact, i)
     local fs = texts[frame]
     if fs then return fs end
@@ -256,21 +246,13 @@ local function MarkAll()
     EachBlock(function(uf, unit) Mark(uf, unit, true) end)
 end
 
-local ticker = CreateFrame("Frame")
-local elapsed = 0
-ticker:SetScript("OnUpdate", function(_, dt)
-    elapsed = elapsed + dt
-    if elapsed < INTERVAL then return end
-    elapsed = 0
-    if not (IsInGroup and IsInGroup()) and not next(texts) then return end
-    SafeCall(MarkAll)
-end)
+ns.RepeatInGroup(INTERVAL, texts, MarkAll)
 
 -- /bnav distance
 local function TogglePartyDistance()
-    DB().partyDistance = not Enabled()
+    local on = Flip()
     SafeCall(MarkAll)
-    return DB().partyDistance
+    return on
 end
 
 -- /bnav distance test: what each check says for every group member

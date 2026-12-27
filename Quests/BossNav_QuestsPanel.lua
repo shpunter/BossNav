@@ -6,7 +6,6 @@
 -- /bnav quest is BossNav_QuestPick.lua.
 local ADDON, ns = ...
 -- from the files loaded before this one
-local canvas                 = ns.canvas
 local CANVAS_W               = ns.CANVAS_W
 local ChainLines             = ns.QuestChainLines
 local headerText             = ns.headerText
@@ -76,30 +75,15 @@ local CREST_H = "Interface\\FriendsFrame\\PlusManz-Horde"
 local questRows = {}
 local function GetQuestRow(i)
     if not questRows[i] then
-        local b = CreateFrame("Button", nil, sidebar)
-        b:SetSize(SIDEBAR_W - 8, ROW_H)
-        b:SetPoint("TOPLEFT", listAnchor, "TOPLEFT", 4, -(i - 1) * ROW_H)
-        ns.AddRoundHover(b)   -- rounded mouse-over box
+        local b = ns.NewListRow(sidebar, listAnchor, SIDEBAR_W, ROW_H, i)
         -- "Show on the map" button at the right end of the row
-        local m = CreateFrame("Button", nil, b)
-        m:SetSize(18, 18)
-        m:SetPoint("RIGHT", b, "RIGHT", -2, 0)
-        m:SetFrameLevel(b:GetFrameLevel() + 2)
-        m:SetNormalTexture("Interface\\Icons\\INV_Misc_Map_01")
-        m:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-        m:SetScript("OnClick", function()
-            if b.questIdx and ns.ShowQuestOnWorldMap then
-                ns.ShowQuestOnWorldMap(b.questIdx)
+        ns.AddMapButton(b, function(self)
+            if self.questIdx and ns.ShowQuestOnWorldMap then
+                ns.ShowQuestOnWorldMap(self.questIdx)
             end
+        end, function(self)
+            return self.handIn and "Show where to hand it in" or "Show where to take it"
         end)
-        m:SetScript("OnEnter", function(self)
-            if not GameTooltip then return end
-            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-            GameTooltip:AddLine(b.handIn and "Show where to hand it in" or "Show where to take it", 1, 0.82, 0)
-            GameTooltip:Show()
-        end)
-        m:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
-        b.mapBtn = m
         -- layout like the dungeon list: ">" | quest text
         b.mark = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
         -- pushed right so the ">" sits just in front of what it points at
@@ -173,13 +157,7 @@ end)
 --------------------------------------------------------------------------
 -- Detail panel over the map
 --------------------------------------------------------------------------
-local panel = CreateFrame("Frame", nil, canvas)
-panel:SetAllPoints()
-panel:SetFrameLevel(canvas:GetFrameLevel() + 6)   -- above the map tiles and pins
-local panelBg = panel:CreateTexture(nil, "BACKGROUND")
-panelBg:SetAllPoints()
-panelBg:SetColorTexture(0.03, 0.03, 0.04, 1)
-panel:Hide()
+local panel = ns.NewMapPanel()
 
 local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
 title:SetPoint("TOPLEFT", panel, "TOPLEFT", 16, -14)

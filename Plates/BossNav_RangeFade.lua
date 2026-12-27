@@ -11,7 +11,6 @@
 -- /bnav rangefade turns it off and on.
 local ADDON, ns = ...
 -- from the files loaded before this one
-local DB                     = ns.DB
 local EachBlock              = ns.EachBlock
 local EachPartyFrame         = ns.EachPartyFrame
 local Forbidden              = ns.ClassForbidden
@@ -33,9 +32,7 @@ local SPELLS = {
     "Blessing of Might", "Blessing of Wisdom", "Unending Breath", "Water Breathing",
 }
 
-local function Enabled()
-    return DB().rangeFade ~= false
-end
+local Enabled, Flip = ns.OnByDefault("rangeFade")
 
 -- result of one check: true / false, a secret boolean, or nil when it told nothing
 local function Answer(ok, v)
@@ -134,21 +131,13 @@ if type(CompactUnitFrame_UpdateInRange) == "function" then
     end)
 end
 
-local ticker = CreateFrame("Frame")
-local elapsed = 0
-ticker:SetScript("OnUpdate", function(_, dt)
-    elapsed = elapsed + dt
-    if elapsed < INTERVAL then return end
-    elapsed = 0
-    if not (IsInGroup and IsInGroup()) and not next(touched) then return end
-    SafeCall(FadeAll)
-end)
+ns.RepeatInGroup(INTERVAL, touched, FadeAll)
 
 -- /bnav rangefade
 local function ToggleRangeFade()
-    DB().rangeFade = not Enabled()
+    local on = Flip()
     SafeCall(FadeAll)
-    return DB().rangeFade
+    return on
 end
 
 ns.AddCommand({ "rangefade", "range" }, function()

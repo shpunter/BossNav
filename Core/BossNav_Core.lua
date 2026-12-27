@@ -57,6 +57,7 @@
 -- Files (loaded in the order listed in BossNav.toc; each file shares with
 -- the others only through the addon namespace table `ns`):
 --   Core/BossNav_Core.lua              constants, helpers, shared state
+--   Core/BossNav_Features.lua          on/off settings that are on by default, repeating update while in a group
 --   Core/BossNav_HiddenValues.lua      reading answers the client may hide ("secret values")
 --   Core/BossNav_ItemIcon.lua          the icon of an item
 --   Core/BossNav_ChatPattern.lua       the game's chat strings turned into patterns that read those lines
@@ -73,7 +74,8 @@
 --   Bosses/BossNav_Entrances.lua       dungeon entrances in the open world, travel list by level
 --   Travel/BossNav_Routes.lua          zone-to-zone routing: which exit or flight master leads toward a dungeon
 --   Travel/BossNav_Crossings.lua       learns zone exits as you walk over a border; the router uses those spots
---   Window/BossNav_Window.lua          map window frames, sidebar rows, pins
+--   Window/BossNav_ListRow.lua         the base of a list row: place, mouse-over and selected box, number, map button
+--   Window/BossNav_Window.lua          map window frames, sidebar rows, pins, the panel over the map
 --   Window/BossNav_WindowDrag.lua      drag the map window by any empty spot; the spot is saved
 --   Window/BossNav_Scrollbar.lua       the thin track-and-thumb scrollbar of the dungeon and item lists
 --   Window/BossNav_TabLook.lua         the look of a tab: rounded top corners, gold outline on the open one
@@ -106,7 +108,7 @@
 --   Bosses/BossNav_Portraits.lua       boss portraits learned in game for bosses without a known one
 --   Core/BossNav_Roster.lua            group roster: names, classes, class colours, group chat channel
 --   Plates/BossNav_ClassColor.lua      paints a health bar in the class colour of the player it shows
---   Plates/BossNav_GroupFrames.lua     finds the game's party and raid frames for the files below
+--   Plates/BossNav_GroupFrames.lua     finds the game's party and raid frames, and the names on them, for the files below
 --   Plates/BossNav_ClassPlates.lua     that colour on nameplates and party / raid blocks
 --   Plates/BossNav_ClassFrames.lua     that colour on target, target of target and party frames
 --   Plates/BossNav_RangeFade.lua       fades party and raid frames of members farther than ~30 yards

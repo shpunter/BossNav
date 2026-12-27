@@ -1,5 +1,5 @@
 -- Finds the game's frames that show group members: the party portrait frames
--- and the raid-style party / raid blocks.
+-- and the raid-style party / raid blocks, and the name text on them.
 local ADDON, ns = ...
 -- from the files loaded before this one
 local Forbidden              = ns.ClassForbidden
@@ -32,7 +32,17 @@ local function EachBlock(fn)
     for _, name in ipairs(BLOCKS) do VisitBlock(_G[name], fn) end
 end
 
+-- the name text of a party portrait frame or a raid-style block;
+-- i: the party frame's number
+local function GroupFrameName(frame, i)
+    local n = frame.name or frame.Name
+    if not n and i then n = _G["PartyMemberFrame" .. i .. "Name"] end
+    if type(n) == "table" and n.GetObjectType then return n end
+    return nil
+end
+
 -- shared with the other BossNav files
 ns.EachBlock = EachBlock
 ns.EachPartyFrame = EachPartyFrame
+ns.GroupFrameName = GroupFrameName
 ns.VisitBlock = VisitBlock

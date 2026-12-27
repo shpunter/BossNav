@@ -122,32 +122,33 @@ local function SetLevelRing(p, size)
     p.level:Show()
 end
 
+-- A pin on the world map: its icon and, around it, the glow of a selected
+-- pin. layer orders our kinds of pins (see PlacePin below).
+local function NewWorldMapPin(size, ringSize, layer)
+    local p = CreateFrame("Button", nil, Canvas())
+    p:SetSize(size, size)
+    p:SetHitRectInsets(-4, -4, -4, -4)   -- easier to hover a small pin
+    p.layer = layer
+    p.icon = p:CreateTexture(nil, "ARTWORK")
+    p.icon:SetAllPoints()
+    ns.AddPinRing(p, ringSize)
+    p:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
+    return p
+end
+
 local function GetPin(i)
     if not pins[i] then
-        local c = Canvas()
-        local p = CreateFrame("Button", nil, c)
-        p:SetSize(12, 12)
-        p:SetHitRectInsets(-4, -4, -4, -4)   -- easier to hover a small pin
-        p.layer = 10
-        p.icon = p:CreateTexture(nil, "ARTWORK")
-        p.icon:SetAllPoints()
+        local p = NewWorldMapPin(12, 28, 10)
         RoundIcon(p.icon)
         -- Level ring: a tinted disc just larger than the round icon, so a
         -- green/red/grey rim shows whether the dungeon fits your level.
         p.level = p:CreateTexture(nil, "BACKGROUND")
         p.level:SetTexture(LEVEL_DISC)
         p.level:SetPoint("CENTER")
-        p.ring = p:CreateTexture(nil, "BORDER")
-        p.ring:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
-        p.ring:SetBlendMode("ADD")
-        p.ring:SetVertexColor(1.0, 0.72, 0.10, 0.95)
-        p.ring:SetPoint("CENTER")
-        p.ring:SetSize(28, 28)
         p:SetScript("OnClick", function(self)
             if self.travelIdx then BossNav_SelectDungeon(self.travelIdx) end
         end)
         p:SetScript("OnEnter", PinTooltip)
-        p:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
         pins[i] = p
     end
     return pins[i]
@@ -357,6 +358,7 @@ ns.OpenWorldMapAt = OpenWorldMapAt
 ns.ShowDungeonOnWorldMap = ShowDungeonOnWorldMap
 ns.RefreshWorldMapPins = RefreshWorldMapPins
 ns.SetupWorldMapPins = SetupWorldMapPins
+ns.NewWorldMapPin = NewWorldMapPin
 ns.WorldMapCanvas = Canvas
 ns.WorldMapPlacePin = PlacePin
 ns.WorldMapShownID = ShownMapID
