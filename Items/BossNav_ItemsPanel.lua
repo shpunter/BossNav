@@ -94,10 +94,7 @@ end)
 local rows = {}
 local function GetItemRow(i)
     if rows[i] then return rows[i] end
-    local b = CreateFrame("Button", nil, itemCol)
-    b:SetSize(ITEM_COL_W - 8, ROW_H)
-    b:SetPoint("TOPLEFT", itemAnchor, "TOPLEFT", 4, -(i - 1) * ROW_H)
-    ns.AddRoundHover(b)   -- rounded mouse-over box
+    local b = ns.NewListRow(itemCol, itemAnchor, ITEM_COL_W, ROW_H, i)
     b.mark = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     b.mark:SetPoint("LEFT", b, "LEFT", 6, 0)
     b.mark:SetWidth(MARK_W)
@@ -182,15 +179,11 @@ end
 -- It covers the map and runs on down to the item filters, over the
 -- navigation and help lines (they have nothing to say about an item), so a
 -- long tooltip and its comparison fit.
-local panel = CreateFrame("Frame", nil, canvas)
+local panel = ns.NewMapPanel()
+panel:ClearAllPoints()
 panel:SetPoint("TOPLEFT", canvas, "TOPLEFT", 0, 0)
 panel:SetPoint("RIGHT", canvas, "RIGHT", 0, 0)
 panel:SetPoint("BOTTOM", ns.filterPanel, "TOP", 0, 8)
-panel:SetFrameLevel(canvas:GetFrameLevel() + 6)   -- above the map tiles and pins
-local panelBg = panel:CreateTexture(nil, "BACKGROUND")
-panelBg:SetAllPoints()
-panelBg:SetColorTexture(0.03, 0.03, 0.04, 1)
-panel:Hide()
 
 -- big icon with a frame in the item's quality colour
 local iconEdge = panel:CreateTexture(nil, "BORDER")
@@ -405,18 +398,6 @@ local function ItemsCommand(rest)
     ns.SetTab("item")
 end
 
--- The Scroll Quest Text keys page the item list while it is shown.
--- This wraps the quest page's BossNav_ScrollQuest, so BossNav_QuestInfo.lua
--- must stay above this file in BossNav.toc.
-local ScrollQuest = BossNav_ScrollQuest
-function BossNav_ScrollQuest(step)
-    if state.tab == "item" and mapFrame:IsShown() then
-        PageItems(step)
-    elseif ScrollQuest then
-        ScrollQuest(step)
-    end
-end
-
 -- /bnav items ...
 ns.AddCommand({ "items", "item" }, function(rest)
     if not mapFrame:IsShown() then mapFrame:Show() end
@@ -430,5 +411,6 @@ end, {
 
 -- shared with the other BossNav files
 ns.CycleItem = CycleItem
+ns.PageItems = PageItems
 ns.RenderItemTab = RenderItemTab
 ns.SelectItem = SelectItem

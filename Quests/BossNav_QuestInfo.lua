@@ -103,8 +103,8 @@ local function ScrollQuestInfo(step)
     if step == 0 then ScrollTo(0) else ScrollTo(scroll:GetVerticalScroll() + step * SCROLL_STEP) end
 end
 
--- keybinds (Bindings.xml): scroll while the quest page is open
-function BossNav_ScrollQuest(step)
+-- the scroll keys (BossNav_ScrollQuest): only while the quest page is open
+local function ScrollOpenQuest(step)
     if frame:IsVisible() then ScrollQuestInfo(step) end
 end
 
@@ -408,5 +408,6 @@ end
 
 -- shared with the other BossNav files
 ns.HideQuestInfo = HideQuestInfo
+ns.ScrollOpenQuest = ScrollOpenQuest
 ns.ScrollQuestInfo = ScrollQuestInfo
 ns.ShowQuestInfo = ShowQuestInfo

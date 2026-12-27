@@ -19,7 +19,6 @@ local LootWinnerClass        = ns.LootWinnerClass
 local Print                  = ns.Print
 local listAnchor             = ns.listAnchor
 local SIDEBAR_W              = ns.SIDEBAR_W
-local canvas                 = ns.canvas
 local headerText             = ns.headerText
 local mapFrame               = ns.mapFrame
 local navText                = ns.navText
@@ -109,14 +108,8 @@ local ROW_ICON = 18
 local lootRows = {}
 local function GetLootRow(i)
     if not lootRows[i] then
-        local b = CreateFrame("Button", nil, sidebar)
-        b:SetSize(SIDEBAR_W - 8, ROW_H)
-        b:SetPoint("TOPLEFT", listAnchor, "TOPLEFT", 4, -(i - 1) * ROW_H)
-        ns.AddRoundHover(b)   -- rounded mouse-over box
-        b.num = b:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-        b.num:SetPoint("LEFT", b, "LEFT", 4, 0)
-        b.num:SetWidth(22)
-        b.num:SetJustifyH("RIGHT")
+        local b = ns.NewListRow(sidebar, listAnchor, SIDEBAR_W, ROW_H, i)
+        ns.AddRowNumber(b)
         b.icon = b:CreateTexture(nil, "ARTWORK")
         b.icon:SetSize(ROW_ICON, ROW_ICON)
         b.icon:SetPoint("LEFT", b, "LEFT", 30, 0)
@@ -143,13 +136,7 @@ end
 --------------------------------------------------------------------------
 -- Roll result panel over the map
 --------------------------------------------------------------------------
-local panel = CreateFrame("Frame", nil, canvas)
-panel:SetAllPoints()
-panel:SetFrameLevel(canvas:GetFrameLevel() + 6)   -- above the map tiles and pins
-local panelBg = panel:CreateTexture(nil, "BACKGROUND")
-panelBg:SetAllPoints()
-panelBg:SetColorTexture(0.03, 0.03, 0.04, 1)
-panel:Hide()
+local panel = ns.NewMapPanel()
 
 local TITLE_ICON = 32
 local panelIcon = panel:CreateTexture(nil, "ARTWORK")

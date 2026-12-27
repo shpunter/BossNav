@@ -90,6 +90,16 @@ function BossNav_PrevBoss()
 end
 BossNav_PrevStep = BossNav_PrevBoss
 
+-- The Scroll Down / Up keys: page the item list on the Items tab, else scroll
+-- the quest text while it is open.
+function BossNav_ScrollQuest(step)
+    if state.tab == "item" and mapFrame:IsShown() then
+        ns.PageItems(step)
+    else
+        ns.ScrollOpenQuest(step)
+    end
+end
+
 -- /bnav go [n | name | off]: pick the dungeon to walk to (outside only).
 local function GoCommand(rest)
     if state.testMode then

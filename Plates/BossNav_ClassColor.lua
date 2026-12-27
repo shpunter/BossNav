@@ -23,9 +23,7 @@ local OVERRIDES = {
     WARLOCK = { r = 0.58, g = 0.30, b = 0.95 },
 }
 
-local function Enabled()
-    return DB().classPlates ~= false
-end
+local Enabled, Flip = ns.OnByDefault("classPlates")
 
 -- frames the game keeps to itself cannot be touched
 local function Forbidden(f)
@@ -170,10 +168,10 @@ end
 
 -- /bnav classplates
 local function ToggleClassColors()
-    DB().classPlates = not Enabled()
+    local on = Flip()
     pcall(SyncFriendlyCVar)
     for _, fn in ipairs(refreshers) do pcall(fn) end
-    return DB().classPlates
+    return on
 end
 
 -- /bnav classplates

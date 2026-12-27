@@ -19,7 +19,6 @@ local QuestStatus            = ns.QuestStatus
 local QUEST_STATUS_WORD      = ns.QUEST_STATUS_WORD
 local QuestXPText            = ns.QuestXPText
 local ResolveMapIDByName     = ns.ResolveMapIDByName
-local RoundIcon              = ns.RoundIcon
 local VisibleQuests          = ns.VisibleQuests
 local WorldMapCanvas         = ns.WorldMapCanvas
 local WorldMapPlacePin       = ns.WorldMapPlacePin
@@ -77,20 +76,8 @@ end
 
 local function GetPin(i)
     if not pins[i] then
-        local c = WorldMapCanvas()
-        local p = CreateFrame("Button", nil, c)
-        p:SetSize(16, 16)
-        p:SetHitRectInsets(-4, -4, -4, -4)
-        p.layer = 20   -- above the entrance pins
-        p.icon = p:CreateTexture(nil, "ARTWORK")
-        p.icon:SetAllPoints()
+        local p = ns.NewWorldMapPin(16, 36, 20)   -- layer 20: above the entrance pins
         p.icon:SetTexture(QUEST_TEX)
-        p.ring = p:CreateTexture(nil, "BORDER")
-        p.ring:SetTexture("Interface\\Buttons\\UI-ActionButton-Border")
-        p.ring:SetBlendMode("ADD")
-        p.ring:SetVertexColor(1.0, 0.72, 0.10, 0.95)
-        p.ring:SetPoint("CENTER")
-        p.ring:SetSize(36, 36)
         p.count = p:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
         p.count:SetPoint("BOTTOMLEFT", p, "BOTTOMRIGHT", -3, -2)
         p:SetScript("OnClick", function(self)
@@ -108,7 +95,6 @@ local function GetPin(i)
             ns.SetTab("quest")
         end)
         p:SetScript("OnEnter", PinTooltip)
-        p:SetScript("OnLeave", function() if GameTooltip then GameTooltip:Hide() end end)
         pins[i] = p
     end
     return pins[i]

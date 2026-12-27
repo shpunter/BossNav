@@ -25,11 +25,7 @@ local ROLL_MAX = 120          -- seconds: a roll with no result after this count
 local ICON = 22
 local PAD = 8
 
-local function Enabled()
-    local db = DB()
-    if db.lootPopup == nil then db.lootPopup = true end
-    return db.lootPopup
-end
+local Enabled, Flip = ns.OnByDefault("lootPopup")
 
 --------------------------------------------------------------------------
 -- Frame
@@ -222,10 +218,9 @@ end
 
 -- /bnav loot popup: switch the popup on or off
 local function ToggleLootPopup()
-    local db = DB()
-    db.lootPopup = not Enabled()
-    Print("Loot roll popup " .. (db.lootPopup and "on" or "off") .. ".")
-    if not db.lootPopup then win:Hide() end
+    local on = Flip()
+    Print("Loot roll popup " .. (on and "on" or "off") .. ".")
+    if not on then win:Hide() end
 end
 
 -- /bnav loot show: open the popup with the newest item, to check or move it

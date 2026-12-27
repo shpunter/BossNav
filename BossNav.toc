@@ -4,6 +4,7 @@
 ## Version: 2.9
 ## SavedVariables: BossNavDB
 Core\BossNav_Core.lua
+Core\BossNav_Features.lua
 Core\BossNav_HiddenValues.lua
 Core\BossNav_ItemIcon.lua
 Core\BossNav_ChatPattern.lua
@@ -20,6 +21,7 @@ Bosses\BossNav_Parts.lua
 Bosses\BossNav_Entrances.lua
 Travel\BossNav_Routes.lua
 Travel\BossNav_Crossings.lua
+Window\BossNav_ListRow.lua
 Window\BossNav_Window.lua
 Window\BossNav_WindowDrag.lua
 Window\BossNav_Scrollbar.lua
