@@ -263,6 +263,7 @@ local function Invite(arg)
     if not name then Print("Usage: /bnav lfg invite N (line N of /bnav lfg list) or a name.") return end
     local invite = (C_PartyInfo and C_PartyInfo.InviteUnit) or InviteUnit
     local ok, err = pcall(invite, name)
+    if ok then ns.LFGInviteSent(name) end
     Print(ok and ("Invited " .. name .. ".") or ("Invite failed: " .. tostring(err)))
 end
 

@@ -87,14 +87,15 @@ local function HereIdx()
     return nil
 end
 
--- Brings the selection into view only when it (or the filtered list)
+-- Brings the selection into view only when it (or its place in the list)
 -- changed since the last draw, so scrolling away from it is not undone.
-local lastSelIdx, lastCount
+local lastSelIdx, lastPos, lastCount
 local function KeepSelectionVisible()
     local selIdx = HereIdx() or state.travelIdx
-    local changed = (selIdx ~= lastSelIdx) or (#visible ~= lastCount)
-    lastSelIdx, lastCount = selIdx, #visible
-    local sel = changed and PosOf(selIdx)
+    local pos = PosOf(selIdx)
+    local changed = (selIdx ~= lastSelIdx) or (pos ~= lastPos) or (#visible ~= lastCount)
+    lastSelIdx, lastPos, lastCount = selIdx, pos, #visible
+    local sel = changed and pos
     if not sel then scrollFirst = ClampScroll(scrollFirst) return end
     if sel < scrollFirst then
         scrollFirst = sel
@@ -124,7 +125,7 @@ local function DrawScrollbar()
 end
 
 -- Called at the start of every window redraw so the bar never stays over
--- the boss list or the Loot / Profs panels, and the foot / flying boxes
+-- the boss list or the Profs panel, and the foot / flying boxes
 -- under the map show only in travel mode.
 local function HideTravelWidgets()
     scrollbar:Hide()

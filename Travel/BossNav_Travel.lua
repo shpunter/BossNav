@@ -17,6 +17,7 @@ local Print                  = ns.Print
 local RefreshIfShown         = ns.RefreshIfShown
 local RouteMode              = ns.RouteMode
 local TRAVEL                 = ns.TRAVEL
+local TravelTimeText         = ns.TravelTimeText
 local UpdateHUDVisibility    = ns.UpdateHUDVisibility
 local atan2                  = ns.atan2
 local hud                    = ns.hud
@@ -163,15 +164,20 @@ function BossNav_SelectDungeon(idx)
 end
 
 function BossNav_CycleDungeon(step)
-    local n = #TRAVEL
+    -- walks the rows as the list shows them (BossNav_DungeonFilter.lua)
+    local order = ns.DungeonOrder()
+    local n = #order
     if n == 0 then return end
-    local idx = state.travelIdx or ((step < 0) and 1 or n)
+    local pos = (step < 0) and 1 or n
+    for p, i in ipairs(order) do
+        if i == state.travelIdx then pos = p end
+    end
     -- skip the dungeons the "Available only" box hides
     for _ = 1, n do
-        idx = ((idx + step - 1) % n) + 1
-        if not ns.DungeonShown or ns.DungeonShown(idx) then break end
+        pos = ((pos + step - 1) % n) + 1
+        if ns.DungeonShown(order[pos]) then break end
     end
-    BossNav_SelectDungeon(idx)
+    BossNav_SelectDungeon(order[pos])
 end
 
 -- Lead the arrow to a quest's giver (q from BossNav_QuestData.lua).
@@ -474,8 +480,10 @@ local function UpdateTravelLive(skipRefresh)
         navText:SetText(string.format("|cffffd100%s|r: %s.", entry.name, legText))
     else
         local more = (leg.zonesLeft and leg.zonesLeft > 0) and string.format("  |cff888888+%d zone%s|r", leg.zonesLeft, leg.zonesLeft > 1 and "s" or "") or ""
-        hud.sub:SetText(string.format("%d yd, %s  |cff888888%s|r%s", math.floor(yards), dir, legText, more))
-        navText:SetText(string.format("|cffffd100%s|r: %d yd, %s.  %s%s", entry.name, math.floor(yards), dir, legText, more))
+        local time = TravelTimeText(leg, yards)
+        if time ~= "" then time = "  |cff40ff40" .. time .. "|r" end
+        hud.sub:SetText(string.format("%d yd, %s%s  |cff888888%s|r%s", math.floor(yards), dir, time, legText, more))
+        navText:SetText(string.format("|cffffd100%s|r: %d yd, %s.%s  %s%s", entry.name, math.floor(yards), dir, time, legText, more))
     end
 
     if DB().minimap then

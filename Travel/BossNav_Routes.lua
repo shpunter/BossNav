@@ -198,6 +198,9 @@ local function Yards(key, x1, y1, x2, y2)
     return math.sqrt(dx * dx + dy * dy)
 end
 
+-- Yards a second on foot: turns a crossing's cost into seconds.
+local FOOT_SPEED = 7
+
 -- Extra cost of a crossing, in yards of running: waiting for and riding a
 -- boat or zeppelin takes minutes, the tram about one.
 local function CrossingCost(edge)
@@ -210,7 +213,7 @@ end
 -- Shortest path by distance, using only links your faction can take: from
 -- your spot (sx, sy percent of your zone) through the crossings to the goal
 -- spot (gx, gy percent of the goal zone). Returns the list of edges to walk,
--- or nil when no road leads there.
+-- or nil when no road leads there, and the path's whole cost.
 local function FindPath(fromKey, sx, sy, toKey, gx, gy, faction)
     if not (GRAPH[fromKey] and GRAPH[toKey]) then return nil end
     if fromKey == toKey then return {} end
@@ -252,7 +255,7 @@ local function FindPath(fromKey, sx, sy, toKey, gx, gy, faction)
         table.insert(path, 1, n.edge)
         n = n.prev
     end
-    return path
+    return path, best.cost
 end
 
 --------------------------------------------------------------------------
@@ -323,6 +326,8 @@ end
 --   kind            "entrance" | "exit" | "flight" | "direct"
 --   text            what to do there, in words
 --   zonesLeft       zones still to cross after this leg
+--   yardsAfter      "exit" only: yards to walk from that exit to the entrance
+--   waitAfter       "exit" only: seconds for the boats and trams on the way
 -- or nil when no entrance is known at all.
 --------------------------------------------------------------------------
 local function CurrentZoneKey(playerMapID)
@@ -363,7 +368,7 @@ local function NextLeg(entry, playerMapID, px, py)
         if type(zx) == "number" and type(zy) == "number" then px, py = zx, zy end
     end
     local sx, sy = (px or 0.5) * 100, (py or 0.5) * 100
-    local path = FindPath(curKey, sx, sy, destKey, ex * 100, ey * 100, faction)
+    local path, cost = FindPath(curKey, sx, sy, destKey, ex * 100, ey * 100, faction)
     if not path or #path == 0 then
         entrance.kind = "direct"
         entrance.text = "No road for " .. (faction or "you") .. " between " .. (ZONE_NAME[curKey] or GetRealZoneText() or "here") .. " and " .. destZone .. "; straight line shown"
@@ -384,9 +389,13 @@ local function NextLeg(entry, playerMapID, px, py)
     -- On foot, or flying with no usable flight path yet: the zone exit.
     local edge = path[1]
     local how = edge.how and (" (" .. edge.how .. ")") or ""
+    local rides = 0
+    for _, e in ipairs(path) do rides = rides + CrossingCost(e) end
+    local yardsAfter = cost - rides - Yards(curKey, sx, sy, edge.x, edge.y)
     local noFlight = flying and ", no flight path known yet" or ""
     return { mapID = curMap, fx = edge.x / 100, fy = edge.y / 100, kind = "exit",
-        text = "Exit to " .. edge.zone .. how .. noFlight, zonesLeft = #path - 1 }
+        text = "Exit to " .. edge.zone .. how .. noFlight, zonesLeft = #path - 1,
+        yardsAfter = math.max(0, yardsAfter), waitAfter = rides / FOOT_SPEED }
 end
 
 -- shared with the other BossNav files

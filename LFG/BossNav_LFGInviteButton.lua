@@ -1,38 +1,35 @@
 -- The small "Invite" button at the end of each line in BossNav's group
 -- finder window (BossNav_LFGCopy.lua). Only single players get one: a
 -- group's leader is already in a group and can't be invited.
--- After a click it reads "Sent" for SENT_SECONDS so the same player isn't
--- invited twice by accident; it reads "In party" once they've joined.
+-- After a click it reads "Sent" while the invite is open, so the same player
+-- isn't invited twice by accident, then "In party", "Declined", "No answer" or
+-- "In group" (BossNav_LFGInviteStatus.lua). Those last three can be clicked to
+-- invite again.
 -- Keyboard use: /bnav lfg invite N does the same for line N of /bnav lfg list.
 local ADDON, ns = ...
 -- from the files loaded before this one
-local IsSecret               = ns.IsSecret
 local Print                  = ns.Print
-local ShortName              = ns.ShortName
+local InviteSent             = ns.LFGInviteSent
+local InviteStatus           = ns.LFGInviteStatus
 
-local SENT_SECONDS = 90
-local sent = {}   -- name -> time the invite went out
-
-local function InParty(name)
-    for i = 1, 4 do
-        local ok, n = pcall(UnitName, "party" .. i)
-        if ok and type(n) == "string" and not IsSecret(n) and ShortName(n) == ShortName(name) then return true end
-    end
-    return false
-end
+-- status -> button text; "blocked" ones can't be clicked
+local TEXT = {
+    party    = "In party",
+    waiting  = "Sent",
+    declined = "|cffff9999Declined|r",
+    noanswer = "|cffccccccNo answer|r",
+    grouped  = "|cffccccccIn group|r",
+}
+local BLOCKED = { party = true, waiting = true }
 
 -- sets the button's text and whether it can be clicked, for this player
 local function Update(b)
     local name = b.playerName
     if not name then b:Hide() return end
     b:Show()
-    if InParty(name) then
-        b:SetText("In party") b:Disable()
-    elseif sent[name] and GetTime() - sent[name] < SENT_SECONDS then
-        b:SetText("Sent") b:Disable()
-    else
-        b:SetText("Invite") b:Enable()
-    end
+    local status = InviteStatus(name)
+    b:SetText(status and TEXT[status] or "Invite")
+    b:SetEnabled(not (status and BLOCKED[status]))
 end
 
 local function OnClick(b)
@@ -41,7 +38,7 @@ local function OnClick(b)
     local invite = (C_PartyInfo and C_PartyInfo.InviteUnit) or InviteUnit
     local ok, err = pcall(invite, name)
     if ok then
-        sent[name] = GetTime()
+        InviteSent(name)
         Print("Invited " .. name .. ".")
     else
         Print("Invite failed for " .. name .. ": " .. tostring(err))

@@ -1,6 +1,6 @@
 -- Group roster helpers: who is in the group, their class, how a name is shown
 -- (class icon, class colour, clickable link), and which chat channel the
--- group listens to. Shared by the loot roll tracker and the profession tracker.
+-- group listens to. Used by the profession tracker.
 local ADDON, ns = ...
 -- from the files loaded before this one
 local IsSecret               = ns.IsSecret

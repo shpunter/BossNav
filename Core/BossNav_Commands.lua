@@ -122,13 +122,21 @@ local function GoCommand(rest)
     -- /bnav go show [n]: the selected (or n-th) dungeon's entrance on the world map
     local showArg = arg:match("^show%s*(%d*)$")
     if showArg then
-        local idx = tonumber(showArg) or state.travelIdx
+        local row = tonumber(showArg)
+        local idx = state.travelIdx
+        if row then idx = ns.VisibleDungeons()[row] end
+        if row and not idx then Print("No dungeon number " .. row .. " in the list.") return end
         if not idx then Print("Pick a dungeon first (/bnav go).") return end
         ns.ShowDungeonOnWorldMap(idx)
         return
     end
     local n = tonumber(arg)
-    if n then BossNav_SelectDungeon(n) return end
+    if n then
+        -- the n-th row of the list as shown
+        local idx = ns.VisibleDungeons()[n]
+        if idx then BossNav_SelectDungeon(idx) else Print("No dungeon number " .. n .. " in the list.") end
+        return
+    end
     for i, e in ipairs(TRAVEL) do
         if e.name:lower():find(arg, 1, true) then BossNav_SelectDungeon(i) return end
     end
@@ -148,7 +156,7 @@ function BossNav_NextFloor()
     BossNav_RefreshMap()
 end
 
--- Switch Section key (Dungeons / Quests / Loot / Profs) and Switch View key
+-- Switch Section key (Dungeons / Quests / Profs) and Switch View key
 -- (focus the Dungeons / Bosses / Items column), see BossNav_Tabs.lua
 function BossNav_ToggleTab()
     NextTab()
@@ -167,7 +175,7 @@ end
 
 --------------------------------------------------------------------------
 -- Core /bnav commands: map, bosses, floors, waypoints. Feature commands
--- (loot, quests, items, plates...) are registered by their own files
+-- (quests, items, plates...) are registered by their own files
 -- with ns.AddCommand.
 --------------------------------------------------------------------------
 local AddCommand = ns.AddCommand
@@ -191,10 +199,10 @@ local CORE_HELP = {
     "  /bnav addboss Name [X Y]  add a boss missing from the list (kills add them automatically)",
     "  /bnav delboss [Name]  remove an added boss",
     "  /bnav hud             toggle the top-screen boss bar",
-    "  /bnav tab              next section: Dungeons / Quests / Loot / Profs (the Switch Section key)",
+    "  /bnav tab              next section: Dungeons / Quests / Profs (the Switch Section key)",
     "  /bnav tab view         Dungeons: focus the next column, Dungeons / Bosses / Items (the Switch Column key);",
     "                         the Select Next / Previous Boss keys walk the focused column",
-    "  /bnav tab [travel|boss|item|quest|loot|prof|n] open that column or section; a number n picks item n on the Loot or Profs tab",
+    "  /bnav tab [travel|boss|item|quest|prof|n] open that column or section; a number n picks row n on the Quests or Profs tab",
     "  /bnav pos             print map diagnostics",
     "  /bnav test            preview Wailing Caverns anywhere",
 }
@@ -240,7 +248,7 @@ AddCommand("hud", function() BossNav_ToggleHUD() end)
 
 -- /bnav tab [name | n | view]
 local TAB_WORDS = {
-    loot = "loot", prof = "prof", profs = "prof", quest = "quest", quests = "quest",
+    prof = "prof", profs = "prof", quest = "quest", quests = "quest",
     travel = "travel", dungeon = "travel", dungeons = "travel",
     boss = "boss", bosses = "boss", item = "item", items = "item",
 }
@@ -255,8 +263,7 @@ AddCommand("tab", function(rest)
             ns.SelectQuest(n)
             SetTab("quest")
         else
-            state.lootIdx = n
-            SetTab("loot")
+            Print("Numbers pick a row on the Quests or Profs tab.")
         end
     elseif TAB_WORDS[which] then
         SetTab(TAB_WORDS[which])

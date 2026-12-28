@@ -2,9 +2,9 @@
 -- section, and switching between them. What each one draws lives in its own
 -- file.
 --
---   +----------+--------+------+-------+ [key]
---   | Dungeons | Quests | Loot | Profs |          sections: real tabs, the open
---   +----------+--------+------+-------+          one joined to the panel below
+--   +----------+--------+-------+ [key]
+--   | Dungeons | Quests | Profs |                 sections: real tabs, the open
+--   +----------+--------+-------+                 one joined to the panel below
 --
 -- Dungeons shows three columns side by side, each with a header:
 --
@@ -16,11 +16,11 @@
 -- map area shows (zone map, dungeon map or item card). Inside a dungeon the
 -- dungeon list cannot take the focus (it shows where you are).
 -- Quests shows the quests of the dungeon picked in Dungeons (context line).
--- Loot and Profs have no context, so their lists start right under the tabs.
+-- Profs has no context, so its list starts right under the tabs.
 --
 -- state.tab is "travel", "boss" or "item" (the Dungeons section, by focused
--- column), or "quest", "loot", "prof". Inside a dungeon "travel" counts as "boss".
--- Two keys: Switch Section (Dungeons / Quests / Loot / Profs) and Switch View
+-- column), or "quest", "prof". Inside a dungeon "travel" counts as "boss".
+-- Two keys: Switch Section (Dungeons / Quests / Profs) and Switch View
 -- (the focus: Dungeons / Bosses / Items columns).
 local ADDON, ns = ...
 -- from the files loaded before this one
@@ -43,15 +43,15 @@ local TOP_Y, TOP_H = -2, 22             -- section tabs
 local HEAD_Y, HEAD_H = -28, 18          -- column headers / context line
 local LIST_TOP_COLUMNS = -50            -- Dungeons lists under the headers
 local LIST_TOP_CONTEXT = -46            -- Quests list under the context line
-local LIST_TOP_FLAT = TOP_Y - TOP_H - 4 -- Loot / Profs lists right under the tabs
+local LIST_TOP_FLAT = TOP_Y - TOP_H - 4 -- Profs list right under the tabs
 local HINT_W = 46                       -- room for "[S-F6]" at a row's right end
 
 local GOLD = { 1, 0.82, 0 }
 
-local SECTIONS = { "dungeon", "quest", "loot", "prof" }
-local SECTION_LABEL = { dungeon = "Dungeons", quest = "Quests", loot = "Loot", prof = "Profs" }
+local SECTIONS = { "dungeon", "quest", "prof" }
+local SECTION_LABEL = { dungeon = "Dungeons", quest = "Quests", prof = "Profs" }
 local COLUMNS = { "travel", "boss", "item" }
-local SECTION_OF = { travel = "dungeon", boss = "dungeon", item = "dungeon", quest = "quest", loot = "loot", prof = "prof" }
+local SECTION_OF = { travel = "dungeon", boss = "dungeon", item = "dungeon", quest = "quest", prof = "prof" }
 local lastColumn = "travel"   -- the Dungeons section reopens on the column focused last
 
 local function Outside()
@@ -84,7 +84,7 @@ local function OpenSection(section)
     SetTab(section == "dungeon" and lastColumn or section)
 end
 
--- Switch Section key: Dungeons -> Quests -> Loot -> Profs -> Dungeons
+-- Switch Section key: Dungeons -> Quests -> Profs -> Dungeons
 local function NextSection()
     local cur = SECTION_OF[ShownTab()] or "dungeon"
     local pos = 1

@@ -1,4 +1,7 @@
--- The "Available only" box under the dungeon list: ticked, the list shows
+-- What the dungeon list shows and in which order: your level range (green)
+-- on top, then the ones above you (red), then those of unknown
+-- level (white "?"), then the outgrown ones (grey).
+-- The "Available only" box under the list: ticked, the list shows
 -- only the dungeons in your level range (green) that your faction can
 -- enter; unticked, it shows them all. Saved in BossNavDB.availableOnly.
 -- The picked dungeon is filtered like any other; only the one you are in
@@ -19,6 +22,10 @@ local sidebar                = ns.sidebar
 local state                  = ns.state
 
 local GREEN = LevelColor({ minLevel = 1, maxLevel = 1 }, 1)
+local RED = LevelColor({ minLevel = 2, maxLevel = 2 }, 1)
+local GREY = LevelColor({ minLevel = 1, maxLevel = 1 }, 2)
+local NO_COLOR = ""   -- level range unknown: a white name and a "?"
+local COLOR_ORDER = { GREEN, RED, NO_COLOR, GREY }
 
 local function AvailableOnly()
     return DB().availableOnly == true
@@ -37,10 +44,23 @@ local function DungeonShown(i)
     return color == nil or color == GREEN
 end
 
+-- Indexes into TRAVEL of every dungeon in list order: green, red, white,
+-- grey, each by level as TRAVEL is. Level unknown: plain TRAVEL order.
+local function DungeonOrder()
+    local myLevel = PlayerLevel()
+    local list = {}
+    for _, color in ipairs(COLOR_ORDER) do
+        for i, e in ipairs(TRAVEL) do
+            if (LevelColor(e, myLevel) or NO_COLOR) == color then list[#list + 1] = i end
+        end
+    end
+    return list
+end
+
 -- Indexes into TRAVEL of the dungeons shown, in list order.
 local function VisibleDungeons()
     local list = {}
-    for i = 1, #TRAVEL do
+    for _, i in ipairs(DungeonOrder()) do
         if DungeonShown(i) then list[#list + 1] = i end
     end
     return list
@@ -89,6 +109,7 @@ end, {
 })
 
 -- shared with the other BossNav files
+ns.DungeonOrder = DungeonOrder
 ns.DungeonShown = DungeonShown
 ns.HideDungeonFilter = HideDungeonFilter
 ns.ShowDungeonFilter = ShowDungeonFilter
