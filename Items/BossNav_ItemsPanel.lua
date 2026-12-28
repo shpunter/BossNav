@@ -1,5 +1,6 @@
 -- Items column of the Dungeons section (the third column): the loot list
--- (icon, name in its quality colour, who drops it), and, while the column
+-- (icon, name in its quality colour, a small icon when you already have it,
+-- drop chance, who drops it), and, while the column
 -- has the focus, a card over the map with the selected item: big icon, drop
 -- source and chance, and the game's own item tooltip with every stat. Which
 -- items are listed is up to BossNav_ItemFilter.lua (the dungeon and the boss
@@ -37,6 +38,7 @@ local MAX_ROWS = 22         -- 22 x 28 px fits the column (taller since the item
 local ICON = ROW_H - 8     -- 4 px above and below
 local TAG_W = 96           -- "who drops it" column at a row's right end
 local CHANCE_W = 40        -- drop chance, left of the "who drops it" column
+local OWNED_ICON = 14      -- "you already have it" icon, left of the drop chance
 local BIG_ICON = 52
 
 state.itemIdx = state.itemIdx or 1
@@ -89,7 +91,7 @@ itemCol:SetScript("OnMouseWheel", function(_, delta)
 end)
 
 --------------------------------------------------------------------------
--- Sidebar rows: ">" | icon | name ........ boss
+-- Sidebar rows: ">" | icon | name ... have it | chance | boss
 --------------------------------------------------------------------------
 local rows = {}
 local function GetItemRow(i)
@@ -114,9 +116,12 @@ local function GetItemRow(i)
     b.chance:SetWidth(CHANCE_W)
     b.chance:SetJustifyH("RIGHT")
     b.chance:SetWordWrap(false)
+    b.owned = b:CreateTexture(nil, "ARTWORK")
+    b.owned:SetSize(OWNED_ICON, OWNED_ICON)
+    b.owned:SetPoint("RIGHT", b.chance, "LEFT", -2, 0)
     b.text = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     b.text:SetPoint("LEFT", b.icon, "RIGHT", 6, 0)
-    b.text:SetPoint("RIGHT", b.chance, "LEFT", -4, 0)
+    b.text:SetPoint("RIGHT", b.owned, "LEFT", -4, 0)
     b.text:SetJustifyH("LEFT")
     b.text:SetWordWrap(false)
     b:SetScript("OnClick", function(self)
@@ -321,9 +326,9 @@ local function RenderItemTab()
 
     if focused then
         headerText:SetText("|cffffd100Items|r  |cff888888" .. (cfg and cfg.name or "every dungeon") .. "|r")
-        local classNote = ns.FiltersActive() and "  |cff888888(some hidden by the filters under the map)|r" or ""
+        local classNote = ns.FiltersActive() and "  |cff888888(filtered)|r" or ""
         statusText:SetText(string.format("%d item%s%s%s", n, n == 1 and "" or "s",
-            boss and ("  |cff888888from|r " .. boss .. "  |cff888888([show all] or /bnav items all shows all the dungeon's loot)|r")
+            boss and ("  |cff888888from|r " .. boss .. "  |cff888888([show all] for all the loot)|r")
             or (cfg and "  |cff888888from every boss and trash (pick one in Bosses to filter)|r" or ""),
             classNote))
         navText:SetText("")
@@ -351,6 +356,9 @@ local function RenderItemTab()
         -- (Trash spans many mobs, so it keeps naming the source)
         r.tag:SetText((boss and boss ~= ns.TRASH) and (info.slot or info.kind or "") or e.boss)
         r.chance:SetText(RowChance(e))
+        local owned = ns.OwnedIcon(e.id)   -- worn, or in your bags or bank
+        r.owned:SetTexture(owned)
+        r.owned:SetShown(owned ~= nil)
         r:Show()
     end
     HideRows(shown + 1)

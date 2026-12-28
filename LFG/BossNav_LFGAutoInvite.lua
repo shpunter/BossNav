@@ -100,6 +100,7 @@ local function Invite(name)
     local invite = (C_PartyInfo and C_PartyInfo.InviteUnit) or InviteUnit
     local ok, err = pcall(invite, name)
     if ok then
+        ns.LFGInviteSent(name)
         Print("Auto invited " .. name .. ".")
     else
         Print("Auto invite failed for " .. name .. ": " .. tostring(err))

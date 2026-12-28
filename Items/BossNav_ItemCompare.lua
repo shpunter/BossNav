@@ -93,6 +93,25 @@ end
 -- Widgets: up to two tooltips of your own items, each under an "Equipped" label
 --------------------------------------------------------------------------
 local compares = {}
+local GAP = 8          -- between the two tooltips
+local EDGE = 10        -- kept free at the card's left and right edge
+local shownTip, shownCard, baseScale   -- what is compared now; nil when nothing is
+
+-- Long lines make a tooltip wide: shrink both sides together until they fit
+-- in the card, so yours never runs over the lists next to it.
+local function FitToCard()
+    if not shownTip then return end
+    local mine = 0
+    for _, t in ipairs(compares) do
+        if t:IsShown() then mine = math.max(mine, Plain(t:GetWidth()) or 0) end
+    end
+    local tipW, cardW = Plain(shownTip:GetWidth()), Plain(shownCard:GetWidth())
+    if not tipW or not cardW or cardW <= 2 * EDGE then return end
+    local need = tipW + GAP + mine * baseScale
+    local fit = math.min(1, (cardW - 2 * EDGE) / need)
+    shownTip:SetScale(fit)
+    for _, t in ipairs(compares) do t:SetScale(baseScale * fit) end
+end
 
 local function CompareTip(i, parent)
     if compares[i] then return compares[i] end
@@ -100,11 +119,14 @@ local function CompareTip(i, parent)
     t:SetClampedToScreen(false)
     t.label = parent:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     t.label:SetPoint("BOTTOMLEFT", t, "TOPLEFT", 4, 2)
+    t:HookScript("OnSizeChanged", FitToCard)   -- its text can arrive late
     compares[i] = t
     return t
 end
 
 local function HideItemCompare()
+    if shownTip then shownTip:SetScale(1) end
+    shownTip = nil
     for _, t in ipairs(compares) do
         t:Hide()
         t.label:Hide()
@@ -120,6 +142,10 @@ local function ShowItemCompare(tip, parent, id)
 
     local newLink = "item:" .. id
     local scale = (#slots > 1) and 0.85 or 1
+    if not tip.fitHooked then
+        tip.fitHooked = true
+        tip:HookScript("OnSizeChanged", FitToCard)
+    end
     local deltaDone = false
     local anchor = tip
     for i, slot in ipairs(slots) do
@@ -129,7 +155,7 @@ local function ShowItemCompare(tip, parent, id)
         t:ClearAllPoints()
         t:SetScale(scale)
         if i == 1 then
-            t:SetPoint("TOPLEFT", tip, "TOPRIGHT", 8 / scale, 0)
+            t:SetPoint("TOPLEFT", tip, "TOPRIGHT", GAP / scale, 0)
         else
             t:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -16)
         end
@@ -153,6 +179,8 @@ local function ShowItemCompare(tip, parent, id)
             tip:Show()   -- fit the new lines
         end
     end
+    shownTip, shownCard, baseScale = tip, parent, scale
+    FitToCard()
 end
 
 -- your gear changed: redraw the card while it is up

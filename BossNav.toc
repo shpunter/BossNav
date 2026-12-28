@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: BossNav
-## Notes: Dungeon boss navigator: real dungeon map with boss pins, live position, direction HUD, kill tracking, auto skull mark on bosses, a loot roll tracker, a per-member profession tracker, dungeon quests with giver locations per faction, the loot of every dungeon boss, a travel arrow to any dungeon entrance and your own recorded paths (/bnav path)
+## Notes: Dungeon boss navigator: real dungeon map with boss pins, live position, direction HUD, kill tracking, auto skull mark on bosses, a per-member profession tracker, dungeon quests with giver locations per faction, the loot of every dungeon boss, a travel arrow to any dungeon entrance and your own recorded paths (/bnav path)
 ## Version: 2.9
 ## SavedVariables: BossNavDB
 Core\BossNav_Core.lua
@@ -34,6 +34,7 @@ Window\BossNav_Render.lua
 Window\BossNav_HUD.lua
 Window\BossNav_Minimap.lua
 Bosses\BossNav_Live.lua
+Travel\BossNav_TravelTime.lua
 Travel\BossNav_Travel.lua
 Travel\BossNav_RouteToggle.lua
 Travel\BossNav_DungeonFilter.lua
@@ -59,12 +60,10 @@ Plates\BossNav_GroupFrames.lua
 Plates\BossNav_ClassPlates.lua
 Plates\BossNav_ClassFrames.lua
 Plates\BossNav_RangeFade.lua
+Plates\BossNav_PortraitGlow.lua
 Plates\BossNav_DrinkIcon.lua
 Plates\BossNav_PartyDistance.lua
 Plates\BossNav_PlateDebuffs.lua
-Loot\BossNav_Loot.lua
-Loot\BossNav_LootPanel.lua
-Loot\BossNav_LootPopup.lua
 Loot\BossNav_EarnedPost.lua
 Profs\BossNav_Profs.lua
 Profs\BossNav_ProfsChat.lua
@@ -92,6 +91,7 @@ Items\BossNav_ItemMerge.lua
 Items\BossNav_ItemFilter.lua
 Items\BossNav_ItemInfo.lua
 Items\BossNav_ItemCompare.lua
+Items\BossNav_ItemOwned.lua
 Items\BossNav_FilterPanel.lua
 Items\BossNav_ItemsPanel.lua
 Inspect\BossNav_ItemSources.lua
@@ -103,6 +103,7 @@ Inspect\BossNav_CraftData.lua
 Inspect\BossNav_QuestRewardData.lua
 Inspect\BossNav_ItemTooltip.lua
 Inspect\BossNav_ItemOpen.lua
+LFG\BossNav_LFGInviteStatus.lua
 LFG\BossNav_LFGLevel.lua
 LFG\BossNav_LFGGroups.lua
 LFG\BossNav_LFGClasses.lua
@@ -112,6 +113,7 @@ LFG\BossNav_LFGAutoInvite.lua
 LFG\BossNav_LFGClassRow.lua
 LFG\BossNav_LFGInviteButton.lua
 LFG\BossNav_LFGCopy.lua
+LFG\BossNav_LFGPosition.lua
 LFG\BossNav_LFGReload.lua
 LFG\BossNav_LFGMyGroup.lua
 LFG\BossNav_LFGChecks.lua

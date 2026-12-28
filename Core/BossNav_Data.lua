@@ -304,42 +304,67 @@ local DUNGEONS = {
         -- the Alliance, so only Horde can kill it (guides on method.gg, icy-veins)
         {"Lordaeron Captain", faction = "Horde", rare = true},
     } },
-    { zones = {"Excavation Site: Wetlands","Excavation Site"}, floors = {1}, bosses = {
-        {"Saltspine"},{"Shadetooth"},{"Highland Horror"},{"Relic Guardian"},
+    -- Maps by Santiago Reyes (Atlas de Azeroth: Forever, via wowforever.gg), cut down to
+    -- 1200x800. The pins are the numbered marks on wowforever.gg's own guide maps, compared
+    -- with the marked maps on icy-veins; exceptions are noted at the dungeon. Not yet checked
+    -- in game. Boss names are the game's own (DungeonEncounter table of the WoW Forever
+    -- client, via wago.tools), which can differ from the guides. Bosses in walking order.
+    -- Saltspine and Shadetooth patrol.
+    { zones = {"Excavation Site: Wetlands","Excavation Site"}, floors = {1},
+      bundled = FOREVER_IMG .. "ExcavationSite.tga", bundledAspect = 1.5, bosses = {
+        {"Saltspine",54.7,39.5,1},{"Shadetooth",31.7,47.1,1},{"Highland Horror",8.1,37.3,1},{"Relic Guardian",33.7,65.9,1},
     } },
-    { zones = {"City of Dalaran"}, floors = {1}, bosses = {
-        {"Arcane Anomaly"},{"Fel Ancient"},{"Mana Devourer"},{"Mana Elemental"},{"Unstable Sentinel"},
-        {"Shade of the Archmage"},{"Lyn the Ignored"},{"Atrexis the Grave Knight"},{"Mana Wraith"},
+    -- "Mana Elemental" is the guides' "Arcanic Enigma" (same loot). No source says where the
+    -- optional Mana Wraith stands.
+    { zones = {"City of Dalaran"}, floors = {1,2}, floorNames = {"The Underbelly","City of Dalaran"},
+      bundled = { FOREVER_IMG .. "CityOfDalaran1.tga", FOREVER_IMG .. "CityOfDalaran2.tga" },
+      bundledAspect = 1.5, bosses = {
+        {"Atrexis the Grave Knight",53.7,51.2,1},{"Lyn the Ignored",68.5,17.6,1},
+        {"Arcane Anomaly",53.2,83.7,2},{"Mana Devourer",41.4,72.6,2},{"Fel Ancient",51.9,55.3,2},
+        {"Mana Elemental",67.4,50.5,2},{"Unstable Sentinel",61.5,41.9,2},{"Shade of the Archmage",51.3,22.0,2},
+        {"Mana Wraith"},
     } },
+    -- No map published anywhere; the guides say it was taken out of the client.
     { zones = {"Half-Pint Tavern","The Half-Pint Tavern"}, floors = {1}, bosses = { {"Deathulus"},{"Crushfist Bloodbreaker"} } },
-    -- Forever dungeons with no map art or pins yet. Boss names come from the game client's
-    -- DungeonEncounter table (WoW Forever build 1.60.1.70959, via wago.tools), so they match
-    -- the names the game reports on a kill. /bnav markboss X Y places a pin.
-    { zones = {"Blackmaw Hold"}, floors = {1}, bosses = {
-        {"Withermaw"},{"Impaan the Imprisoner"},{"Bonesnout the Unbroken"},{"Blackmaw Behemoth"},
-        {"Elder Shaman Bloodmane"},{"Varrox Bleakhoof"},{"Unbound Spirit"},
+    -- Impaan's pin is a guess: the raised ground right of the entrance path (Defiled Peak in
+    -- the guides' text, not named on the map).
+    { zones = {"Blackmaw Hold"}, floors = {1,2,3,4,5,6},
+      floorNames = {"Blackmaw Grove","Festering Grotto","Depths of the Fallen Grove","Depths of the Elders","Depths of the Burrow","Depths of Forbidden Magic"},
+      bundled = { FOREVER_IMG .. "BlackmawHold1.tga", FOREVER_IMG .. "BlackmawHold2.tga", FOREVER_IMG .. "BlackmawHold3.tga",
+                  FOREVER_IMG .. "BlackmawHold4.tga", FOREVER_IMG .. "BlackmawHold5.tga", FOREVER_IMG .. "BlackmawHold6.tga" },
+      bundledAspect = 1.5, bosses = {
+        {"Impaan the Imprisoner",37.2,66.5,1},{"Withermaw",23.4,47.7,2},{"Bonesnout the Unbroken",63.9,57.7,1},
+        {"Unbound Spirit",55.5,30.3,3},{"Elder Shaman Bloodmane",43.1,35.3,4},{"Blackmaw Behemoth",56.5,35.1,5},
+        {"Varrox Bleakhoof",58.2,56.8,6},
     } },
-    -- Maps by Santiago Reyes (Atlas de Azeroth: Forever, via wowforever.gg). The maps carry no
-    -- boss marks, so the pins are placed from the guides' room descriptions (wowforever.gg,
-    -- warcrafttavern, method.gg): Ca'zass in the water room, Wrex in the circular room with
-    -- three side rooms, The Questioner in the Matarius Cell behind the barred door; Katerina
-    -- and Zarla Ober / Blazeroar (largest chamber) on the Maximum Security floor. Not yet
-    -- checked in game. Bosses in the suggested kill order (wowforever.gg).
+    -- Katerina: the round room next to Blazeroar's (icy-veins map, warcrafttavern text);
+    -- wowforever.gg marks the corridor north of it.
     { zones = {"Alcaz Prison"}, floors = {1,2}, floorNames = {"Main Unit","Maximum Security Unit"},
       bundled = { FOREVER_IMG .. "AlcazPrison1.tga", FOREVER_IMG .. "AlcazPrison2.tga" },
       bundledAspect = 1.5, bosses = {
-        {"Tidemistress Ca'zass",25.1,15.6,1},{"Overseer Wrex",35.3,72.1,1},
-        {"Katerina the Cleaner",38.9,68.9,2},{"Blazeroar",65.9,68.9,2},{"The Questioner",64.2,33.8,1},
+        {"Tidemistress Ca'zass",33.9,68.8,1},{"Overseer Wrex",65.0,33.7,1},
+        {"Katerina the Cleaner",38.9,68.9,2},{"Blazeroar",65.8,70.9,2},{"The Questioner",24.6,14.5,1},
     } },
-    { zones = {"Krol'dok Stronghold"}, floors = {1}, bosses = {
-        {"Nar'gurk"},{"Slavecrusher Grox"},{"Overseer Mugg"},{"Twilight Commander Zarmok"},{"Handler Ashka"},
+    { zones = {"Krol'dok Stronghold"}, floors = {1},
+      bundled = FOREVER_IMG .. "KroldokStronghold.tga", bundledAspect = 1.5, bosses = {
+        {"Slavecrusher Grox",29.4,73.7,1},{"Twilight Commander Zarmok",41.5,71.6,1},{"Handler Ashka",63.0,55.3,1},
+        {"Nar'gurk",37.4,57.3,1},{"Overseer Mugg",68.0,15.2,1},
     } },
-    { zones = {"The Drowned City","Drowned City"}, floors = {1}, bosses = {
-        {"Zul'Alai"},{"Var'Taka"},{"Captain Dreadrise"},{"Deathless Guardians"},{"Min'loth the Serpent"},{"Primeval Elemental"},
+    -- "Deathless Guardians" is the guides' "Deathless Marrow".
+    { zones = {"The Drowned City","Drowned City"}, floors = {1,2}, floorNames = {"The Drowned City","Atal'Byzal"},
+      bundled = { FOREVER_IMG .. "DrownedCity1.tga", FOREVER_IMG .. "DrownedCity2.tga" },
+      bundledAspect = 1.5, bosses = {
+        {"Zul'Alai",71.8,56.2,1},{"Var'Taka",51.5,70.6,1},{"Primeval Elemental",67.2,55.8,2},
+        {"Captain Dreadrise",54.5,36.0,1},{"Deathless Guardians",34.7,51.7,1},{"Min'loth the Serpent",20.0,50.5,1},
     } },
-    { zones = {"The Shaper's Terrace","Shaper's Terrace"}, floors = {1}, bosses = {
-        {"Titanosaur"},{"Ravasaur Hunters"},{"Thunderhoof"},{"Venomridge"},{"Nanaya"},{"Cinder"},
-        {"King Op"},{"Bolt"},{"Direhorn Matriarch"},{"Snowtalon"},{"Vitrix"},
+    -- "Ravasaur Hunters" is the guides' pair Izha'Rel and Tor'Rel. King Op is a rare without a
+    -- known spot.
+    { zones = {"The Shaper's Terrace","Shaper's Terrace"}, floors = {1,2}, floorNames = {"The Shaper's Terrace","Prismatic Talus"},
+      bundled = { FOREVER_IMG .. "ShapersTerrace1.tga", FOREVER_IMG .. "ShapersTerrace2.tga" },
+      bundledAspect = 1.5, bosses = {
+        {"Cinder",15.8,67.5,1},{"Titanosaur",18.4,44.2,1},{"Snowtalon",13.3,19.8,1},{"Ravasaur Hunters",64.0,38.1,1},
+        {"Vitrix",52.8,31.2,1},{"Direhorn Matriarch",83.7,58.9,1},{"Thunderhoof",63.4,71.7,1},
+        {"Venomridge",42.2,66.9,1},{"Bolt",44.1,64.7,1},{"Nanaya",73.3,57.0,1},{"King Op",rare=true},
     } },
 }
 

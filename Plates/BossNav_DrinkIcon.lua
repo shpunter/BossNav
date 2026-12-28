@@ -1,7 +1,8 @@
--- Shows a small cup icon next to the name of a group member who is drinking.
+-- Shows a cup on a group member who is drinking: in place of the round picture
+-- on a party portrait frame, with an orange glow around it, or next to the name
+-- on a raid-style party / raid block (it has no picture).
 --
--- Works on the party portrait frames and on the raid-style party / raid
--- blocks. A member counts as drinking while one of their buffs is named
+-- A member counts as drinking while one of their buffs is named
 -- "Drink", "Refreshment", "Food & Drink"... Inside instances the client may
 -- hide buff names; a hidden name is skipped, so the icon may not show there.
 -- /bnav drinkicon turns it off and on.
@@ -11,11 +12,14 @@ local EachBlock              = ns.EachBlock
 local EachPartyFrame         = ns.EachPartyFrame
 local Forbidden              = ns.ClassForbidden
 local NameOf                 = ns.GroupFrameName
+local PortraitOf             = ns.GroupFramePortrait
 local Plain                  = ns.PlainValue
 local SafeCall               = ns.SafeCall
+local SetPortraitGlow        = ns.SetPortraitGlow
 
 local ICON     = "Interface\\Icons\\INV_Drink_07"
-local SIZE     = 14     -- icon size in pixels
+local MASK     = "Interface\\CharacterFrame\\TempPortraitAlphaMask"   -- a filled circle
+local SIZE     = 14     -- icon size in pixels, next to a name
 local GAP      = 18     -- pixels between the name and the cup (clears the role icon)
 local INTERVAL = 0.3    -- seconds between checks
 
@@ -62,7 +66,7 @@ end
 
 local icons = {}   -- frame -> its cup texture
 
-local function IconFor(frame, nameText)
+local function IconFor(frame)
     local icon = icons[frame]
     if icon then return icon end
     local ok, t = pcall(frame.CreateTexture, frame, nil, "OVERLAY")
@@ -75,9 +79,26 @@ local function IconFor(frame, nameText)
     return t
 end
 
+-- Cover the portrait with a round cup: just above the picture, so the ring
+-- around it stays on top. Only needed once, the cup then follows the portrait.
+local function CoverPortrait(icon, frame, portrait)
+    if icon.covers == portrait then return end
+    icon.covers = portrait
+    local layer, level = portrait:GetDrawLayer()
+    icon:SetDrawLayer(layer, math.min((level or 0) + 1, 7))
+    icon:ClearAllPoints()
+    icon:SetAllPoints(portrait)
+    if icon.round or not frame.CreateMaskTexture then return end
+    local mask = frame:CreateMaskTexture()
+    mask:SetTexture(MASK, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+    mask:SetAllPoints(icon)
+    icon:AddMaskTexture(mask)
+    icon.round = mask
+end
+
 -- put the cup right after the end of the name, or at the right edge of the
 -- name box when the text width cannot be read
-local function Place(icon, nameText)
+local function PlaceByName(icon, nameText)
     icon:ClearAllPoints()
     local okW, w = pcall(nameText.GetUnboundedStringWidth or nameText.GetStringWidth, nameText)
     w = okW and Plain(w)
@@ -98,14 +119,23 @@ local function Mark(frame, unit, i)
     local show = Enabled() and IsDrinking(unit)
     local icon = icons[frame]
     if not show then
-        if icon then icon:Hide() end
+        if icon then
+            icon:Hide()
+            SetPortraitGlow(frame, nil, false)
+        end
         return
     end
-    local nameText = NameOf(frame, i)
-    if not nameText then return end
-    icon = IconFor(frame, nameText)
+    local portrait = PortraitOf(frame, i)
+    local nameText = not portrait and NameOf(frame, i)
+    if not portrait and not nameText then return end
+    icon = IconFor(frame)
     if not icon then return end
-    Place(icon, nameText)
+    if portrait then
+        CoverPortrait(icon, frame, portrait)
+        SetPortraitGlow(frame, portrait, true)
+    else
+        PlaceByName(icon, nameText)
+    end
     icon:Show()
 end
 
@@ -127,7 +157,7 @@ end
 ns.AddCommand({ "drinkicon", "drink" }, function()
     ns.Print("Drinking icon on party/raid frames " .. (ToggleDrinkIcon() and "on" or "off") .. ".")
 end, {
-    "  /bnav drinkicon       cup icon next to the name of a group member who is drinking (on/off)",
+    "  /bnav drinkicon       cup over the portrait of a group member who is drinking (on/off)",
 })
 
 -- shared with the other BossNav files

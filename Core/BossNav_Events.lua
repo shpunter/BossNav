@@ -12,7 +12,6 @@ local CheckRare              = ns.CheckRare
 local NoteBossPart           = ns.NoteBossPart
 local OnResetMessage         = ns.OnResetMessage
 local CheckTargetDead        = ns.CheckTargetDead
-local ClearLoot              = ns.ClearLoot
 local ClearProfs             = ns.ClearProfs
 local ColorPlate             = ns.ColorPlate
 local ColorUnitFrames        = ns.ColorUnitFrames
@@ -23,9 +22,7 @@ local OnBossKilled           = ns.OnBossKilled
 local OnEncounterStart       = ns.OnEncounterStart
 local OnGroupRosterChanged   = ns.OnGroupRosterChanged
 local OnDropChat             = ns.OnDropChat
-local OnLootMessage          = ns.OnLootMessage
 local OnLootOpened           = ns.OnLootOpened
-local OnLootPopup            = ns.OnLootPopup
 local OnMoneyChanged         = ns.OnMoneyChanged
 local OnXPChanged            = ns.OnXPChanged
 local OnProfLootMessage      = ns.OnProfLootMessage
@@ -44,12 +41,11 @@ local state                  = ns.state
 --------------------------------------------------------------------------
 -- Events
 --------------------------------------------------------------------------
--- Left the party: wipe dungeon progress, loot rolls and profession counts.
+-- Left the party: wipe dungeon progress and profession counts.
 local function CheckLeftGroup()
     if not OnGroupRosterChanged() then return end
-    ClearLoot()
     ClearProfs()
-    Print("Left the group: dungeon progress, loot rolls and profession counts reset.")
+    Print("Left the group: dungeon progress and profession counts reset.")
     RefreshIfShown()
     SafeCall(BossNav_UpdateLive, true)
 end
@@ -81,7 +77,7 @@ events:RegisterEvent("NAME_PLATE_UNIT_ADDED")
 events:RegisterEvent("UNIT_TARGET")
 events:RegisterEvent("ENCOUNTER_START")
 events:RegisterEvent("INSTANCE_ENCOUNTER_ENGAGE_UNIT")
--- Loot roll tracker: the game's own "X has selected Need for: [item]" chat lines.
+-- Loot chat lines: teammates' gathering (Profs tab) and the drop log.
 events:RegisterEvent("CHAT_MSG_LOOT")
 -- Drop log: what each corpse you loot holds (BossNav_DropWatch.lua)
 events:RegisterEvent("LOOT_OPENED")
@@ -177,8 +173,6 @@ events:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, arg5)
         SafeCall(OnEncounterStart)
         SafeCall(LearnEncounterPortraits)
     elseif event == "CHAT_MSG_LOOT" then
-        local ok, drop = SafeCall(OnLootMessage, arg1)
-        if ok and drop then SafeCall(OnLootPopup, drop) end
         SafeCall(OnProfLootMessage, arg1)
         SafeCall(OnDropChat, arg1)
     elseif event == "LOOT_OPENED" then

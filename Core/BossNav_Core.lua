@@ -19,9 +19,6 @@
 --    nameplate appears, or the encounter starts (/bnav skull toggles it).
 --  * A small portrait next to each boss (creature display IDs from the Forever
 --    Atlas data, rendered by the client); a skull where none is known.
---  * A loot roll tracker: who chose Need / Greed / Pass on each group-loot
---    item of blue quality or better, what they rolled and who won, read from
---    the game's own loot chat lines. /bnav loot shows the last five items.
 --  * A profession tracker: how many times each group member mined, gathered
 --    herbs, skinned, fished, disenchanted or crafted, counted from the spell
 --    casts the game reports for group units. /bnav prof opens the Profs tab.
@@ -79,7 +76,7 @@
 --   Window/BossNav_WindowDrag.lua      drag the map window by any empty spot; the spot is saved
 --   Window/BossNav_Scrollbar.lua       the thin track-and-thumb scrollbar of the dungeon and item lists
 --   Window/BossNav_TabLook.lua         the look of a tab: rounded top corners, gold outline on the open one
---   Window/BossNav_Tabs.lua            section tabs (Dungeons / Quests / Loot / Profs), the Dungeons column headers (Dungeons / Bosses / Items) and switching
+--   Window/BossNav_Tabs.lua            section tabs (Dungeons / Quests / Profs), the Dungeons column headers (Dungeons / Bosses / Items) and switching
 --   Bosses/BossNav_MapArt.lua          map art renderers
 --   Core/BossNav_Waypoints.lua         boss selection, floors, waypoints
 --   Window/BossNav_BossColumn.lua      the boss column: bosses and the Trash row, scrolling
@@ -87,6 +84,7 @@
 --   Window/BossNav_HUD.lua             top-of-screen direction HUD
 --   Window/BossNav_Minimap.lua         minimap boss icons
 --   Bosses/BossNav_Live.lua            periodic live update
+--   Travel/BossNav_TravelTime.lua      about how long the way to the target takes at your speed
 --   Travel/BossNav_Travel.lua          travel mode: arrow, distance and minimap pin to a dungeon entrance
 --   Travel/BossNav_RouteToggle.lua     the "By foot" / "Flying" boxes under the map and /bnav route
 --   Travel/BossNav_DungeonFilter.lua   the "Available only" box under the dungeon list and /bnav available
@@ -112,12 +110,10 @@
 --   Plates/BossNav_ClassPlates.lua     that colour on nameplates and party / raid blocks
 --   Plates/BossNav_ClassFrames.lua     that colour on target, target of target and party frames
 --   Plates/BossNav_RangeFade.lua       fades party and raid frames of members farther than ~30 yards
---   Plates/BossNav_DrinkIcon.lua       cup icon next to a group member who is drinking
+--   Plates/BossNav_PortraitGlow.lua    pulsing orange glow around a party portrait
+--   Plates/BossNav_DrinkIcon.lua       cup over the portrait of a group member who is drinking
 --   Plates/BossNav_PartyDistance.lua   how far each group member is, on party and raid frames
 --   Plates/BossNav_PlateDebuffs.lua    bigger debuff icons above enemy nameplates
---   Loot/BossNav_Loot.lua              loot roll tracker (Need / Greed / Pass, rolls, winner)
---   Loot/BossNav_LootPanel.lua         the Loot tab: item list and roll panel in the window
---   Loot/BossNav_LootPopup.lua         popup that shows Need / Greed / Pass live while an item is rolled
 --   Loot/BossNav_DropChance.lua        drop chances worked out from the drop log only (loot data chances unused)
 --   Loot/BossNav_DropLog.lua           saved drop log; drops missing from the loot lists are added to them
 --   Loot/BossNav_DropWatch.lua         reads your loot window and loot chat inside dungeons for the drop log
@@ -156,6 +152,7 @@
 --   Inspect/BossNav_QuestRewardData.lua GENERATED: which quests reward an item (Tools/build_quest_rewards.py)
 --   Inspect/BossNav_ItemTooltip.lua    the Source section on every item tooltip
 --   Inspect/BossNav_ItemOpen.lua       Alt+click an item to open the Items column on it
+--   LFG/BossNav_LFGInviteStatus.lua    what became of each invite: waiting, declined, no answer, already in a group
 --   LFG/BossNav_LFGLevel.lua           group finder level range filter
 --   LFG/BossNav_LFGGroups.lua          group finder switch that shows or hides groups
 --   LFG/BossNav_LFGClasses.lua         group finder class filter
@@ -187,7 +184,7 @@ BINDING_NAME_BOSSNAV_NEXT_STEP = "Next Map Floor"
 BINDING_NAME_BOSSNAV_TOGGLE_HUD = "Toggle Direction HUD"
 BINDING_NAME_BOSSNAV_MARK_WAYPOINT = "Mark Waypoint Here"
 BINDING_NAME_BOSSNAV_MARK_BOSS = "Mark Nearby Boss (skull)"
-BINDING_NAME_BOSSNAV_TOGGLE_TAB = "Switch Section: Dungeons / Quests / Loot / Profs"
+BINDING_NAME_BOSSNAV_TOGGLE_TAB = "Switch Section: Dungeons / Quests / Profs"
 BINDING_NAME_BOSSNAV_NEXT_VIEW = "Switch Column: Dungeons / Bosses / Items"
 BINDING_NAME_BOSSNAV_SWITCH_NAV = "Switch Navigation: Quest Giver / Dungeon"
 BINDING_NAME_BOSSNAV_QUEST_END = "Switch Quest Navigation: Take It / Hand It In"
@@ -243,7 +240,7 @@ end
 local commands = {}       -- [word] = function(rest, word)
 local commandHelp = {}    -- help lines in the order the files registered them
 
--- AddCommand("loot", fn, { "  /bnav loot ...  what it does" })
+-- AddCommand("hud", fn, { "  /bnav hud ...  what it does" })
 -- AddCommand({ "prof", "profs" }, fn, help): several words for one command.
 local function AddCommand(words, fn, help)
     if type(words) == "string" then words = { words } end
@@ -328,8 +325,7 @@ local state = {
     inInstance = false,
     testMode = false,
     travelIdx = nil,    -- outside instances: index into the travel list of the dungeon to walk to
-    tab = "travel",     -- sidebar tab: "travel", "boss", "quest", "loot" or "prof" ("travel" shows "boss" inside)
-    lootIdx = 1,        -- selected item on the Loot tab, 1 = top row (best quality, newest)
+    tab = "travel",     -- sidebar tab: "travel", "boss", "quest" or "prof" ("travel" shows "boss" inside)
     profIdx = 1,        -- selected member on the Profs tab
     questIdx = 1,       -- selected quest on the Quests tab
     questAll = false,   -- Quests tab: true shows both factions' quests

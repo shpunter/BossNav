@@ -117,16 +117,15 @@ function BossNav_RefreshMap()
     noArtText:Hide()
     if ns.HideTravelWidgets then ns.HideTravelWidgets() end
 
-    -- Loot / Profs / Quests / Items tabs: their panel covers the map and fills the
+    -- Profs / Quests / Items tabs: their panel covers the map and fills the
     -- sidebar instead. All are always called so the ones not shown hide themselves.
     UpdateTabLook()
-    local drewLoot = ns.RenderLootTab and ns.RenderLootTab()
     local drewProf = ns.RenderProfTab and ns.RenderProfTab()
     local drewQuest = ns.RenderQuestTab and ns.RenderQuestTab()
     -- the item column is drawn on every Dungeons view; true when the item
     -- card (Items column focused) covers the map
     local drewItem = ns.RenderItemTab and ns.RenderItemTab()
-    if drewLoot or drewProf or drewQuest then return end
+    if drewProf or drewQuest then return end
 
     -- Dungeons section: the dungeon list and the boss column always, then the
     -- map area for the focused column (zone map, dungeon map or item card).
