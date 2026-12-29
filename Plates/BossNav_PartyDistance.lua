@@ -209,6 +209,8 @@ local function TextFor(frame, compact, i)
     if not ok or not t then return nil end
     local face, _, flags = t:GetFont()
     if face then t:SetFont(face, FONT_SIZE, flags) end
+    -- stay solid when the range fade dims the frame of a far member
+    if t.SetIgnoreParentAlpha then t:SetIgnoreParentAlpha(true) end
     if compact then
         -- inside the block, bottom right: the next block sits right under it
         t:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -3, 3)
