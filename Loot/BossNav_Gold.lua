@@ -36,43 +36,43 @@ local function GoldEarned()
     return state.gold or 0
 end
 
--- Coin icons, the same built-in textures the game's money frame and AtlasLoot
--- use. ":0" sizes the icon to the line height of whatever font shows it.
-local GOLD_ICON   = "|TInterface\\MoneyFrame\\UI-GoldIcon:0|t"
-local SILVER_ICON = "|TInterface\\MoneyFrame\\UI-SilverIcon:0|t"
-local COPPER_ICON = "|TInterface\\MoneyFrame\\UI-CopperIcon:0|t"
+-- How a coin with its number looks. The icons are the game's own; ":0" sizes them to the
+-- line height of whatever font shows them.
+local BRIGHT = {   -- the usual coin colours, for dark windows
+    "|cffffd700%d|r|TInterface\\MoneyFrame\\UI-GoldIcon:0|t",
+    "|cffc7c7cf%d|r|TInterface\\MoneyFrame\\UI-SilverIcon:0|t",
+    "|cffeda55f%d|r|TInterface\\MoneyFrame\\UI-CopperIcon:0|t",
+}
+local QUEST = {    -- in the text's own colour, like the game's quest window
+    "%d|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t",
+    "%d|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t",
+    "%d|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+}
+local PLAIN = { "%dg", "%ds", "%dc" }   -- for chat lines (the chat box drops colours and icons)
 
--- "12[gold] 34[silver] 56[copper]" with the usual coin colours and a coin icon
--- after each number; copper is dropped once gold is reached.
-local function MoneyText(copper)
+-- Every amount of money BossNav shows goes through here. From the largest coin it has
+-- on, all are shown, even if 0: "5s 0c".
+local function MoneyText(copper, look)
     copper = math.floor(copper or 0)
-    local g = math.floor(copper / 10000)
-    local s = math.floor((copper % 10000) / 100)
-    local c = copper % 100
     local parts = {}
-    if g > 0 then parts[#parts + 1] = string.format("|cffffd700%d|r%s", g, GOLD_ICON) end
-    if s > 0 or g > 0 then parts[#parts + 1] = string.format("|cffc7c7cf%d|r%s", s, SILVER_ICON) end
-    if g == 0 then parts[#parts + 1] = string.format("|cffeda55f%d|r%s", c, COPPER_ICON) end
+    if copper >= 10000 then parts[1] = look[1]:format(math.floor(copper / 10000)) end
+    if copper >= 100 then parts[#parts + 1] = look[2]:format(math.floor(copper / 100) % 100) end
+    parts[#parts + 1] = look[3]:format(copper % 100)
     return table.concat(parts, " ")
 end
 
 local function GoldText()
     local earned = GoldEarned()
     if earned <= 0 then return "No gold earned here yet." end
-    return "Gold earned here: " .. MoneyText(earned)
+    return "Gold earned here: " .. MoneyText(earned, BRIGHT)
 end
 
--- "3g 12s 4c" with no colours or icons, for chat lines (the chat box drops them).
-local function PlainMoney(copper)
-    copper = math.floor(copper or 0)
-    local g, s, c = math.floor(copper / 10000), math.floor((copper % 10000) / 100), copper % 100
-    if g > 0 then return string.format("%dg %ds %dc", g, s, c) end
-    if s > 0 then return string.format("%ds %dc", s, c) end
-    return string.format("%dc", c)
-end
+local function PlainMoney(copper) return MoneyText(copper, PLAIN) end
+local function QuestMoney(copper) return MoneyText(copper, QUEST) end
 
 -- shared with the other BossNav files
 ns.GoldEarned = GoldEarned
 ns.PlainMoney = PlainMoney
+ns.QuestMoney = QuestMoney
 ns.GoldText = GoldText
 ns.OnMoneyChanged = OnMoneyChanged
