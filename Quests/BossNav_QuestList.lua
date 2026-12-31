@@ -74,7 +74,8 @@ end
 -- /bnav quest all; a filter is skipped when the client will not say your
 -- faction or class). A chain quest not taken yet has its earlier steps
 -- listed right above it; a step two chains share, or one that is a quest
--- of the dungeon itself, is listed once only.
+-- of the dungeon itself, is listed once only. A chain's quests always stay
+-- together in chain order, whichever of them you have taken or done.
 local function VisibleQuests()
     local cfg = QuestDungeon()
     local faction = PlayerFaction()
@@ -95,11 +96,12 @@ local function VisibleQuests()
         if listed[q.id] then return end
         listed[q.id] = true
         local chain = ChainFor(q)
-        if chain and QuestStatus(q) == nil then
+        if chain then
+            local open = QuestStatus(q) == nil
             for _, step in ipairs(chain) do
                 if own[step.id] then
                     Add(own[step.id])
-                elseif not listed[step.id] then
+                elseif open and not listed[step.id] then
                     listed[step.id] = true
                     list[#list + 1] = step
                 end
@@ -107,7 +109,22 @@ local function VisibleQuests()
         end
         list[#list + 1] = q
     end
-    for _, q in ipairs(shown) do Add(q) end
+    -- the shown quests each quest is an earlier step of
+    local leadsTo = {}
+    for _, q in ipairs(shown) do
+        for _, step in ipairs(ChainFor(q) or {}) do
+            if own[step.id] then
+                leadsTo[step.id] = leadsTo[step.id] or {}
+                table.insert(leadsTo[step.id], q)
+            end
+        end
+    end
+    -- a later quest of the chain first: it lists its earlier steps above
+    -- itself, so the whole chain lands where its first listed quest stands
+    for _, q in ipairs(shown) do
+        for _, later in ipairs(leadsTo[q.id] or {}) do Add(later) end
+        Add(q)
+    end
     return list, cfg
 end
 
